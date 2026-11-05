@@ -1508,7 +1508,7 @@ def _copy_images(src, dest):
 
 
 def _copy_version_files(v, vdest):
-    '''A version's plots, bond graph, PhLynx export, figures/ images, and its parameterisations' source_figures/
+    '''A version's plots, figures/, bond graph, PhLynx export, and its parameterisations' source_figures/
     images and CUFLynx archives, beside its page in the site.'''
     if os.path.isdir(v.plots_dir):
         shutil.copytree(v.plots_dir, os.path.join(vdest, 'plots'), dirs_exist_ok=True)
@@ -1563,10 +1563,10 @@ def _extra_versions(systems, names):
 def assemble_site(names, contexts, systems=()):
     '''site/index.html + site/modules/<module_type path>/ (its page, and each version's page, plots,
     figures/, bond graph, PhLynx export, and its parameterisations' source_figures/ images and CUFLynx
-    archives; a nested module_type's directory is inside its
-    parent's), as GitHub Pages serves it; and site/system_models/<category>/<model>/ for each of
-    systems (its page and PhLynx screenshot). The extra libraries' versions the pages link to get their
-    pages under site/modules/ too, at their own library's paths.'''
+    archives; a nested module_type's directory is inside its parent's), as GitHub Pages serves it; and
+    site/system_models/<category>/<model>/ for each of systems (its page and PhLynx screenshot). The
+    extra libraries' versions the pages link to get their pages under site/modules/ too, at their own
+    library's paths.'''
     site_dir = paths.roots().site_dir
     if os.path.isdir(site_dir):
         shutil.rmtree(site_dir)
