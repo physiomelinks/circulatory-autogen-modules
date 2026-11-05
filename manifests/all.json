@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-05T16:26:08Z",
+  "generatedAt": "2026-11-05T22:24:16Z",
   "collections": {
     "modules": [
       {
@@ -911,6 +911,11 @@
         "name": "valve (pp)",
         "file": "valve_pp_modules.cellml",
         "path": "modules/heart/valve/versions/pp/valve_pp_modules.cellml"
+      },
+      {
+        "name": "valve (pp_ideal_diode)",
+        "file": "valve_pp_ideal_diode_modules.cellml",
+        "path": "modules/heart/valve/versions/pp_ideal_diode/valve_pp_ideal_diode_modules.cellml"
       },
       {
         "name": "valve (pp_linear)",
@@ -3100,6 +3105,11 @@
         "path": "modules/heart/valve/versions/pp/valve_pp_modules_config.json"
       },
       {
+        "name": "valve (pp_ideal_diode)",
+        "file": "valve_pp_ideal_diode_modules_config.json",
+        "path": "modules/heart/valve/versions/pp_ideal_diode/valve_pp_ideal_diode_modules_config.json"
+      },
+      {
         "name": "valve (pp_linear)",
         "file": "valve_pp_linear_modules_config.json",
         "path": "modules/heart/valve/versions/pp_linear/valve_pp_linear_modules_config.json"
@@ -5240,6 +5250,11 @@
         "name": "valve (pp)",
         "file": "valve_pp_units.cellml",
         "path": "modules/heart/valve/versions/pp/valve_pp_units.cellml"
+      },
+      {
+        "name": "valve (pp_ideal_diode)",
+        "file": "valve_pp_ideal_diode_units.cellml",
+        "path": "modules/heart/valve/versions/pp_ideal_diode/valve_pp_ideal_diode_units.cellml"
       },
       {
         "name": "valve (pp_linear)",
