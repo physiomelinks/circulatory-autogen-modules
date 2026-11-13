@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T18:14:10Z",
+  "generatedAt": "2026-11-13T18:11:58Z",
   "collections": {
     "modules": [
       {
@@ -558,9 +558,19 @@
         "path": "modules/cell/mitochondrion/versions/detailed_ArgusUNPUBLISHED_v01/mitochondrion_detailed_ArgusUNPUBLISHED_v01_modules.cellml"
       },
       {
+        "name": "axon (sympathetic_monolithic_OLD)",
+        "file": "axon_sympathetic_monolithic_OLD_modules.cellml",
+        "path": "modules/cell/neuron/axon/versions/sympathetic_monolithic_OLD/axon_sympathetic_monolithic_OLD_modules.cellml"
+      },
+      {
         "name": "axon (sympathetic_monolithic_v01)",
         "file": "axon_sympathetic_monolithic_v01_modules.cellml",
         "path": "modules/cell/neuron/axon/versions/sympathetic_monolithic_v01/axon_sympathetic_monolithic_v01_modules.cellml"
+      },
+      {
+        "name": "soma (sympathetic_monolithic_OLD)",
+        "file": "soma_sympathetic_monolithic_OLD_modules.cellml",
+        "path": "modules/cell/neuron/soma/versions/sympathetic_monolithic_OLD/soma_sympathetic_monolithic_OLD_modules.cellml"
       },
       {
         "name": "soma (sympathetic_monolithic_v01)",
@@ -571,6 +581,11 @@
         "name": "varicosity (NEexchange_v01)",
         "file": "varicosity_NEexchange_v01_modules.cellml",
         "path": "modules/cell/neuron/varicosity/versions/NEexchange_v01/varicosity_NEexchange_v01_modules.cellml"
+      },
+      {
+        "name": "varicosity (sympathetic_monolithic_OLD)",
+        "file": "varicosity_sympathetic_monolithic_OLD_modules.cellml",
+        "path": "modules/cell/neuron/varicosity/versions/sympathetic_monolithic_OLD/varicosity_sympathetic_monolithic_OLD_modules.cellml"
       },
       {
         "name": "varicosity (sympathetic_monolithic_v01)",
@@ -2765,6 +2780,11 @@
         "path": "modules/cell/neuron/versions/sympathetic/neuron_sympathetic_modules_config.json"
       },
       {
+        "name": "axon (sympathetic_monolithic_OLD)",
+        "file": "axon_sympathetic_monolithic_OLD_modules_config.json",
+        "path": "modules/cell/neuron/axon/versions/sympathetic_monolithic_OLD/axon_sympathetic_monolithic_OLD_modules_config.json"
+      },
+      {
         "name": "axon (sympathetic_monolithic_v01)",
         "file": "axon_sympathetic_monolithic_v01_modules_config.json",
         "path": "modules/cell/neuron/axon/versions/sympathetic_monolithic_v01/axon_sympathetic_monolithic_v01_modules_config.json"
@@ -2773,6 +2793,11 @@
         "name": "soma (sympathetic)",
         "file": "soma_sympathetic_modules_config.json",
         "path": "modules/cell/neuron/soma/versions/sympathetic/soma_sympathetic_modules_config.json"
+      },
+      {
+        "name": "soma (sympathetic_monolithic_OLD)",
+        "file": "soma_sympathetic_monolithic_OLD_modules_config.json",
+        "path": "modules/cell/neuron/soma/versions/sympathetic_monolithic_OLD/soma_sympathetic_monolithic_OLD_modules_config.json"
       },
       {
         "name": "soma (sympathetic_monolithic_v01)",
@@ -2788,6 +2813,11 @@
         "name": "varicosity (sympathetic)",
         "file": "varicosity_sympathetic_modules_config.json",
         "path": "modules/cell/neuron/varicosity/versions/sympathetic/varicosity_sympathetic_modules_config.json"
+      },
+      {
+        "name": "varicosity (sympathetic_monolithic_OLD)",
+        "file": "varicosity_sympathetic_monolithic_OLD_modules_config.json",
+        "path": "modules/cell/neuron/varicosity/versions/sympathetic_monolithic_OLD/varicosity_sympathetic_monolithic_OLD_modules_config.json"
       },
       {
         "name": "varicosity (sympathetic_monolithic_v01)",
@@ -4977,9 +5007,19 @@
         "path": "modules/cell/mitochondrion/versions/detailed_ArgusUNPUBLISHED_v01/mitochondrion_detailed_ArgusUNPUBLISHED_v01_units.cellml"
       },
       {
+        "name": "axon (sympathetic_monolithic_OLD)",
+        "file": "axon_sympathetic_monolithic_OLD_units.cellml",
+        "path": "modules/cell/neuron/axon/versions/sympathetic_monolithic_OLD/axon_sympathetic_monolithic_OLD_units.cellml"
+      },
+      {
         "name": "axon (sympathetic_monolithic_v01)",
         "file": "axon_sympathetic_monolithic_v01_units.cellml",
         "path": "modules/cell/neuron/axon/versions/sympathetic_monolithic_v01/axon_sympathetic_monolithic_v01_units.cellml"
+      },
+      {
+        "name": "soma (sympathetic_monolithic_OLD)",
+        "file": "soma_sympathetic_monolithic_OLD_units.cellml",
+        "path": "modules/cell/neuron/soma/versions/sympathetic_monolithic_OLD/soma_sympathetic_monolithic_OLD_units.cellml"
       },
       {
         "name": "soma (sympathetic_monolithic_v01)",
@@ -4990,6 +5030,11 @@
         "name": "varicosity (NEexchange_v01)",
         "file": "varicosity_NEexchange_v01_units.cellml",
         "path": "modules/cell/neuron/varicosity/versions/NEexchange_v01/varicosity_NEexchange_v01_units.cellml"
+      },
+      {
+        "name": "varicosity (sympathetic_monolithic_OLD)",
+        "file": "varicosity_sympathetic_monolithic_OLD_units.cellml",
+        "path": "modules/cell/neuron/varicosity/versions/sympathetic_monolithic_OLD/varicosity_sympathetic_monolithic_OLD_units.cellml"
       },
       {
         "name": "varicosity (sympathetic_monolithic_v01)",
