@@ -49,7 +49,7 @@
     "cvode_tol": 0.001
   },
   "rhs_reference": {
-    "source": "QPoPInf paper test 6: small_step_compare.py sys_breathing (its rhs and the observed variables) at QPopInf_methods_paper commit cf7b1cd1a0ff1bcfd6e7df7b19868f6139df62eb; points drawn with numpy.random.default_rng(20261112)",
+    "source": "reference values of the breathing_linear benchmark's right-hand side and observed variables; points drawn with numpy.random.default_rng(20261112)",
     "states": [
       "x_1",
       "x_2",
@@ -523,10 +523,10 @@
     "default": {
       "baseline": {
         "status": "not_applicable",
-        "reason": "mathematical test model of the QPoPInf paper, with no physiological counterpart; its equations are checked against the paper harness by verification_test_rhs"
+        "reason": "mathematical benchmark model with no physiological counterpart; its equations are checked against reference right-hand-side values by verification_test_rhs"
       },
       "calibrate": {
-        "note": "not_applicable: mathematical test model of the QPoPInf paper, with no physiological counterpart; its equations are checked against the paper harness by verification_test_rhs"
+        "note": "not_applicable: mathematical benchmark model with no physiological counterpart; its equations are checked against reference right-hand-side values by verification_test_rhs"
       }
     }
   }
