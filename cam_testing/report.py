@@ -58,10 +58,10 @@ def __getattr__(name):
     raise AttributeError(f'module {__name__!r} has no attribute {name!r}')
 
 TEST_TITLES = {
+    'review_test': 'Reviewed',
     'bondgraph_celldl_test': 'Bond graph: opens in CellDL',
     'bondgraph_reactions_test': 'Bond graph: reactions match Rhea',
     'bondgraph_cellml_test': 'Bond graph: same model as the CellML',
-    'review_test': 'Reviewed',
     'run_test': 'Run',
     'verification_test_invariants': 'Verification: invariants',
     'verification_test_BC': 'Verification: boundary conditions',
