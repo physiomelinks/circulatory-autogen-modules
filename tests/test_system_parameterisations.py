@@ -1,8 +1,9 @@
 """
 A system model's parameter sets (cam_testing.system): it is generated from its default set, or the set its spec
-names; a model with a calibration workflow has its default set written from the workflow's run
-(write_default), and is stale (workflow_stale, system_workflow_current_test) once an input in
-parameterisations/uncalibrated/ changes, e.g. when a module recalibration writes into it. No simulation.
+names; a model with a calibration workflow (in parameterisations/default/) has its default set written from the
+workflow's run (write_default), and is stale (workflow_stale, system_workflow_current_test) once an input changes:
+a file beside it in default/ or uncalibrated/uncalibrated_parameters.json, e.g. when a module recalibration writes
+into it. No simulation.
 """
 import json
 import os
@@ -18,11 +19,11 @@ def _system(tmp_path, workflow=True, spec=None):
         (d / 'parameterisations' / p).mkdir(parents=True)
         (d / 'parameterisations' / p / f'{p}_parameters.json').write_text('{"schema_version": 1}')
     if workflow:
-        u = d / 'parameterisations' / 'uncalibrated'
-        (u / 'cell_calibration_workflow.json').write_text('{"name": "fit"}')
-        (u / 'protocols').mkdir()
-        (u / 'protocols' / 'fig1_obs_data.json').write_text('{}')
-        (u / 'SOURCES.md').write_text('# sources\n')
+        w = d / 'parameterisations' / 'default'
+        (w / 'cell_calibration_workflow.json').write_text('{"name": "fit"}')
+        (w / 'protocols').mkdir()
+        (w / 'protocols' / 'fig1_obs_data.json').write_text('{}')
+        (w / 'SOURCES.md').write_text('# sources\n')
     return systems.System('cell', 'cat', str(d), spec or {})
 
 
@@ -61,7 +62,7 @@ def test_a_model_without_a_workflow_is_never_stale(tmp_path):
 
 def test_a_default_set_not_written_by_the_workflow_is_stale(tmp_path):
     s = _system(tmp_path)
-    assert s.calibration_dir == os.path.join(s.dir, 'parameterisations', 'uncalibrated')
+    assert s.calibration_dir == os.path.join(s.dir, 'parameterisations', 'default')
     assert systems.workflow_stale(s) == ['default has no default_calibration.json: it was not written by the workflow']
 
 
@@ -70,25 +71,28 @@ def test_write_default_writes_the_run_and_records_its_inputs(written):
     assert calls == [(s.workflow_path, calls[0][1], s.parameters_path)]
     with open(os.path.join(os.path.dirname(s.parameters_path), systems.CALIBRATION_RECORD)) as f:
         record = json.load(f)
-    # every input but notes: the run directory is not recorded (a local path)
-    assert sorted(record['inputs']) == ['cell_calibration_workflow.json', 'protocols/fig1_obs_data.json',
-                                        'uncalibrated_parameters.json']
+    # every input but notes and the result (default_parameters.json, the record): the run directory is not
+    # recorded (a local path)
+    assert sorted(record['inputs']) == ['../uncalibrated/uncalibrated_parameters.json',
+                                        'cell_calibration_workflow.json', 'protocols/fig1_obs_data.json']
     assert systems.workflow_stale(s) == []
 
 
 def test_a_changed_input_makes_the_workflow_stale(written):
     s, _ = written
-    u = os.path.join(s.dir, 'parameterisations', 'uncalibrated')
-    with open(os.path.join(u, 'SOURCES.md'), 'a') as f:
+    w = os.path.dirname(s.workflow_path)
+    with open(os.path.join(w, 'SOURCES.md'), 'a') as f:
         f.write('more notes\n')                                   # notes are not inputs
+    with open(s.parameters_path, 'w') as f:
+        f.write('{"schema_version": 1}')                          # the result is not an input
     assert systems.workflow_stale(s) == []
-    with open(os.path.join(u, 'uncalibrated_parameters.json'), 'w') as f:
+    with open(os.path.join(s.dir, 'parameterisations', 'uncalibrated', 'uncalibrated_parameters.json'), 'w') as f:
         f.write('{"schema_version": 1, "x": {"value": 3}}')       # e.g. a module recalibration wrote here
-    with open(os.path.join(u, 'protocols', 'fig2_obs_data.json'), 'w') as f:
+    with open(os.path.join(w, 'protocols', 'fig2_obs_data.json'), 'w') as f:
         f.write('{}')
-    os.remove(os.path.join(u, 'protocols', 'fig1_obs_data.json'))
-    assert systems.workflow_stale(s) == ['uncalibrated_parameters.json changed', 'protocols/fig2_obs_data.json added',
-                                         'protocols/fig1_obs_data.json removed']
+    os.remove(os.path.join(w, 'protocols', 'fig1_obs_data.json'))
+    assert systems.workflow_stale(s) == ['../uncalibrated/uncalibrated_parameters.json changed',
+                                         'protocols/fig2_obs_data.json added', 'protocols/fig1_obs_data.json removed']
 
 
 def test_write_default_needs_a_workflow(tmp_path):
