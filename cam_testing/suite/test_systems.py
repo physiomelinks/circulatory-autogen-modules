@@ -134,8 +134,8 @@ def system_data_sources_test(system):
 def system_workflow_current_test(system):
     '''A model with a calibration workflow has its default set calibrated from its inputs as they are now (the
     files beside it in default/ and uncalibrated/uncalibrated_parameters.json; default_calibration.json records
-    them): a module recalibration writes into uncalibrated/ and leaves the workflow stale until it is run again and its result written (python -m cam_testing.system
-    write-default). Nothing is simulated.'''
+    them): a module recalibration writes into uncalibrated/ and leaves the workflow stale until it is run again
+    and its result written (python -m cam_testing.system write-default). Nothing is simulated.'''
     stale = systems.workflow_stale(system)
     if stale is None:
         pytest.skip('no calibration workflow')
