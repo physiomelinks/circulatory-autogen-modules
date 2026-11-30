@@ -400,6 +400,12 @@ def _check_system_model(mdir, problems):
     model = os.path.basename(mdir)
     _name_ok('system_model', model, mdir, problems)
     _check_system_level('system_model', mdir, {'model': model}, problems)
+    sets = os.path.join(mdir, 'parameterisations')
+    workflow = os.path.isfile(os.path.join(sets, 'default', f'{model}_calibration_workflow.json'))
+    if workflow != os.path.isdir(os.path.join(sets, 'uncalibrated')):
+        problems.append(f'{os.path.relpath(sets, REPO_ROOT)}: '
+                        + ('missing directory uncalibrated/ (the values the calibration workflow starts from)'
+                           if workflow else f'uncalibrated/ without default/{model}_calibration_workflow.json'))
 
 
 def _check_system_level(level, d, names, problems):
