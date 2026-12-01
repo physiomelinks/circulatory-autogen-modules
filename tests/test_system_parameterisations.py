@@ -85,6 +85,9 @@ def test_a_changed_input_makes_the_workflow_stale(written):
         f.write('more notes\n')                                   # notes are not inputs
     with open(s.parameters_path, 'w') as f:
         f.write('{"schema_version": 1}')                          # the result is not an input
+    os.makedirs(os.path.join(w, '__pycache__'))
+    with open(os.path.join(w, '__pycache__', 'cell_operation_funcs.cpython-310.pyc'), 'wb') as f:
+        f.write(b'\0')                                            # importing an operation_funcs.py caches it: not an input
     assert systems.workflow_stale(s) == []
     with open(os.path.join(s.dir, 'parameterisations', 'uncalibrated', 'uncalibrated_parameters.json'), 'w') as f:
         f.write('{"schema_version": 1, "x": {"value": 3}}')       # e.g. a module recalibration wrote here
