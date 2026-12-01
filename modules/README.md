@@ -37,7 +37,7 @@ modules/
               <p>_parameters.json                        nested values (see "Parameterisations")
               <p>_obs_data.json                          calibration and held-out validation data (optional)
               <p>_params_for_id.json                      parameters to calibrate, with bounds (optional)
-              <p>_calibrated_parameters.json             written by calibration (committed)
+              <p>_calibrated_parameters.json             a calibration's result (committed with calibrate keep)
               <p>_calibration.json                       calibration summary: method, cost, values, date (committed)
               SOURCES.md, raw data files                 where the data came from (e.g. hudson_bay_lynx_hare.csv)
               source_figures/                            screenshots of the publication figures/tables the data came from
@@ -392,15 +392,18 @@ A parameterisation is **a parameter set of a version: only the parameters change
   `"default_parameterisation"`): the values an instance has unless its record names another
   parameterisation. The verification tests run at the default parameterisation's parameters.
 - **Data parameterisations.** They currently hold the version's default values, plus their data, e.g.
-  `benchmarks/Lotka_Volterra/versions/Lotka1925_v01/parameterisations/hudson_bay_lynx_hare/`. Calibration
-  writes `<p>_calibrated_parameters.json` (the same form) and `<p>_calibration.json` beside them.
+  `benchmarks/Lotka_Volterra/versions/Lotka1925_v01/parameterisations/hudson_bay_lynx_hare/`. A kept
+  calibration adds `<p>_calibrated_parameters.json` (the same form) and `<p>_calibration.json` beside them.
 - **Recalibrating, and applying a calibration.** A calibration to data is always a libcuflynx run on
   a committed obs_data, never a hand calculation, so anyone can change the data and redo it:
   1. edit `<p>_obs_data.json` (values, std, protocol) or `<p>_params_for_id.json`;
   2. run the parameterisation's calibration test,
      `pytest tests/test_modules.py --component <module_type>/<version> -k 'calibrate and <p>' --include-unreviewed`
-     (it rewrites `<p>_calibrated_parameters.json` and `<p>_calibration.json`);
-  3. to make the calibrated values the defaults, run
+     (it writes `<p>_calibrated_parameters.json` and `<p>_calibration.json` to the version's
+     `results/parameterisations/<p>/`, never into the library, so test runs leave it unchanged);
+  3. to keep that calibration, run `python -m cam_testing.calibrate keep <module_type>/<version> <p>`: it copies
+     both files into the parameterisation, to commit;
+  4. to make the calibrated values the defaults, run
      `python -m cam_testing.calibrate apply <module_type>/<version> <p>` (`--dry-run` lists the changes first).
 
   `apply` copies the parameters of `<p>_params_for_id.json`, at their calibrated values, into every

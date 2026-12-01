@@ -13,7 +13,9 @@ directly:
                                           prediction_window (without any, the data_items are)
     <p>_params_for_id.json                parameters calibrated, with bounds
 
-and the results are written there too, and committed:
+and the results are written to the parameterisation's results folder (results/parameterisations/<p>/ in the
+version, not committed), so running the tests never changes the library. To commit a calibration,
+python -m cam_testing.calibrate keep <module_type>/<version> <p> copies them into the parameterisation:
 
     <p>_calibrated_parameters.json        the parameterisation's parameters with the calibrated values
                                           (nested JSON rooted at the module, like <p>_parameters.json)
@@ -523,7 +525,7 @@ def run(cm, v):
         + (f" (prediction {metric} {max(r['prediction_scores'].values()):.3g})" if r['prediction_scores'] else '')
         for r in runs)
     write_calibrated(cm, runs[0]['calibrated_parameters'], metrics, not problems, summary)
-    metrics['written'] = [os.path.basename(inst.calibrated_parameters_path), os.path.basename(inst.calibration_path)]
+    metrics['written'] = [inst.calibrated_parameters_result_path, inst.calibration_result_path]
     if problems:
         return Result('validation_test_calibrate', FAILED, '; '.join(problems[:3]), metrics, figs, problems)
     return Result('validation_test_calibrate', PASSED, summary, metrics, figs)
@@ -531,7 +533,8 @@ def run(cm, v):
 
 def write_calibrated(cm, calibrated, metrics, passed, summary):
     '''<p>_calibrated_parameters.json (the parameterisation's parameters, calibrated values replaced,
-    the reference noting the calibration) and <p>_calibration.json (the summary).'''
+    the reference noting the calibration) and <p>_calibration.json (the summary), in the parameterisation's
+    results folder.'''
     import datetime
     from cam_testing.library import write_parameters
     inst = cm.parameterisation
@@ -545,16 +548,32 @@ def write_calibrated(cm, calibrated, metrics, passed, summary):
                                 f'({metrics.get("method")}, {date})')
             p.sourced = 'no'
         params.append(p)
-    write_parameters(inst.calibrated_parameters_path, params)
+    os.makedirs(inst.results_dir, exist_ok=True)
+    write_parameters(inst.calibrated_parameters_result_path, params)
     summary_json = {'parameterisation': inst.name, 'version': cm.component.key, 'date': date, 'passed': passed,
                     'summary': summary, 'method': metrics.get('method'), 'files': metrics.get('files'),
                     'cost': (metrics.get('runs') or [{}])[0].get('cost'),
                     'calibrated_parameters': calibrated, 'runs': metrics.get('runs'),
                     'metric': metrics.get('metric'), 'threshold': metrics.get('threshold')}
-    with open(inst.calibration_path, 'w') as f:
+    with open(inst.calibration_result_path, 'w') as f:
         json.dump(summary_json, f, indent=1, default=float)
         f.write('\n')
 
+
+
+def keep(version, parameterisation_name):
+    '''Copy a calibration's results (<p>_calibrated_parameters.json and <p>_calibration.json in the
+    parameterisation's results folder) into the parameterisation, to commit. Returns the paths written.'''
+    import shutil
+    inst = version.parameterisation(parameterisation_name)
+    pairs = [(inst.calibrated_parameters_result_path, inst.calibrated_parameters_path),
+             (inst.calibration_result_path, inst.calibration_path)]
+    for result, _ in pairs:
+        if not os.path.isfile(result):
+            raise FileNotFoundError(f'{result}: run the calibration first (validation_test_calibrate)')
+    for result, kept in pairs:
+        shutil.copyfile(result, kept)
+    return [kept for _, kept in pairs]
 
 
 # ----------------------------------------------------------------------------------------------
@@ -625,7 +644,8 @@ def apply_plan(version, parameterisation_name, versions=None, systems=None):
     inst = version.parameterisation(parameterisation_name)
     names = [n for p in read_params_for_id(inst.params_for_id_path)['params'] for n in entry_parameters(p)]
     if not os.path.isfile(inst.calibrated_parameters_path):
-        raise FileNotFoundError(f'{inst.calibrated_parameters_path}: run the calibration first')
+        raise FileNotFoundError(f'{inst.calibrated_parameters_path}: run the calibration, then keep it '
+                                f'(python -m cam_testing.calibrate keep {version.key} {parameterisation_name})')
     calibrated = {p.variable_name: p.value for p in read_parameters(inst.calibrated_parameters_path)
                   if p.variable_name in names}
     if os.path.isfile(inst.calibration_path):
@@ -788,7 +808,17 @@ def main(argv=None):
     ap.add_argument('parameterisation', help="the parameterisation's name (its directory under "
                     'parameterisations/)')
     ap.add_argument('--dry-run', action='store_true', help='print the changes without writing them')
+    kp = sub.add_parser('keep', help="copy a calibration's results from the version's results folder into the "
+                                     'parameterisation, to commit')
+    kp.add_argument('version', help='<module_type>/<version>')
+    kp.add_argument('parameterisation', help="the parameterisation's name")
     args = parser.parse_args(argv)
+    if args.cmd == 'keep':
+        from cam_testing import paths
+        from cam_testing.library import version_by_key
+        for path in keep(version_by_key(args.version), args.parameterisation):
+            print('wrote', os.path.relpath(path, paths.roots().repo_root))
+        return
     if args.cmd == 'apply':
         apply_command(args.version, args.parameterisation, dry_run=args.dry_run)
         return
