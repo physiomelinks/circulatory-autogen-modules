@@ -150,7 +150,7 @@ TEST_ABOUT = {
                                 'experimental baseline data.',
     'validation_test_calibrate': 'Calibrates parameters to the parameterisation\'s obs_data with libcuflynx '
                                  'parameter identification, then checks predictions against held-out data; '
-                                 'writes the parameterisation\'s calibrated parameters. Not applicable to a '
+                                 'writes the calibrated parameters to its results folder. Not applicable to a '
                                  'parameterisation without obs_data ("no calibration data in this '
                                  'parameterisation").',
     'version_calibration': 'The version\'s calibration over its parameterisations: failed when no '
