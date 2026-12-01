@@ -140,14 +140,15 @@ def parameters_path(model_dir, parameterisation=DEFAULT):
 
 def _workflow_inputs(system):
     '''{path relative to default/: sha256} of every workflow input: each file in default/ but the workflow's
-    result and notes (*.md), and in uncalibrated/ (../uncalibrated/uncalibrated_parameters.json).'''
+    result, notes (*.md) and Python caches (__pycache__/), and in uncalibrated/
+    (../uncalibrated/uncalibrated_parameters.json).'''
     from libcuflynx.calibration_workflow.runner import sha256
     root = os.path.dirname(system.workflow_path)
     outputs = {os.path.join(root, f'{DEFAULT}_parameters.json'), os.path.join(root, CALIBRATION_RECORD)}
     out = {}
     for top in (root, os.path.join(system.dir, PARAMETERISATIONS, UNCALIBRATED)):
         for d, dirs, files in os.walk(top):
-            dirs.sort()
+            dirs[:] = sorted(x for x in dirs if x != '__pycache__')
             for f in sorted(files):
                 path = os.path.join(d, f)
                 if not f.endswith('.md') and not f.startswith('.') and path not in outputs:
