@@ -392,7 +392,7 @@ def not_applicable_reason(version, test):
                     'verification_test_rhs', 'stability_test'):
             return checks.non_cellml_reason(version)
         if test in phlynx.PIPELINE_TESTS:
-            return phlynx.EXTERNAL_REASON if checks.is_external_api(version) else phlynx.CPP_REASON
+            return phlynx.pipeline_reason(version)
     return None
 
 
@@ -1069,7 +1069,7 @@ def open_in_context(version):
             celldl['note'] = os.environ[CELLDL_NOTE_ENV]
     archive = phlynx.archive_path(version)
     if phlynx._cpp(version):
-        phl = {'reason': phlynx._reason(version)}
+        phl = {'reason': phlynx.pipeline_reason(version)}
     elif version.is_supermodule:
         phl = {'reason': phlynx.NO_SUPERMODULE_SUPPORT}
     elif os.path.isfile(archive):

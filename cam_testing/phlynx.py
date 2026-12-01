@@ -291,14 +291,23 @@ EXTERNAL_REASON = ('external Python model (module_format external_api, api trans
                    'so it has no PhLynx/CUFLynx form')
 
 
+DELAY_REASON = ('delayed variables (delay_info in the module config): libcuflynx builds them only as C++, and '
+                'PhLynx builds CellML models only, so it has no PhLynx/CUFLynx form')
+
+
 def _cpp(component):
-    """Not a CellML component (a C++ 1D-solver marker or an external model): PhLynx can't build it."""
-    return component.config.get('module_format', 'cellml') in ('cpp', 'external_api')
+    """Not a CellML component (a C++ 1D-solver marker, an external model or one with delayed variables):
+    PhLynx can't build it."""
+    from cam_testing import checks
+    return checks.is_non_cellml(component)
 
 
-def _reason(component):
-    python = (component.config.get('api') or {}).get('transport') == 'python'
-    return EXTERNAL_REASON if component.config.get('module_format') == 'external_api' and python else CPP_REASON
+def pipeline_reason(component):
+    """Why the PhLynx/CUFLynx pipeline tests do not apply to a non-CellML component."""
+    from cam_testing import checks
+    if checks.has_delay(component):
+        return DELAY_REASON
+    return EXTERNAL_REASON if checks.is_external_api(component) else CPP_REASON
 
 
 # PhLynx (src/) has no notion of a supermodule: its configs are CellML modules, so a version of
@@ -312,7 +321,7 @@ NO_SUPERMODULE_SUPPORT = ('PhLynx has no supermodule support: it builds models f
 def export_check(component, res):
     from cam_testing.checks import FAILED, NOT_APPLICABLE, PASSED, Result
     if _cpp(component):
-        return Result('phlynx_export_test', NOT_APPLICABLE, _reason(component))
+        return Result('phlynx_export_test', NOT_APPLICABLE, pipeline_reason(component))
     if component.is_supermodule:
         return Result('phlynx_export_test', FAILED, NO_SUPERMODULE_SUPPORT,
                       details=[f'submodules: {", ".join(component.submodule_names)}'])
@@ -340,7 +349,7 @@ def export_check(component, res):
 def simulate_check(component, res):
     from cam_testing.checks import FAILED, NOT_APPLICABLE, PASSED, SKIPPED, Result
     if _cpp(component):
-        return Result('cuflynx_simulate_test', NOT_APPLICABLE, _reason(component))
+        return Result('cuflynx_simulate_test', NOT_APPLICABLE, pipeline_reason(component))
     if component.is_supermodule:
         return Result('cuflynx_simulate_test', SKIPPED, 'no .omex: the PhLynx export failed (PhLynx has no supermodule support)')
     if not ((res or {}).get('export') or {}).get('ok'):
@@ -367,7 +376,7 @@ def equivalence_check(component, res, work_dir):
     from cam_testing import system as systems
     from cam_testing.checks import FAILED, NOT_APPLICABLE, PASSED, SKIPPED, Result
     if _cpp(component):
-        return Result('phlynx_equivalence_test', NOT_APPLICABLE, _reason(component))
+        return Result('phlynx_equivalence_test', NOT_APPLICABLE, pipeline_reason(component))
     if component.is_supermodule:
         return Result('phlynx_equivalence_test', SKIPPED, 'no CUFLynx run to compare (PhLynx has no supermodule support)')
     cf = (res or {}).get('cuflynx') or {}

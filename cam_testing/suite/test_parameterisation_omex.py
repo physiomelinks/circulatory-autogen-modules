@@ -9,7 +9,7 @@ and simulated, and must reproduce libcuflynx's model of the same parameterisatio
 cuflynx_parameterisation_omex_test checks that CUFLynx takes the archive's master model, its obs_data and
 params_for_id (when the parameterisation has them), that the run is finite, and that the outputs match
 libcuflynx within 1e-6 at the output times both have. Skips when the CUFLynx binary isn't there;
-C++ versions are not applicable (CUFLynx runs CellML).
+Versions that are not CellML (C++, external models, delayed variables) are not applicable: CUFLynx runs CellML.
 """
 import glob
 import os
@@ -66,7 +66,7 @@ def _run_batch(keys, work_dir):
     jobs, reports, built, models = [], {}, {}, {}
     for mt, version_name, inst_name in keys:
         v = load_version(mt, version_name)
-        if (v.format != 'cellml' and not v.is_supermodule) or v.key in UNCHANGED:
+        if checks.is_non_cellml(v) or v.key in UNCHANGED:
             continue
         spec = v.spec
         inst = v.parameterisation(inst_name)
@@ -95,9 +95,9 @@ def cuflynx_parameterisation_omex_test(parameterisation_key, tmp_path_factory, r
     mt, version_name, inst_name = parameterisation_key
     v = load_version(mt, version_name)
     name = f'cuflynx_parameterisation_omex_test__{inst_name}'
-    if v.format != 'cellml' and not v.is_supermodule:
-        checks.save(v, checks.Result(name, checks.NOT_APPLICABLE, 'C++ version: CUFLynx runs CellML models'))
-        pytest.skip('C++ version')
+    if checks.is_non_cellml(v):
+        checks.save(v, checks.Result(name, checks.NOT_APPLICABLE, phlynx.pipeline_reason(v)))
+        pytest.skip('not a CellML version')
     batch = _batch_of(parameterisation_key, request.session)
     if batch not in _runs:
         work_dir = str(tmp_path_factory.mktemp('omex'))
