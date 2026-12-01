@@ -218,7 +218,7 @@ def test_a_model_with_a_workflow_gets_the_values_in_its_uncalibrated_set_and_its
     default = _system_model(tmp, 'cat/sys_wf', vessels, {'C_ch/E_A': 9, 'D_ch/E_A': 9})
     own = dict(_leaf(4, 'measured by us'), origin='measured')
     uncalibrated = _system_model(tmp, 'cat/sys_wf', vessels, {'C_ch/E_A': 1, 'D_ch/E_A': own}, 'uncalibrated')
-    with open(os.path.join(os.path.dirname(uncalibrated), 'sys_wf_calibration_workflow.json'), 'w') as f:
+    with open(os.path.join(os.path.dirname(default), 'sys_wf_calibration_workflow.json'), 'w') as f:
         f.write('{}')
     systems = calibrate._system_models(os.path.join(tmp, 'system_models'))
     wf = next(m for m in systems if m['key'] == 'cat/sys_wf')

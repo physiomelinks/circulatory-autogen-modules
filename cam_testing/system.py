@@ -12,12 +12,14 @@ Parameter sets:
       the model's values: what generation, the tests and users get unless the spec's
       "parameterisation" names another set. For a model with a calibration workflow it is the
       workflow's result (python -m cam_testing.system write-default), and nothing else writes it;
-      default_calibration.json records the inputs it was calibrated from.
-  parameterisations/uncalibrated/
-      only for a model with a calibration workflow: the workflow's input, uncalibrated_parameters.json,
-      with <model>_calibration_workflow.json, its obs_data, params_for_id, protocols/ and SOURCES.md.
-      A module recalibration (python -m cam_testing.calibrate apply) writes here, never into default,
-      and leaves the workflow stale (workflow_stale) until it is run again. The model is generated with every module library
+      default_calibration.json records the inputs it was calibrated from. The workflow lives beside
+      it: <model>_calibration_workflow.json, its functions file, obs_data, params_for_id, protocols/
+      and SOURCES.md.
+  parameterisations/uncalibrated/uncalibrated_parameters.json
+      only for a model with a calibration workflow: the values the workflow starts from (its
+      target.parameters, ../uncalibrated/uncalibrated_parameters.json). A module recalibration
+      (python -m cam_testing.calibrate apply) writes here, never into default, and leaves the
+      workflow stale (workflow_stale) until it is run again. The model is generated with every module library
 (cam_testing.paths: this repo's modules/, then the extra ones), so its records may name versions of
 either. The reference is one of:
 
@@ -43,7 +45,7 @@ The tests:
   system_invariants_test   the spec's invariants (as for modules)
   system_workflow_current_test
                            a model with a calibration workflow: its default set is the workflow's
-                           result for the inputs in uncalibrated/ now (workflow_stale)
+                           result for its inputs now (workflow_stale)
 """
 import contextlib
 import glob
@@ -109,13 +111,12 @@ class System:
 
     @property
     def workflow_path(self):
-        '''uncalibrated/<model>_calibration_workflow.json, None when the model has no workflow.'''
-        path = os.path.join(self.dir, PARAMETERISATIONS, UNCALIBRATED, f'{self.name}_calibration_workflow.json')
-        return path if os.path.isfile(path) else None
+        '''default/<model>_calibration_workflow.json, None when the model has no workflow.'''
+        return workflow_path(self.dir, self.name)
 
     @property
     def calibration_dir(self):
-        '''Where the model's calibration data are (obs_data, SOURCES.md): uncalibrated/ when the model has a
+        '''Where the model's calibration data are (obs_data, SOURCES.md): default/ when the model has a
         workflow, else the model's directory.'''
         return os.path.dirname(self.workflow_path) if self.workflow_path else self.dir
 
@@ -125,27 +126,38 @@ PARAMETERISATIONS, DEFAULT, UNCALIBRATED = 'parameterisations', 'default', 'unca
 CALIBRATION_RECORD = 'default_calibration.json'
 
 
+def workflow_path(model_dir, name):
+    '''parameterisations/default/<name>_calibration_workflow.json of the system model in model_dir, None when
+    it has no calibration workflow.'''
+    path = os.path.join(model_dir, PARAMETERISATIONS, DEFAULT, f'{name}_calibration_workflow.json')
+    return path if os.path.isfile(path) else None
+
+
 def parameters_path(model_dir, parameterisation=DEFAULT):
     '''parameterisations/<p>/<p>_parameters.json of the system model in model_dir.'''
     return os.path.join(model_dir, PARAMETERISATIONS, parameterisation, f'{parameterisation}_parameters.json')
 
 
 def _workflow_inputs(system):
-    '''{path relative to uncalibrated/: sha256} of every file there but notes (*.md).'''
+    '''{path relative to default/: sha256} of every workflow input: each file in default/ but the workflow's
+    result, notes (*.md) and Python caches (__pycache__/), and in uncalibrated/
+    (../uncalibrated/uncalibrated_parameters.json).'''
     from libcuflynx.calibration_workflow.runner import sha256
     root = os.path.dirname(system.workflow_path)
+    outputs = {os.path.join(root, f'{DEFAULT}_parameters.json'), os.path.join(root, CALIBRATION_RECORD)}
     out = {}
-    for d, dirs, files in os.walk(root):
-        dirs.sort()
-        for f in sorted(files):
-            if not f.endswith('.md') and not f.startswith('.'):
+    for top in (root, os.path.join(system.dir, PARAMETERISATIONS, UNCALIBRATED)):
+        for d, dirs, files in os.walk(top):
+            dirs[:] = sorted(x for x in dirs if x != '__pycache__')
+            for f in sorted(files):
                 path = os.path.join(d, f)
-                out[os.path.relpath(path, root).replace(os.sep, '/')] = sha256(path)
+                if not f.endswith('.md') and not f.startswith('.') and path not in outputs:
+                    out[os.path.relpath(path, root).replace(os.sep, '/')] = sha256(path)
     return out
 
 
 def workflow_stale(system):
-    '''Why the model's default set is not its workflow's result for the inputs in uncalibrated/ now
+    '''Why the model's default set is not its workflow's result for its inputs now
     ([] when it is; None when the model has no workflow): no record of a calibration, or inputs
     changed, added or removed since (e.g. a module recalibration wrote into uncalibrated/).'''
     if not system.workflow_path:
@@ -167,7 +179,7 @@ def write_default(system, run_dir):
     import datetime
     from libcuflynx.calibration_workflow.runner import write_calibrated_parameters_to
     if not system.workflow_path:
-        raise ValueError(f'{system.id} has no calibration workflow ({UNCALIBRATED}/{system.name}_calibration_workflow.json)')
+        raise ValueError(f'{system.id} has no calibration workflow ({DEFAULT}/{system.name}_calibration_workflow.json)')
     path = parameters_path(system.dir)
     write_calibrated_parameters_to(system.workflow_path, run_dir, path, module_library_dirs=library_dirs())
     record = {'date': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),

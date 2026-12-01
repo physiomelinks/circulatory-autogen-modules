@@ -249,7 +249,7 @@
       }
     },
     "system_parameterisations": {
-      "description": "The system model's parameter sets. default is what generation, the tests and users get unless the spec's parameterisation names another set. uncalibrated exists only for a model with a calibration workflow.",
+      "description": "The system model's parameter sets. default is what generation, the tests and users get unless the spec's parameterisation names another set. uncalibrated (the values its calibration workflow starts from) exists only for a model with a calibration workflow, which is in default/.",
       "files": {
         "required": [],
         "optional": []
@@ -267,25 +267,14 @@
       }
     },
     "system_default": {
-      "description": "The model's main values. For a model with a calibration workflow they are the workflow's result, written with python -m cam_testing.system write-default, and nothing else writes them; default_calibration.json records the sha256 of each workflow input (each file in uncalibrated/ but notes) they were calibrated from, and the model's workflow is stale when those differ (system_workflow_current_test). Without a workflow they are the model's values, and a module recalibration (python -m cam_testing.calibrate apply) writes into them.",
+      "description": "The model's main values, and its calibration workflow when it has one. With a workflow the values are its result, written with python -m cam_testing.system write-default, and nothing else writes them; default_calibration.json records the sha256 of each workflow input (each file here but the result and notes, and ../uncalibrated/uncalibrated_parameters.json) they were calibrated from, and the model's workflow is stale when those differ (system_workflow_current_test). The workflow {model}_calibration_workflow.json (libcuflynx's; its target.parameters is ../uncalibrated/uncalibrated_parameters.json) sits beside them with its functions file {model}_operation_funcs.py (the operations, cost and modifier functions its steps name; the name libcuflynx's WorkflowBuilder writes), its obs_data and params_for_id, the obs_data files its steps name (prediction and figure protocols) under protocols/, their data sources in SOURCES.md, and notes. Without a workflow they are the model's values, and a module recalibration (python -m cam_testing.calibrate apply) writes into them.",
       "files": {
         "required": [
           "default_parameters.json"
         ],
         "optional": [
-          "default_calibration.json"
-        ]
-      },
-      "directories": []
-    },
-    "system_uncalibrated": {
-      "description": "The calibration workflow's input: uncalibrated_parameters.json (the values it starts from, which a module recalibration writes into, but a value given its own origin), the workflow {model}_calibration_workflow.json (libcuflynx's), its functions file {model}_operation_funcs.py (the operations, cost and modifier functions its steps name; the name libcuflynx's WorkflowBuilder writes), its obs_data and params_for_id, the obs_data files its steps name (prediction and figure protocols) under protocols/, their data sources in SOURCES.md, and notes.",
-      "files": {
-        "required": [
-          "uncalibrated_parameters.json",
-          "{model}_calibration_workflow.json"
-        ],
-        "optional": [
+          "default_calibration.json",
+          "{model}_calibration_workflow.json",
           "{model}_obs_data.json",
           "{model}_params_for_id.json",
           "{model}_operation_funcs.py",
@@ -296,6 +285,17 @@
       "directories": [
         "protocols"
       ]
+    },
+    "system_uncalibrated": {
+      "description": "The values the calibration workflow in default/ starts from, uncalibrated_parameters.json, which a module recalibration writes into (but a value given its own origin), and notes. Only for a model with a calibration workflow.",
+      "files": {
+        "required": [
+          "uncalibrated_parameters.json"
+        ],
+        "optional": [],
+        "data_file_pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\.md$"
+      },
+      "directories": []
     },
     "reference": {
       "description": "The reference the system model must reproduce: circulatory_autogen's original model (its own module names), or a ready CellML model; not checked.",

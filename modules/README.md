@@ -595,10 +595,10 @@ system_models/<category>/<model>/
     default/                     the model's values, which win over the parameterisations' (required)
       default_parameters.json
       default_calibration.json   with a workflow: the inputs default was calibrated from (written with it)
-    uncalibrated/                only for a model with a calibration workflow: the workflow's input
-      uncalibrated_parameters.json, <model>_calibration_workflow.json,
-      <model>_operation_funcs.py (its functions file, optional),
-      its obs_data and params_for_id, protocols/, SOURCES.md, notes
+      <model>_calibration_workflow.json, <model>_operation_funcs.py (its functions file, optional),
+      its obs_data and params_for_id, protocols/, SOURCES.md, notes   a model with a calibration workflow
+    uncalibrated/                only for a model with a calibration workflow
+      uncalibrated_parameters.json   the values the workflow starts from
   <model>_obs_data.json, <model>_params_for_id.json, SOURCES.md   a model without a workflow (optional)
   <model>_parameters_unfinished.json   (optional)
   <model>_phlynx.png             a screenshot of the model's root canvas in PhLynx (optional; the page's figure)
@@ -609,10 +609,13 @@ system_models/<category>/<model>/
 ```
 
 **Parameter sets.** `default` is what generation, the tests and users get, unless the spec's
-`parameterisation` names another set. A model with a calibration workflow keeps the workflow's input,
-the values it starts from, in `uncalibrated`; its result is the default set, written with
-`python -m cam_testing.system write-default <category>/<model> <run dir>` (from a complete, current run;
-it also writes `default_calibration.json`, the sha256 of each input in `uncalibrated/` but notes).
+`parameterisation` names another set. A model with a calibration workflow keeps the workflow, with
+its functions file, obs_data, params_for_id, protocols/ and SOURCES.md, in `default/`, beside its
+result; only the values it starts from are in `uncalibrated/uncalibrated_parameters.json` (the
+workflow's `target.parameters`: `../uncalibrated/uncalibrated_parameters.json`). Its result is the
+default set, written with `python -m cam_testing.system write-default <category>/<model> <run dir>`
+(from a complete, current run; it also writes `default_calibration.json`, the sha256 of each input: the
+files in `default/` but the result and notes, and `../uncalibrated/uncalibrated_parameters.json`).
 Nothing else writes that default set. A module recalibration (`calibrate apply`) writes into
 `uncalibrated` and leaves the workflow stale: `system_workflow_current_test` fails, and the model's
 page says so, until the workflow is run again and its result written. Until then the default set keeps
