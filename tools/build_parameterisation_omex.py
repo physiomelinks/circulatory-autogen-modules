@@ -7,7 +7,7 @@ Builds a COMBINE archive (.omex) for every parameterisation of every version, fr
     python tools/build_parameterisation_omex.py --version heart/Argus2026_v01
     python tools/build_parameterisation_omex.py --module vessels --shard 2/6 --shard-stage omex   # one CI shard
 
-C++ (module_format cpp) versions are skipped: CUFLynx runs CellML models.
+Versions that are not CellML (C++, external models, delayed variables) are skipped: CUFLynx runs CellML models.
 """
 import argparse
 import os
@@ -16,7 +16,7 @@ import traceback
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from cam_testing import library, omex  # noqa: E402
+from cam_testing import checks, library, omex  # noqa: E402
 
 
 def main(argv=None):
@@ -34,7 +34,7 @@ def main(argv=None):
         versions = [v for v in versions if v.mtype.name in wanted]
     built, failed, skipped = 0, [], 0
     for v in versions:
-        if v.format != 'cellml' and not v.is_supermodule:
+        if checks.is_non_cellml(v):
             skipped += 1
             continue
         for inst in v.parameterisations():

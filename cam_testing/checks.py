@@ -476,12 +476,25 @@ def is_cpp(component):
     return fmt == 'cpp' or (fmt == 'external_api' and not is_external_api(component))
 
 
+DELAY_NOT_APPLICABLE = ('delayed variables (delay_info in the module config): libcuflynx builds them only as C++ '
+                        '(model_type cpp) and refuses them in a CellML model, so the CellML simulation checks do not '
+                        'apply; run_test generates the C++ model and checks it compiles')
+
+
+def has_delay(component):
+    """A component with delayed variables (delay_info): libcuflynx generates it only as C++ (model_type cpp)."""
+    return bool(component.config.get('delay_info'))
+
+
 def is_non_cellml(component):
-    """Not simulated through CellML: a C++ coupling component or an external Python (e.g. FEniCS) model."""
-    return is_cpp(component) or is_external_api(component)
+    """Not simulated through CellML: a C++ coupling component, an external Python (e.g. FEniCS) model, or a
+    component with delayed variables."""
+    return is_cpp(component) or is_external_api(component) or has_delay(component)
 
 
 def non_cellml_reason(component):
+    if has_delay(component):
+        return DELAY_NOT_APPLICABLE
     return EXTERNAL_NOT_APPLICABLE if is_external_api(component) else CPP_NOT_APPLICABLE
 
 
@@ -541,11 +554,12 @@ def external_model_check(cm):
     return _guard(cm.component, 'run_test', check)
 
 
-def cpp_generation_check(cm):
+def cpp_generation_check(cm, couple_to_1d=True):
     '''
-    run_test for a C++ 1D-solver component: its test network (harness) is generated through
-    libcuflynx's C++ 0D-1D path (model_type cpp, couple_to_1d) from this library, and the generated
-    model0d.cc must compile (g++ -fsyntax-only against the SUNDIALS headers).
+    run_test for a component libcuflynx builds only as C++: its test network (harness) is generated
+    through libcuflynx's C++ path (model_type cpp) from this library, and the generated model0d.cpp
+    must compile (g++ -fsyntax-only). ``couple_to_1d``: a 1D-solver component, generated with its
+    0D-1D coupler; False for a 0D component with delayed variables (delay_info).
     '''
     import shutil
     import subprocess
@@ -558,7 +572,7 @@ def cpp_generation_check(cm):
         res = os.path.join(work, 'resources')
         harness._write_resources(component, res, prefix, {})
         cfg = {'file_prefix': prefix, 'input_param_file': f'{prefix}_parameters.json', 'model_type': 'cpp',
-               'solver': 'RK4', 'couple_to_1d': True, 'resources_dir': res,
+               'solver': 'RK4', 'couple_to_1d': couple_to_1d, 'resources_dir': res,
                'generated_models_dir': os.path.join(work, 'generated_models'),
                'cpp_generated_models_dir': os.path.join(work, 'cpp_out'), 'cpp_1d_model_config_path': None,
                'module_library_dirs': library_dirs(), 'use_builtin_modules': False, 'DEBUG': False,
@@ -573,22 +587,26 @@ def cpp_generation_check(cm):
             log.write(f'\nlibcuflynx exited ({e.code})')
         tail = [l for l in log.getvalue().splitlines() if l.strip()][-6:]
         if not ok:
-            return Result('run_test', FAILED, 'C++ 0D-1D generation failed: ' + (tail[-1] if tail else ''), details=tail)
+            return Result('run_test', FAILED, f'C++ {"0D-1D " if couple_to_1d else ""}generation failed: '
+                          + (tail[-1] if tail else ''), details=tail)
         # libcuflynx's template generator writes model0d.cpp (+ model0d_core.c/.h); the previous
         # generator wrote one model0d.cc
-        out_dir = cfg['cpp_generated_models_dir']
+        # (uncoupled, it goes to the model folder)
+        out_dir = cfg['cpp_generated_models_dir'] if couple_to_1d else os.path.join(cfg['generated_models_dir'], prefix)
         src = os.path.join(out_dir, 'model0d.cpp' if os.path.isfile(os.path.join(out_dir, 'model0d.cpp'))
                            else 'model0d.cc')
-        coupler = [f for f in os.listdir(cfg['cpp_generated_models_dir']) if f.endswith('_coupler1d0d.json')]
-        metrics = {'generated': sorted(os.listdir(cfg['cpp_generated_models_dir'])), 'coupler': coupler}
+        coupler = [f for f in os.listdir(out_dir) if f.endswith('_coupler1d0d.json')]
+        metrics = {'generated': sorted(os.listdir(out_dir)), 'coupler': coupler}
         gxx = shutil.which('g++')
+        what = 'the C++ 0D model and 0D-1D coupler' if couple_to_1d else 'the C++ 0D model with its delayed variables'
         if not gxx:
-            return Result('run_test', PASSED, 'generated the C++ 0D model and 0D-1D coupler (g++ not available, '
-                          'compilation not checked)', metrics)
+            return Result('run_test', PASSED, f'generated {what} (g++ not available, compilation not checked)', metrics)
         p = subprocess.run([gxx, '-std=c++17', '-fsyntax-only', f'-I{out_dir}', src], capture_output=True, text=True)
         if p.returncode != 0:
             return Result('run_test', FAILED, f'generated {os.path.basename(src)} does not compile: '
                           + (p.stderr.strip().splitlines() or [''])[0][:300], metrics, details=p.stderr.splitlines()[:20])
+        if not couple_to_1d:
+            return Result('run_test', PASSED, f'generated {what} ({os.path.basename(src)}) and it compiles', metrics)
         return Result('run_test', PASSED, f'generated the C++ 0D model coupled to the 1D vessel ({os.path.basename(src)}, '
                       f'{", ".join(coupler)}) and it compiles; the 1D solver itself is not runnable here', metrics)
     return _guard(cm.component, 'run_test', check)
@@ -600,6 +618,8 @@ def run_test(cm):
         return external_model_check(cm)
     if is_cpp(cm.component):
         return cpp_generation_check(cm)
+    if has_delay(cm.component):
+        return cpp_generation_check(cm, couple_to_1d=False)
 
     def check():
         point = _run_point(cm)
