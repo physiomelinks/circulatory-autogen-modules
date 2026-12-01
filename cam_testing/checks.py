@@ -2040,7 +2040,8 @@ def _baseline_obs_data(cm, v):
 def validation_test_calibrate(cm):
     '''
     Calibrate to the parameterisation's obs_data with libcuflynx parameter identification, then
-    validate on its held-out data; writes the parameterisation's calibrated parameters. Not
+    validate on its held-out data; writes the calibrated parameters to the parameterisation's results folder
+    (``calibrate keep`` commits them). Not
     applicable to a parameterisation without obs_data ("no calibration data in this parameterisation"); see version_calibration.
     '''
     def check():

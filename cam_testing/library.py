@@ -22,8 +22,8 @@ Layout (modules/README.md and modules/directory_schema.json describe it in full)
                 <p>_obs_data.json                         optional: calibration data (data_items) and
                                                           held-out data (prediction_items with a value)
                 <p>_params_for_id.json                    optional
-                <p>_calibrated_parameters.json            written by calibration (committed)
-                <p>_calibration.json                      written by calibration (committed)
+                <p>_calibrated_parameters.json            a calibration's result, committed with
+                <p>_calibration.json                      python -m cam_testing.calibrate keep
 
 A module_type directory is any directory under modules/ with a versions/ subdirectory. A module_type
 may contain the module_types that only exist within it (nested module_types: its other
@@ -860,6 +860,17 @@ class Parameterisation:
     @property
     def results_dir(self):
         return os.path.join(self.version.results_dir, PARAMETERISATIONS, self.name)
+
+    @property
+    def calibrated_parameters_result_path(self):
+        '''Where validation_test_calibrate writes the calibrated parameters: the results folder, not the
+        library (``calibrate keep`` copies them to calibrated_parameters_path).'''
+        return os.path.join(self.results_dir, os.path.basename(self.calibrated_parameters_path))
+
+    @property
+    def calibration_result_path(self):
+        '''Where validation_test_calibrate writes its summary (``calibrate keep`` copies it to calibration_path).'''
+        return os.path.join(self.results_dir, os.path.basename(self.calibration_path))
 
     def data_files(self):
         '''Every file of the parameterisation except its parameters.'''
