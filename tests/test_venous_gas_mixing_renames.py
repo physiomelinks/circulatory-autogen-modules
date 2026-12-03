@@ -6,8 +6,8 @@ import copy
 import numpy as np
 import pytest
 
-from cam_testing import harness, library, module_array
-from cam_testing import system as systems
+from physiome_modules_testing import harness, library, module_array
+from physiome_modules_testing import system as systems
 
 # records of circulatory_autogen's resources/control_parasymp_module_array.csv
 CA_CONTROL_PARASYMP = [
@@ -38,7 +38,7 @@ def test_ca_gas_exchange_records_resolve_to_the_flux_port_version_and_the_mixer(
 def test_the_resolved_versions_have_the_flux_ports():
     versions = _versions()
     if 'venous_gas_mixing/ArgusUNPUBLISHED_v01' not in versions:
-        pytest.skip('venous_gas_mixing is not in this library yet (circulatory-autogen-modules#53)')
+        pytest.skip('venous_gas_mixing is not in this library yet (physiome-modules#53)')
     ge = versions['tissue_GE_simple/Ursino2001_v02'].config
     mixer = versions['venous_gas_mixing/ArgusUNPUBLISHED_v01'].config
     assert 'gas_flux_port' in {p['port_type'] for p in ge['exit_ports']}
@@ -51,7 +51,7 @@ def test_an_unconnected_mixer_gives_zeros(tmp_path, monkeypatch):
     pytest.importorskip('libcuflynx')
     pytest.importorskip('myokit')
     if 'venous_gas_mixing/ArgusUNPUBLISHED_v01' not in _versions():
-        pytest.skip('venous_gas_mixing is not in this library yet (circulatory-autogen-modules#53)')
+        pytest.skip('venous_gas_mixing is not in this library yet (physiome-modules#53)')
     version = library.load_version('venous_gas_mixing', 'ArgusUNPUBLISHED_v01')
     monkeypatch.delitem(version.spec, 'harness')
     model = harness.generate(version, str(tmp_path))

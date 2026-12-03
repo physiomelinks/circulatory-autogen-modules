@@ -17,7 +17,7 @@ with a copy of the old tree (the script refuses to read the new layout).
 Historical: this made the first versions layout (categories cardiac and cell/neurons). The later move
 to nested module_types (cell/neuron and heart as module_types holding their parts, the alternative
 hearts as versions of heart) was done by hand and is not in the map; modules/README.md describes the
-current layout, and cam_testing.library.HEART_VERSION_RENAMES the heart renames.
+current layout, and physiome_modules_testing.library.HEART_VERSION_RENAMES the heart renames.
 """
 import collections
 import glob

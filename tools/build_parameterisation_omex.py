@@ -1,6 +1,6 @@
 """
 Builds a COMBINE archive (.omex) for every parameterisation of every version, from the library's files
-(see cam_testing/omex.py): load one in CUFLynx to investigate that parameter set.
+(see physiome_modules_testing/omex.py): load one in CUFLynx to investigate that parameter set.
 
     python tools/build_parameterisation_omex.py                       # every parameterisation
     python tools/build_parameterisation_omex.py --module Lotka_Volterra --module neuron
@@ -16,20 +16,20 @@ import traceback
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from cam_testing import checks, library, omex  # noqa: E402
+from physiome_modules_testing import checks, library, omex  # noqa: E402
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--module', action='append', default=[], help='module_type (with those nested in it) or path under modules/ (repeatable)')
     ap.add_argument('--version', action='append', default=[], help='<module_type>/<version> (repeatable)')
-    ap.add_argument('--shard', default=None, metavar='K/N', help='only shard K of N of the selected module_types (cam_testing/shards.py)')
+    ap.add_argument('--shard', default=None, metavar='K/N', help='only shard K of N of the selected module_types (physiome_modules_testing/shards.py)')
     ap.add_argument('--shard-stage', default='omex', help='whose durations balance --shard (default omex)')
     args = ap.parse_args(argv)
     versions = ([library.version_by_key(k) for k in args.version] if args.version
                 else library.all_versions(args.module or None))
     if args.shard:
-        from cam_testing.shards import shard_module_types
+        from physiome_modules_testing.shards import shard_module_types
         wanted = shard_module_types(args.module, args.shard_stage, args.shard)
         versions = [v for v in versions if v.mtype.name in wanted]
     built, failed, skipped = 0, [], 0

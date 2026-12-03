@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from cam_testing import supermodule
+from physiome_modules_testing import supermodule
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _spec = importlib.util.spec_from_file_location('heart_to_supermodule',
@@ -102,7 +102,7 @@ def test_names_become_paths_under_the_heart(tmp_path):
 
 
 def test_supermodule_equivalence_compares_wrapped_and_reciprocal(monkeypatch):
-    from cam_testing import system as systems
+    from physiome_modules_testing import system as systems
     t = np.linspace(0, 1, 5)
     a_eff = np.array([0.0, 0.25, 0.5, 0.75, 1.0])
     ref = {'heart/mt': np.array([0.2, 0.6, 1.0 - 1e-9, 0.4, 0.8]), 'heart/L_aov': 1.0 / (a_eff + 1e-9)}
@@ -128,8 +128,8 @@ def test_supermodule_equivalence_compares_wrapped_and_reciprocal(monkeypatch):
 def test_a_harness_row_may_be_a_supermodule_record():
     """A heart version's test network feeds ra and la through per_submodule_inputs, so its "mod" row is
     a record; the ledger counts the network's other versions as the version's dependencies."""
-    from cam_testing import ledger, module_array
-    from cam_testing.library import load_version
+    from physiome_modules_testing import ledger, module_array
+    from physiome_modules_testing.library import load_version
     mod = {'name': 'mod', 'module_type': 'heart', 'module_subtype': 'Argus2026_v01',
            'per_submodule_inputs': {'ra': ['ra_in']}}
     records = module_array.from_rows([['ra_in', 'constant', 'inlet_flow', '', 'mod', 'default'], mod])

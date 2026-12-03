@@ -8,7 +8,7 @@ equivalence: {status: not_applicable, reason: 'no reference: circulatory_autogen
     uses a heart supermodule; closed_loop_cvs/obsolete_3compartment is the library''s flat-heart check'}
 invariants: []
 notes: ['the original heart had fewer than two outputs, so circulatory_autogen added par/pvn implicitly; they are explicit
-    here', 'Converted to a heart supermodule in physiomelinks/circulatory-autogen-modules#35. Before the conversion it reproduced
+    here', 'Converted to a heart supermodule in physiomelinks/physiome-modules#35. Before the conversion it reproduced
     circulatory_autogen''s flat-heart original (system_equivalence_test); the conversion kept its outputs identical (283 outputs,
     worst 0.0). The flat-heart reference was then removed. closed_loop_cvs/obsolete_3compartment, the one flat-heart system
     model, is the flat-heart check: heart Argus2026_v01''s supermodule.equivalent entry requires closed_loop_cvs/3compartment

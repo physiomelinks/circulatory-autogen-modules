@@ -3,7 +3,7 @@ The calibration figures of constant data items (calibrate.constant_item_curves, 
 an I-V experiment's items become one curve against the voltage it steps, a two-point ratio experiment's
 ratio a point, its two helper currents nothing, and curves a source figure lists together share a figure.
 """
-from cam_testing import calibrate, plots
+from physiome_modules_testing import calibrate, plots
 
 
 def _item(name, e, s, value, std=1.0, **kw):

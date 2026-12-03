@@ -27,7 +27,7 @@ def _pins():
 
 def test_every_pin_is_exact_and_libcuflynx_is_left_to_requirements():
     pins = _pins()
-    assert 'libcuflynx' not in pins and 'cam-testing' not in pins
+    assert 'libcuflynx' not in pins and 'physiome-modules-testing' not in pins
 
 
 def test_the_pins_satisfy_the_package_dependencies():

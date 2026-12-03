@@ -7,7 +7,7 @@ end-to-end run with a real CellML reference is in tests/test_external_repo.py.
 import numpy as np
 import pytest
 
-from cam_testing import system as systems
+from physiome_modules_testing import system as systems
 
 
 def _system(tmp_path, spec=None, files=()):

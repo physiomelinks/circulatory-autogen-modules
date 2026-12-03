@@ -1,6 +1,6 @@
 """
 Converts module arrays from CSV (name, module_subtype, module_type, inp_instances, out_instances)
-to JSON records (<prefix>_module_array.json; see cam_testing/module_array.py) and removes the CSV.
+to JSON records (<prefix>_module_array.json; see physiome_modules_testing/module_array.py) and removes the CSV.
 A CSV in libcuflynx's older columns is converted first with `cuflynx-upgrade module-array`.
 
     python tools/convert_module_arrays.py                    # every system_models/**/_module_array.csv
@@ -14,7 +14,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from cam_testing import module_array  # noqa: E402
+from physiome_modules_testing import module_array  # noqa: E402
 
 
 def csv_module_arrays(skip=()):

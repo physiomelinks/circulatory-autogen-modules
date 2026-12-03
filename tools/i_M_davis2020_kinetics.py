@@ -201,7 +201,7 @@ def _chain(helper, names, segments, outputs, starts=None):
     """Runs the helper through ``segments`` [(params {name: value}, n_runs)], continuing from the
     previous state; returns (t, {output: array}) concatenated. ``starts`` (a list) receives each
     segment's first sample index (its first sample is the state at the switch, at the new parameters)."""
-    from cam_testing import harness
+    from physiome_modules_testing import harness
     import contextlib
     helper.reset_states()
     ts, outs, t0 = [], {o: [] for o in outputs}, 0.0
@@ -249,8 +249,8 @@ def build_report():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    from cam_testing import checks, harness
-    from cam_testing.library import load_version
+    from physiome_modules_testing import checks, harness
+    from physiome_modules_testing.library import load_version
 
     with open(os.path.join(IDIR, f'{PARAMETERISATION}_obs_data.json')) as f:
         obs = json.load(f)
@@ -571,8 +571,8 @@ def build_gm_report():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    from cam_testing import checks, harness
-    from cam_testing.library import load_version
+    from physiome_modules_testing import checks, harness
+    from physiome_modules_testing.library import load_version
 
     with open(os.path.join(GM_IDIR, f'{GM_PARAMETERISATION}_obs_data.json')) as f:
         obs = json.load(f)
@@ -757,8 +757,8 @@ If tau_w changes, recalibrate this parameterisation.</p>
 <p><b>Redo.</b> Edit <code>parameterisations/{GM_PARAMETERISATION}/{GM_PARAMETERISATION}_obs_data.json</code> (value, std, Cm, protocol), then:</p>
 <pre>venv/bin/python -m pytest tests/test_modules.py --component i_M/Argus2026_v01 \\
     -k 'calibrate and {GM_PARAMETERISATION}' --include-unreviewed
-venv/bin/python -m cam_testing.calibrate apply i_M/Argus2026_v01 {GM_PARAMETERISATION} --dry-run
-venv/bin/python -m cam_testing.calibrate apply i_M/Argus2026_v01 {GM_PARAMETERISATION}
+venv/bin/python -m physiome_modules_testing.calibrate apply i_M/Argus2026_v01 {GM_PARAMETERISATION} --dry-run
+venv/bin/python -m physiome_modules_testing.calibrate apply i_M/Argus2026_v01 {GM_PARAMETERISATION}
 venv/bin/python tools/i_M_davis2020_kinetics.py gm-report</pre>
 <p class="muted"><code>apply</code> writes rho_M to the i_M default, soma sympathetic (rho_M_i_M), the monolithic soma (rho_M) and SN_simple / SN_simple_flat.</p></div></div>
 """

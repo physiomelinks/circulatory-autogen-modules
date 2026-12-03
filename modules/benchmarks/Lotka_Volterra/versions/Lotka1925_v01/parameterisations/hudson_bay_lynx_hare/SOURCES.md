@@ -21,7 +21,7 @@
 
 **Sigma of every item:** 0.25 × the value (checked in the obs_data). This matches the σ ≈ 0.25 of
 Carpenter's lognormal error, but nothing here records that it was chosen for that reason
-(unconfirmed). The scalar features' sigmas follow cam_testing.calibrate.feature_items.
+(unconfirmed). The scalar features' sigmas follow physiome_modules_testing.calibrate.feature_items.
 
 ## mod/x
 
@@ -64,7 +64,7 @@ Carpenter's lognormal error, but nothing here records that it was chosen for tha
 - Kind: derived (the maximum of x_validation)
 - Role: held out
 - Data reference: hewitt1921conservation; from x_validation
-- Obtained: computed from x_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from x_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: x_validation's std at that year.
 
 ## x_mean_validation
@@ -72,7 +72,7 @@ Carpenter's lognormal error, but nothing here records that it was chosen for tha
 - Kind: derived (the mean of x_validation)
 - Role: held out
 - Data reference: hewitt1921conservation; from x_validation
-- Obtained: computed from x_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from x_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: propagated, sqrt(Σ std²) / n.
 
 ## y_max_validation
@@ -80,7 +80,7 @@ Carpenter's lognormal error, but nothing here records that it was chosen for tha
 - Kind: derived (the maximum of y_validation)
 - Role: held out
 - Data reference: hewitt1921conservation; from y_validation
-- Obtained: computed from y_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from y_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: y_validation's std at that year.
 
 ## y_min_validation
@@ -88,7 +88,7 @@ Carpenter's lognormal error, but nothing here records that it was chosen for tha
 - Kind: derived (the minimum of y_validation)
 - Role: held out
 - Data reference: hewitt1921conservation; from y_validation
-- Obtained: computed from y_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from y_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: y_validation's std at that year.
 
 ## y_mean_validation
@@ -96,5 +96,5 @@ Carpenter's lognormal error, but nothing here records that it was chosen for tha
 - Kind: derived (the mean of y_validation)
 - Role: held out
 - Data reference: hewitt1921conservation; from y_validation
-- Obtained: computed from y_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from y_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: propagated, sqrt(Σ std²) / n.

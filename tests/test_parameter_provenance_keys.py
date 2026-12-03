@@ -4,7 +4,7 @@ import json
 import pytest
 
 pytest.importorskip('libcuflynx.utilities.parameters_file')
-from cam_testing.suite.test_structure import _parameters_file_problems  # noqa: E402
+from physiome_modules_testing.suite.test_structure import _parameters_file_problems  # noqa: E402
 
 
 def _write(tmp_path, leaf):

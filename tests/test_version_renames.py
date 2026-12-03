@@ -1,7 +1,7 @@
 '''Versions renamed in module PRs (a library's version_renames.json) extend the legacy rename map.'''
 import json
 
-from cam_testing import library
+from physiome_modules_testing import library
 
 
 def _with(monkeypatch, tmp_path, entries, earlier):

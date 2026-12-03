@@ -1,5 +1,5 @@
 """
-cam_testing.calibrate apply: a parameterisation's calibrated values reach the version's default
+physiome_modules_testing.calibrate apply: a parameterisation's calibrated values reach the version's default
 parameterisation, every instance of it in a supermodule version's template (its default parameterisation,
 nested by instance) and in each system model's parameters file (<vessel>[/<submodule>]/<var>, whatever the
 instance's values started from), and the monolithic counterparts named by a supermodule's equivalent
@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from libcuflynx.utilities import parameters_file as pf
 from libcuflynx.utilities import params_for_id_file as pfi
 
-from cam_testing import calibrate
+from physiome_modules_testing import calibrate
 
 
 def _leaf(value, reference='its own', sourced=None):
@@ -195,7 +195,7 @@ def test_apply_plan_and_write(tmp_path):
 
 
 def test_apply_dry_run_writes_nothing(tmp_path, monkeypatch):
-    from cam_testing import library
+    from physiome_modules_testing import library
     chamber, versions, systems = _library(str(tmp_path))
     monkeypatch.setattr(library, 'version_by_key', lambda key: chamber)
     paths = [chamber.default_parameterisation.parameters_path, versions[1].instance_parameters_path] + \
@@ -227,7 +227,7 @@ def test_a_model_with_a_workflow_gets_the_values_in_its_uncalibrated_set_and_its
         os.path.join('sys_flat', 'parameterisations', 'default', 'default_parameters.json'))
     before = open(default).read()
     lines = []
-    from cam_testing import library
+    from physiome_modules_testing import library
     import pytest
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(library, 'version_by_key', lambda key: chamber)
@@ -240,7 +240,7 @@ def test_a_model_with_a_workflow_gets_the_values_in_its_uncalibrated_set_and_its
         'C_ch']['E_A']['value'] == repr(2.5000001)
     assert [x for x in lines if 'stale' in x] == [
         'system model cat/sys_wf: its calibration workflow is stale: rerun it to refresh its default set '
-        '(python -m cam_testing.system write-default cat/sys_wf <run dir>)']
+        '(python -m physiome_modules_testing.system write-default cat/sys_wf <run dir>)']
 
 
 def test_an_entry_shared_by_two_variables_sets_and_applies_both(tmp_path):

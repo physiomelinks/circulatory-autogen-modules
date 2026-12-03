@@ -1,6 +1,6 @@
 """
 Rekey every BibTeX key in the library to the 2026-10-06 convention, <first author's surname><year><first
-significant title word>, all lowercase ASCII (belluzzi1986quantitative; cam_testing.bib.convention_key),
+significant title word>, all lowercase ASCII (belluzzi1986quantitative; physiome_modules_testing.bib.convention_key),
 and merge entries that cite the same paper under two keys.
 
     venv/bin/python tools/rekey_bib.py --dry-run    # print the map, the merges and every change, write nothing
@@ -29,7 +29,7 @@ How a key is recognised outside the .bib files, so that nothing that merely look
 
 Keys:
 - each old key's entry (its first occurrence; every occurrence of a key must give the same new key) gives
-  the new key with cam_testing.bib.convention_key;
+  the new key with physiome_modules_testing.bib.convention_key;
 - two old keys whose entries are the same paper (same DOI, or same title and year) share the key (merged);
 - two different papers with the same key both take further title words until they differ
   (deterministic; listed as collisions in the map);
@@ -50,7 +50,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from cam_testing import bib  # noqa: E402
+from physiome_modules_testing import bib  # noqa: E402
 
 MAP_PATH = os.path.join(REPO, 'tools', 'bib_rekey_map.json')
 EXCLUDED_DIRS = ('modules/system/', 'modules/poiseuille_transport/', 'handovers/')
@@ -325,7 +325,7 @@ def main():
         per_file = files
     unused = sorted(k for k in changed if per_key[k] == 0)
     summary = {
-        'convention': '<first author surname><year><first significant title word>, lowercase ASCII (cam_testing.bib.convention_key)',
+        'convention': '<first author surname><year><first significant title word>, lowercase ASCII (physiome_modules_testing.bib.convention_key)',
         'n_keys_rekeyed': len(changed), 'n_keys_after': len(set(new_of.values())),
         'n_merged_pairs': sum(len(v) - 1 for v in merges.values()), 'n_collisions': len(collisions),
         'n_bib_files': len(bibs), 'n_bib_entries_renamed': n_ren, 'n_bib_entries_dropped': n_drop,

@@ -9,8 +9,8 @@ import os
 import shutil
 from types import SimpleNamespace
 
-from cam_testing import checks, report
-from cam_testing.library import (DEFAULT_LICENCE, ModuleType, load_version, normalise_config_entry, to_phlynx_entry,
+from physiome_modules_testing import checks, report
+from physiome_modules_testing.library import (DEFAULT_LICENCE, ModuleType, load_version, normalise_config_entry, to_phlynx_entry,
                                  with_record_keys)
 
 
@@ -242,7 +242,7 @@ def test_assembled_site_holds_the_images_its_version_page_links_to(tmp_path):
     images are copied beside its page, at the paths the page's <img src> give (and nothing else from them).'''
     import re
     import external_repo
-    from cam_testing import paths
+    from physiome_modules_testing import paths
     root = external_repo.make(str(tmp_path / 'repo'))
     vdir = os.path.join(root, 'modules', 'boundary_conditions', external_repo.MT, 'versions', external_repo.VERSION)
     svg = '<svg xmlns="http://www.w3.org/2000/svg"/>'

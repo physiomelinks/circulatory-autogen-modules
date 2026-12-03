@@ -11,8 +11,8 @@ import json
 import numpy as np
 import pytest
 
-from cam_testing import checks, harness
-from cam_testing.library import load_version, protocol_problems
+from physiome_modules_testing import checks, harness
+from physiome_modules_testing.library import load_version, protocol_problems
 
 # u_in is 2000 J/m3 above u_out, then ramps to 2000 below it
 TRACE_T = [0.0, 0.1, 0.2]

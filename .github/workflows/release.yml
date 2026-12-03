@@ -34,13 +34,13 @@ jobs:
       - name: The tag is vYYYY.MM.N
         env:
           TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
-        run: python -c "import os; from cam_testing.release import check_tag; check_tag(os.environ['TAG'])"
+        run: python -c "import os; from physiome_modules_testing.release import check_tag; check_tag(os.environ['TAG'])"
       # renames.json in step, the pairs libcuflynx writes itself, the asset reproducible
       - run: python -m pytest tests/test_release.py tests/test_structure.py
       - name: Build the asset
         env:
           TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
-        run: python -m cam_testing.release asset "$TAG" --out-dir dist
+        run: python -m physiome_modules_testing.release asset "$TAG" --out-dir dist
       - uses: actions/upload-artifact@v4
         with:
           name: release-asset

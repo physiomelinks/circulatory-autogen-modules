@@ -11,9 +11,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from cam_testing import pytest_plugin
-from cam_testing import checks, harness, phlynx, report
-from cam_testing.library import Parameter, all_versions, load_version
+from physiome_modules_testing import pytest_plugin
+from physiome_modules_testing import checks, harness, phlynx, report
+from physiome_modules_testing.library import Parameter, all_versions, load_version
 
 
 # ---- uniform columns ----------------------------------------------------------------------------

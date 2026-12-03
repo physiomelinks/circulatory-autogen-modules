@@ -26,7 +26,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from cam_testing.library import config_format, to_phlynx_entry  # noqa: E402
+from physiome_modules_testing.library import config_format, to_phlynx_entry  # noqa: E402
 
 
 def convert_entry(entry):

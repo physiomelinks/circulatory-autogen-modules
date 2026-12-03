@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "description": "(module_type, module_subtype) pairs this library no longer has -> the version that replaces each: circulatory_autogen's built-in modules and this library's renamed versions. Entries with \"by\": \"cuflynx-upgrade junctions\" are the junction module types, which that command converts (it renames variables too). Written by python -m cam_testing.release renames.",
+ "description": "(module_type, module_subtype) pairs this library no longer has -> the version that replaces each: circulatory_autogen's built-in modules and this library's renamed versions. Entries with \"by\": \"cuflynx-upgrade junctions\" are the junction module types, which that command converts (it renames variables too). Written by python -m physiome_modules_testing.release renames.",
  "renames": [
   {
    "from": [
