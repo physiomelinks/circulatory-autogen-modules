@@ -45,7 +45,7 @@ import yaml
 from physiome_modules_testing import paths
 
 # The repo root, its modules/ (the primary library), system_models/ and reviews/ come from
-# physiome_modules_testing.paths (configurable: CAM_REPO_ROOT, [tool.physiome_modules_testing], --cam-root), read when used:
+# physiome_modules_testing.paths (configurable: PHYSIOME_MODULES_REPO_ROOT, [tool.physiome_modules_testing], --pm-root), read when used:
 # library.MODULES_DIR etc. still work as attributes. reviews/ holds reviews shared by several
 # versions (a whole pre-versions module's review): tests.yaml's review: reviews/<name>_review.yaml
 # points to one copy.

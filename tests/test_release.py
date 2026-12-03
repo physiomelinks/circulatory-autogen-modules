@@ -119,8 +119,8 @@ def test_asset_is_reproducible_and_complete(tmp_path):
     with open(path, 'rb') as f:
         assert hashlib.sha256(f.read()).hexdigest() == digest
     with open(path + '.sha256') as f:
-        assert f.read() == f'{digest}  cam-modules-v2026.11.0.tar.gz\n'
-    top = 'cam-modules-v2026.11.0/'
+        assert f.read() == f'{digest}  physiome-modules-v2026.11.0.tar.gz\n'
+    top = 'physiome-modules-v2026.11.0/'
     with tarfile.open(path) as tar:
         members = tar.getmembers()
         names = [m.name for m in members]
@@ -160,3 +160,4 @@ def test_libcuflynx_requirement_is_the_built_commits(tmp_path):
     assert release.libcuflynx_requirement(str(repo)) == '>=2.0.0'
     _, _, rel = release.build_asset('v2026.11.0', str(tmp_path / 'out'), root=str(repo), commit=first)
     assert rel['libcuflynx'] == '>=1.0.0' and rel['commit'] == first
+

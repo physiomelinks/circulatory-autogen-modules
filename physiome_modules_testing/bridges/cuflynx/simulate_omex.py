@@ -105,7 +105,7 @@ def add_constant_outputs(res, requested, omex_path):
 
 
 def _upload(url, path, timeout=600):
-    boundary = '----cam-cuflynx-bridge'
+    boundary = '----physiome-modules-cuflynx-bridge'
     with open(path, 'rb') as f:
         payload = f.read()
     body = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{os.path.basename(path)}"\r\n'

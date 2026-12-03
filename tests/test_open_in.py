@@ -1,6 +1,6 @@
 """
 The version page's "Open in" links (CellDL for a bond graph, PhLynx for the version's PhLynx export,
-CUFLynx per parameterisation archive), the CellDL editor they open (CAM_CELLDL_EDITOR_URL), the
+CUFLynx per parameterisation archive), the CellDL editor they open (PHYSIOME_MODULES_CELLDL_EDITOR_URL), the
 files the site copies for them, the PhLynx export kept with the results, the calibration result in a
 parameterisation's CUFLynx archive, and the page's base64 encoder and by-URL fallback
 (physiome_modules_testing/templates/_open_in.js, run under node). No model is generated or simulated.
@@ -58,11 +58,11 @@ def test_celldl_editor_url_from_the_environment(tmp_path, monkeypatch):
     v = _fake_version(tmp_path)
     with open(bondgraph.document_path(v), 'w') as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg"/>')
-    monkeypatch.setenv('CAM_CELLDL_EDITOR_URL', 'http://127.0.0.1:8475/')
+    monkeypatch.setenv('PHYSIOME_MODULES_CELLDL_EDITOR_URL', 'http://127.0.0.1:8475/')
     celldl = report.open_in_context(v)['celldl']
     assert celldl['open'] == 'http://127.0.0.1:8475/?open=celldl&name=mt_v_bondgraph.svg#'
     assert celldl['open_by_url'] == 'http://127.0.0.1:8475/?open='
-    monkeypatch.setenv('CAM_CELLDL_EDITOR_URL', '')
+    monkeypatch.setenv('PHYSIOME_MODULES_CELLDL_EDITOR_URL', '')
     assert report.celldl_editor_url() == report.CELLDL_EDITOR_URL
 
 

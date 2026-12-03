@@ -16,7 +16,7 @@ import traceback
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from physiome_modules_testing import checks, library, omex  # noqa: E402
+from physiome_modules_testing import checks, library, omex, paths  # noqa: E402
 
 
 def main(argv=None):
@@ -44,7 +44,7 @@ def main(argv=None):
                 print(os.path.relpath(path, REPO))
             except Exception as e:  # noqa: BLE001 - keep going; report at the end
                 failed.append((f'{v.key}/{inst.name}', f'{type(e).__name__}: {str(e).splitlines()[0][:200] if str(e) else ""}'))
-                if os.environ.get('CAM_DEBUG'):
+                if paths.getenv('PHYSIOME_MODULES_DEBUG'):
                     traceback.print_exc()
     print(f'built {built} archives; {skipped} C++ versions skipped; {len(failed)} failed')
     for key, why in failed:

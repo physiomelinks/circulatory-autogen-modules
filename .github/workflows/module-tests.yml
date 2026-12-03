@@ -183,7 +183,7 @@ jobs:
         --quick-unreviewed --shard ${{ matrix.shard }} --shard-stage ${{ matrix.stage }}
         ${{ !(github.event_name == 'schedule' || inputs.full) && '--changed-only' || '' }}
         --junitxml=junit.xml --durations=15
-      CAM_LEDGER_DIR: /home/runner/.cam-ledger
+      PHYSIOME_MODULES_LEDGER_DIR: /home/runner/.cam-ledger
       # where the pipeline and omex stages find PhLynx and CUFLynx (part of their fingerprints)
       PHLYNX_DIR: ${{ github.workspace }}/_phlynx
       CUFLYNX_BIN: ${{ github.workspace }}/_cuflynx/CUFLynx-linux-x86_64
@@ -295,7 +295,7 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     env:
-      CAM_LEDGER_DIR: /home/runner/.cam-ledger
+      PHYSIOME_MODULES_LEDGER_DIR: /home/runner/.cam-ledger
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -324,7 +324,7 @@ jobs:
             ledger-files-main-
       - name: The last results of every version
         run: |
-          if [ -d "$CAM_LEDGER_DIR/files" ]; then cp -r "$CAM_LEDGER_DIR/files/." .; fi
+          if [ -d "$PHYSIOME_MODULES_LEDGER_DIR/files" ]; then cp -r "$PHYSIOME_MODULES_LEDGER_DIR/files/." .; fi
       - uses: actions/download-artifact@v4
         with:
           pattern: category-*
@@ -339,11 +339,11 @@ jobs:
       - name: Update the ledger
         run: |
           shopt -s nullglob
-          python -m physiome_modules_testing.ledger merge "$CAM_LEDGER_DIR" _ledger_fragments/*.json
-          rm -rf "$CAM_LEDGER_DIR/files" && mkdir -p "$CAM_LEDGER_DIR/files"
+          python -m physiome_modules_testing.ledger merge "$PHYSIOME_MODULES_LEDGER_DIR" _ledger_fragments/*.json
+          rm -rf "$PHYSIOME_MODULES_LEDGER_DIR/files" && mkdir -p "$PHYSIOME_MODULES_LEDGER_DIR/files"
           find modules \( -type d \( -name plots -o -name results \) -o -type f -name '*.omex' \) -prune -print \
-            | xargs -r -I{} cp -r --parents {} "$CAM_LEDGER_DIR/files/"
-          du -sh "$CAM_LEDGER_DIR"
+            | xargs -r -I{} cp -r --parents {} "$PHYSIOME_MODULES_LEDGER_DIR/files/"
+          du -sh "$PHYSIOME_MODULES_LEDGER_DIR"
       - uses: actions/cache/save@v4
         with:
           path: /home/runner/.cam-ledger/ledger.json

@@ -12,7 +12,7 @@ What a version's outcome in a stage depends on, hashed into its fingerprint:
     directory schema and the installed libcuflynx commit; for the pipeline and omex stages also
     the PhLynx checkout's commit and the CUFLynx binary.
 
-The ledger (``$CAM_LEDGER_DIR/ledger.json``, restored from the CI cache) holds, per stage and
+The ledger (``$PHYSIOME_MODULES_LEDGER_DIR/ledger.json``, restored from the CI cache) holds, per stage and
 version, the fingerprint and outcome of the last run. With ``--changed-only`` a version is skipped
 when its fingerprint matches and its last outcome was a pass, or a failure of a version not
 reviewed yet (those never block CI). A reviewed version that failed always runs again. The weekly
@@ -34,6 +34,8 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+from physiome_modules_testing import paths
+
 STAGES = ('vv', 'pipeline', 'omex')
 GENERATED_DIRS = {'results', 'plots', '__pycache__', 'node_modules', 'source_figures_cache'}
 GENERATED_SUFFIXES = ('.html', '.omex', '.pyc')
@@ -42,7 +44,7 @@ UNCHANGED_REASON = 'unchanged since'   # the start of the skip reason of a versi
 
 
 def ledger_dir():
-    return os.environ.get('CAM_LEDGER_DIR') or os.path.join(os.path.expanduser('~'), '.cam-ledger')
+    return paths.getenv('PHYSIOME_MODULES_LEDGER_DIR') or os.path.join(os.path.expanduser('~'), '.cam-ledger')
 
 
 # ---- hashing -----------------------------------------------------------------------------------

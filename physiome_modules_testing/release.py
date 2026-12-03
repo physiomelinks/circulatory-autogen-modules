@@ -1,8 +1,8 @@
 """
-Releases of the module library: the rename map libcuflynx reads, and the release asset it fetches.
+Releases of the module library: the rename map libcuflynx reads, and the release asset (the modules it needs, as a tagged archive).
 
     python -m physiome_modules_testing.release renames             # writes modules/renames.json
-    python -m physiome_modules_testing.release asset v2026.11.0    # writes dist/cam-modules-v2026.11.0.tar.gz and .sha256
+    python -m physiome_modules_testing.release asset v2026.11.0    # writes dist/physiome-modules-v2026.11.0.tar.gz and .sha256
 
 modules/renames.json maps every old (module_type, module_subtype) -- circulatory_autogen's built-in
 modules and this library's renamed versions -- to the version that replaces it
@@ -10,7 +10,7 @@ modules and this library's renamed versions -- to the version that replaces it
 
 The asset is a tar.gz of the committed files libcuflynx needs to generate models: modules/ without
 the test specs, reports, figures, risk analyses and Markdown (SLIM_EXCLUDED), manifests/ and LICENSE,
-under one top directory cam-modules-<tag>/, with cam_release.json: the tag, the commit, the
+under one top directory physiome-modules-<tag>/, with physiome_modules_release.json: the tag, the commit, the
 libcuflynx it needs ([tool.physiome_modules_testing.release] libcuflynx in pyproject.toml), and every file's
 sha256. Members are sorted, with a fixed mtime, owner and mode, and gzip writes no name or time, so
 building the same commit again gives the same bytes and the same sha256.
@@ -29,7 +29,8 @@ import tarfile
 from physiome_modules_testing import paths
 
 RENAMES_FILE = 'renames.json'
-RELEASE_FILE = 'cam_release.json'
+RELEASE_FILE = 'physiome_modules_release.json'
+ASSET_PREFIX = 'physiome-modules'   # the asset is <ASSET_PREFIX>-<tag>.tar.gz, its files under <ASSET_PREFIX>-<tag>/
 TAG_RE = re.compile(r'^v(\d{4})\.(\d{2})\.(\d+)$')
 ASSET_CONTENT = ('modules', 'manifests', 'LICENSE')
 # path parts and file name endings left out of the asset (reports, figures, analyses, test specs)
@@ -155,8 +156,8 @@ def _member(name, data, mode=0o644):
 
 
 def build_asset(tag, out_dir, root=None, commit='HEAD'):
-    '''Writes <out_dir>/cam-modules-<tag>.tar.gz and its .sha256 ("<hash>  <name>"); returns
-    (asset path, sha256, cam_release.json content).'''
+    '''Writes <out_dir>/physiome-modules-<tag>.tar.gz and its .sha256 ("<hash>  <name>"); returns
+    (asset path, sha256, physiome_modules_release.json content).'''
     root = root or repo_root()
     check_tag(tag)
     commit = _git(root, 'rev-parse', f'{commit}^{{commit}}', text=True).strip()
@@ -168,7 +169,7 @@ def build_asset(tag, out_dir, root=None, commit='HEAD'):
                'libcuflynx': libcuflynx_requirement(root, commit), 'files': len(files),
                'sha256': {p: hashlib.sha256(files[p]).hexdigest() for p in sorted(files)}}
     files[RELEASE_FILE] = (json.dumps(release, indent=1) + '\n').encode()
-    top = f'cam-modules-{tag}'
+    top = f'{ASSET_PREFIX}-{tag}'
     os.makedirs(out_dir, exist_ok=True)
     name = f'{top}.tar.gz'
     path = os.path.join(out_dir, name)

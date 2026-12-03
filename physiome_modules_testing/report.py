@@ -39,13 +39,13 @@ TEMPLATES = os.path.join(os.path.dirname(__file__), 'templates')
 # The apps a version page opens its files in. The CellDL editor and PhLynx take the file in the
 # URL's hash, standard base64 of its bytes, which the page builds when the link is clicked
 # (templates/_open_in.js); CUFLynx takes the archive's absolute URL, percent-encoded, through its
-# cuflynx:// link scheme. CAM_CELLDL_EDITOR_URL, when set, replaces CELLDL_EDITOR_URL (e.g. a local
+# cuflynx:// link scheme. PHYSIOME_MODULES_CELLDL_EDITOR_URL, when set, replaces CELLDL_EDITOR_URL (e.g. a local
 # editor build, http://127.0.0.1:8475/).
 CELLDL_EDITOR_URL = 'https://physiomelinks.github.io/CellDLEditorComponent/'
-CELLDL_EDITOR_ENV = 'CAM_CELLDL_EDITOR_URL'
+CELLDL_EDITOR_ENV = 'PHYSIOME_MODULES_CELLDL_EDITOR_URL'
 # A note shown with a version's bond graph and its CellDL link when set (python -m physiome_modules_testing.report
 # --celldl-note TEXT, or this variable): e.g. that the linked editor may not draw some element types yet.
-CELLDL_NOTE_ENV = 'CAM_CELLDL_NOTE'
+CELLDL_NOTE_ENV = 'PHYSIOME_MODULES_CELLDL_NOTE'
 PHLYNX_OPEN = 'https://phlynx.com/?open=omex#'
 CUFLYNX_OPEN = 'cuflynx://open?url='
 PHLYNX_NOT_EXPORTED = 'not exported yet (the PhLynx pipeline, make pipeline, keeps its export with the results)'
@@ -1045,8 +1045,8 @@ def _bc_summary(comp):
 
 
 def celldl_editor_url():
-    '''The CellDL editor the version pages link to: $CAM_CELLDL_EDITOR_URL, else CELLDL_EDITOR_URL.'''
-    return os.environ.get(CELLDL_EDITOR_ENV) or CELLDL_EDITOR_URL
+    '''The CellDL editor the version pages link to: $PHYSIOME_MODULES_CELLDL_EDITOR_URL, else CELLDL_EDITOR_URL.'''
+    return paths.getenv(CELLDL_EDITOR_ENV) or CELLDL_EDITOR_URL
 
 
 def celldl_open(name):
@@ -1065,8 +1065,9 @@ def open_in_context(version):
     if bondgraph.is_bondgraph(version):
         href = os.path.relpath(bondgraph.document_path(version), version.dir).replace(os.sep, '/')
         celldl = {'href': href, 'open': celldl_open(os.path.basename(href)), 'open_by_url': celldl_editor_url() + '?open='}
-        if os.environ.get(CELLDL_NOTE_ENV):
-            celldl['note'] = os.environ[CELLDL_NOTE_ENV]
+        note = paths.getenv(CELLDL_NOTE_ENV)
+        if note:
+            celldl['note'] = note
     archive = phlynx.archive_path(version)
     if phlynx._cpp(version):
         phl = {'reason': phlynx.pipeline_reason(version)}
