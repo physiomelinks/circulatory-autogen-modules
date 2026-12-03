@@ -62,7 +62,7 @@ from module_writer import (BIB, REPO, kept_record_keys, parameter_rows, paramete
 from module_writer import write_version as _write_version  # noqa: E402
 from matrix_references import MATRIX_BIB  # noqa: E402
 from energy_metabolism_references import ENERGY_BIB  # noqa: E402
-from cam_testing.phlynx import NO_SUPERMODULE_SUPPORT  # a supermodule's PhLynx export fails (a known issue)
+from physiome_modules_testing.phlynx import NO_SUPERMODULE_SUPPORT  # a supermodule's PhLynx export fails (a known issue)
 
 
 def write_version(category, module_type, component, variables, equations, config_extra, params, verification, tests,
@@ -4005,7 +4005,7 @@ def share_unit(key):
 
 
 def write_cell(cell, steady, sweep_extra, timestep=None, solve_ivp=None):
-    '''solve_ivp: the solve_ivp methods the stability matrix tries (default: cam_testing's).'''
+    '''solve_ivp: the solve_ivp methods the stability matrix tries (default: physiome_modules_testing's).'''
     name = cell['name']
     d = os.path.join(GAC_DIR, 'versions', name)
     os.makedirs(os.path.join(d, 'parameterisations', 'default'), exist_ok=True)
@@ -4108,7 +4108,7 @@ def existing_entry(key):
 
 def complete_bib(version_dir):
     import glob
-    from cam_testing.bib import reference_key
+    from physiome_modules_testing.bib import reference_key
     bib_path = glob.glob(os.path.join(version_dir, '*_references.bib'))[0]
     text = open(bib_path).read()
     keys = set()

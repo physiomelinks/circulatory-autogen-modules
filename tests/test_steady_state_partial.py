@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from cam_testing import checks, report
-from cam_testing.library import _has_source
+from physiome_modules_testing import checks, report
+from physiome_modules_testing.library import _has_source
 
 
 # ---- time step: failed / partial / passed -------------------------------------------------------

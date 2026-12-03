@@ -82,8 +82,8 @@ def cytosol_graph():
 def evaluate(component, version, values, rates, states):
     """The module's rates and state derivatives at its default with `values` set: ({reaction: v}, {species: d/dt},
     {species: C}) [mM/s, mM]."""
-    from cam_testing import checks
-    from cam_testing.library import load_version
+    from physiome_modules_testing import checks
+    from physiome_modules_testing.library import load_version
     with contextlib.redirect_stdout(io.StringIO()):
         cm = checks.ComponentModel(load_version(component, version), work_dir=os.path.join(
             os.environ.get('TMPDIR', '/tmp'), f'bondgraph_{component}'))

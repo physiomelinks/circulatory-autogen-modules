@@ -8,7 +8,7 @@ real run of cell_disc_lumped: it holds for the model as generated, although the 
 import numpy as np
 import pytest
 
-from cam_testing import checks, system as systems
+from physiome_modules_testing import checks, system as systems
 
 pytestmark = pytest.mark.system_model
 

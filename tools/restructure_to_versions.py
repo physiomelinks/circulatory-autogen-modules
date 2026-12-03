@@ -27,7 +27,7 @@ modules/system/poiseuille/ stay where they are (see LEFT_IN_PLACE).
 Historical: this made the first versions layout (categories cardiac and cell/neurons). The later move
 to nested module_types (cell/neuron and heart as module_types holding their parts, the alternative
 hearts as versions of heart) was done by hand and is not in the map; modules/README.md describes the
-current layout, and cam_testing.library.HEART_VERSION_RENAMES the heart renames.
+current layout, and physiome_modules_testing.library.HEART_VERSION_RENAMES the heart renames.
 """
 import argparse
 import copy
@@ -45,8 +45,8 @@ import yaml
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
-from cam_testing import bib as bibmod  # noqa: E402
-from cam_testing.library import DEFAULT_LICENCE, write_spec  # noqa: E402
+from physiome_modules_testing import bib as bibmod  # noqa: E402
+from physiome_modules_testing.library import DEFAULT_LICENCE, write_spec  # noqa: E402
 from import_from_libcuflynx import read_units_blocks, units_closure, write_units_file  # noqa: E402
 from parameter_files import read_module_table, write_params_for_id, write_parameterisation  # noqa: E402
 
@@ -112,7 +112,7 @@ def deep_merge(base, override):
 
 
 def looks_sourced(reference):
-    from cam_testing.library import looks_sourced as ls
+    from physiome_modules_testing.library import looks_sourced as ls
     return ls(reference)
 
 

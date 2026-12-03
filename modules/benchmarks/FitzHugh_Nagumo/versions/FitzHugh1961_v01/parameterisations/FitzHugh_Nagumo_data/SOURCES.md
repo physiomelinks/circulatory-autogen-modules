@@ -52,7 +52,7 @@ The items below have no species or preparation: the data are synthetic model out
 - Kind: derived (the maximum of V_validation)
 - Role: held out
 - Data reference: ramsay2007parameter; from V_validation
-- Obtained: computed from V_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from V_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: V_validation's std at that sample.
 
 ## V_min_validation
@@ -60,7 +60,7 @@ The items below have no species or preparation: the data are synthetic model out
 - Kind: derived (the minimum of V_validation)
 - Role: held out
 - Data reference: ramsay2007parameter; from V_validation
-- Obtained: computed from V_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from V_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: V_validation's std at that sample.
 
 ## V_mean_validation
@@ -68,7 +68,7 @@ The items below have no species or preparation: the data are synthetic model out
 - Kind: derived (the mean of V_validation)
 - Role: held out
 - Data reference: ramsay2007parameter; from V_validation
-- Obtained: computed from V_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from V_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: propagated, sqrt(Σ std²) / n = 0.1 / √301.
 
 ## R_max_validation
@@ -76,7 +76,7 @@ The items below have no species or preparation: the data are synthetic model out
 - Kind: derived (the maximum of R_validation)
 - Role: held out
 - Data reference: ramsay2007parameter; from R_validation
-- Obtained: computed from R_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from R_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: R_validation's std at that sample.
 
 ## R_min_validation
@@ -84,7 +84,7 @@ The items below have no species or preparation: the data are synthetic model out
 - Kind: derived (the minimum of R_validation)
 - Role: held out
 - Data reference: ramsay2007parameter; from R_validation
-- Obtained: computed from R_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from R_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: R_validation's std at that sample.
 
 ## R_mean_validation
@@ -92,5 +92,5 @@ The items below have no species or preparation: the data are synthetic model out
 - Kind: derived (the mean of R_validation)
 - Role: held out
 - Data reference: ramsay2007parameter; from R_validation
-- Obtained: computed from R_validation by cam_testing.calibrate.feature_items
+- Obtained: computed from R_validation by physiome_modules_testing.calibrate.feature_items
 - Sigma: propagated, sqrt(Σ std²) / n.

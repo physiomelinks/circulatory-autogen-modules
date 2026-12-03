@@ -1,6 +1,6 @@
-# The suite lives in the package (cam_testing/suite/test_structure.py), so other repos can run it too.
-from cam_testing.suite.test_structure import *  # noqa: F401,F403
-from cam_testing.suite import test_structure as structure
+# The suite lives in the package (physiome_modules_testing/suite/test_structure.py), so other repos can run it too.
+from physiome_modules_testing.suite.test_structure import *  # noqa: F401,F403
+from physiome_modules_testing.suite import test_structure as structure
 
 
 def _model(tmp_path, files):

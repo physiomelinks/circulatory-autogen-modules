@@ -1,7 +1,7 @@
 '''expected_failures keyed per parameterisation ("<test>[<parameterisation>]") or for every one ("<test>").'''
 from types import SimpleNamespace
 
-from cam_testing import checks
+from physiome_modules_testing import checks
 
 
 def _version(ef):

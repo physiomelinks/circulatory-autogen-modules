@@ -30,8 +30,8 @@ import numpy as np
 import pytest
 from scipy.optimize import brentq
 
-from cam_testing import checks, harness
-from cam_testing.library import load_version
+from physiome_modules_testing import checks, harness
+from physiome_modules_testing.library import load_version
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'tools'))
@@ -192,7 +192,7 @@ def test_its_reactions_and_species_are_annotated_as_rheas(module):
     '''tools/annotations.py's terms are on the document's elements: every reaction of a detailed module and of the
     lumped cytosol is annotated, and matches Rhea's reaction.'''
     from types import SimpleNamespace
-    from cam_testing import bondgraph
+    from physiome_modules_testing import bondgraph
     vdir, stem = celldl_build.version_dir(module)
     result = bondgraph.reactions_check(SimpleNamespace(path=lambda suffix: os.path.join(vdir, f'{stem}_{suffix}')))
     unannotated = [d for d in result.details if d.endswith(': not annotated')]
@@ -206,7 +206,7 @@ def test_the_lumped_cytosols_document_has_h_and_water_as_chemostats():
     them every reaction balances in elements and charge. Every reaction, the matrix export through UDP-glucose
     included, matches Rhea strictly.'''
     from types import SimpleNamespace
-    from cam_testing import bondgraph
+    from physiome_modules_testing import bondgraph
     bg = lumped.cytosol_graph()
     chemostats = {s.name: s for s in bg.species if s.name in ('H', 'H2O')}
     assert chemostats['H'].boundary and chemostats['H'].c_std == lumped.CYTOSOL_CHEMOSTATS['H'] == 1e-4

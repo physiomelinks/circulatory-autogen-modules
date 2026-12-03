@@ -247,7 +247,7 @@ def celldl_spec(bg, conc, kappa, volume, location='c', module=None):
             '@prefix cdt: <https://w3id.org/cdt/> .', '@prefix celldl: <http://celldl.org/ontologies/celldl#> .',
             '@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix tpl: <https://bg-rdf.org/templates/> .',
             '@prefix bqbiol: <http://biomodels.net/biology-qualifiers/> .', '',
-            f'# {bg.label}: written by tools/celldl.py (circulatory-autogen-modules) from the module\'s bond graph',
+            f'# {bg.label}: written by tools/celldl.py (physiome-modules) from the module\'s bond graph',
             *[f'# {f}' for f in folded], '',
             '<> a celldl:Document, bgf:BondgraphModel ;', '  owl:versionInfo "1.0" ;',
             f'  bgf:usesTemplate {templates} ;', '  bgf:hasBondElement ' + ', '.join(bond_elements)

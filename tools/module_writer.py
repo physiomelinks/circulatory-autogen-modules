@@ -2,7 +2,7 @@
 used by the tools/build_*_modules.py and tools/build_adaptive_cell.py builders.
 
 Equations are infix text converted by tools/cellml_writer.py. Bib entries are registered in BIB by the builders; every
-key must follow the library's convention (cam_testing.bib.convention_key).
+key must follow the library's convention (physiome_modules_testing.bib.convention_key).
 """
 import contextlib
 import csv
@@ -71,7 +71,7 @@ UNITS = {
 
 
 def register_bib(entries):
-    from cam_testing.bib import convention_key
+    from physiome_modules_testing.bib import convention_key
     for key, fields in entries.items():
         expected = convention_key(fields)
         assert expected == key, f'{key}: convention key is {expected}'
@@ -116,7 +116,7 @@ def supermodule_layout(config_path):
 def parameter_rows(json_path):
     """A parameters JSON's rows as dicts (variable_name, units, value, data_reference, sourced), a global by its
     plain name, values as text."""
-    from cam_testing.library import read_parameters
+    from physiome_modules_testing.library import read_parameters
     return [{'variable_name': p.variable_name, 'units': p.units, 'value': p.value,
              'data_reference': p.data_reference, 'sourced': p.sourced} for p in read_parameters(json_path)]
 

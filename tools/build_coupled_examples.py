@@ -30,7 +30,7 @@ MODULES = os.path.join(REPO, 'modules')
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 from parameter_files import write_model_parameters  # noqa: E402
-from cam_testing.system import parameters_path  # noqa: E402
+from physiome_modules_testing.system import parameters_path  # noqa: E402
 OUT = os.path.join(REPO, 'system_models', 'coupled')
 N = 3   # grid cells per direction (--n): the CellML grid has N^3 cells and 3 N^2 (N - 1) faces
 H_O2, H_NE = 2e-5, 1e-6   # cell sizes: the tissue_diffusion_volume default cell, and the varicosity volume

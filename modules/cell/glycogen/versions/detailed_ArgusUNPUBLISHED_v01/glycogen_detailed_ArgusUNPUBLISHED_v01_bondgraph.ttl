@@ -6,7 +6,7 @@
 @prefix tpl: <https://bg-rdf.org/templates/> .
 @prefix bqbiol: <http://biomodels.net/biology-qualifiers/> .
 
-# Detailed glycogen store: written by tools/celldl.py (circulatory-autogen-modules) from the module's bond graph
+# Detailed glycogen store: written by tools/celldl.py (physiome-modules) from the module's bond graph
 # GLGP: inhibition by ATP folded into kappa (x0.09434) at the export concentrations
 
 <> a celldl:Document, bgf:BondgraphModel ;

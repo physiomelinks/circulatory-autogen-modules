@@ -1,5 +1,5 @@
 """
-Unit tests of the boundary-condition sweep's machinery (cam_testing.checks): clipping sweep points
+Unit tests of the boundary-condition sweep's machinery (physiome_modules_testing.checks): clipping sweep points
 to valid ranges, classifying failures, and choosing recommended solver settings. No model is
 generated; the simulation runs are faked.
 """
@@ -10,8 +10,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from cam_testing import checks, plots
-from cam_testing.library import Parameter
+from physiome_modules_testing import checks, plots
+from physiome_modules_testing.library import Parameter
 
 
 def _param(name, units, value, kind='constant'):

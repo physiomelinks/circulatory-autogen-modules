@@ -1,10 +1,10 @@
-"""cam_testing.compare_math: two libraries' versions of a module compared equation by equation."""
+"""physiome_modules_testing.compare_math: two libraries' versions of a module compared equation by equation."""
 import json
 import os
 
 import yaml
 
-from cam_testing import compare_math
+from physiome_modules_testing import compare_math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)

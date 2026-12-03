@@ -34,11 +34,11 @@ import sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cam_testing import module_array  # noqa: E402
+from physiome_modules_testing import module_array  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rekey_bib  # noqa: E402  (tools/rekey_bib.py)
-from cam_testing.library import read_config  # noqa: E402
-from cam_testing.system import parameters_path  # noqa: E402
+from physiome_modules_testing.library import read_config  # noqa: E402
+from physiome_modules_testing.system import parameters_path  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYSTEM_DIR = os.path.join(REPO, 'system_models')
@@ -98,10 +98,10 @@ LVPROP = {'E_A_rv': ('E_lv_A', 0.8), 'E_A_ra': ('E_lv_A', 0.02), 'E_A_la': ('E_l
 def load_configs():
     '''(module_type, version) -> config entry, also under circulatory_autogen's old pair where the move to
     versions renamed it (the CA models this imports use the old pairs).'''
-    from cam_testing.library import legacy_renames
+    from physiome_modules_testing.library import legacy_renames
     configs = {}
     for path in glob.glob(os.path.join(REPO, 'modules', '**', '*_modules_config.json'), recursive=True):
-        for e in read_config(path):   # internal names (cam_testing.library.PHLYNX_KEYS)
+        for e in read_config(path):   # internal names (physiome_modules_testing.library.PHLYNX_KEYS)
             configs[(e['vessel_type'], e['BC_type'])] = e
     for old, new in legacy_renames().items():
         if new in configs:

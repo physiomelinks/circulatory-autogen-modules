@@ -27,8 +27,8 @@ T_END, DT = 60.0, 1.0
 def module_run(module, boundary):
     '''The module's internal concentrations [mM] at t = 0, DT, ... T_END with its boundary concentrations set, and
     each membrane's potential [V] (psi_<compartment>).'''
-    from cam_testing import checks, harness
-    from cam_testing.library import load_version
+    from physiome_modules_testing import checks, harness
+    from physiome_modules_testing.library import load_version
     cm = checks.ComponentModel(load_version(module, detailed.VERSION), work_dir=os.path.join(
         os.environ.get('TMPDIR', '/tmp'), f'celldl_compare_{module}'))
     bg = detailed.BUILDERS[module]()[0]

@@ -41,7 +41,7 @@ import numpy as np
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cam_testing import module_array  # noqa: E402
+from physiome_modules_testing import module_array  # noqa: E402
 from module_writer import parameters_json  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

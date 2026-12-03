@@ -12,8 +12,8 @@ import copy
 import numpy as np
 import pytest
 
-from cam_testing import harness, library
-from cam_testing import system as systems
+from physiome_modules_testing import harness, library
+from physiome_modules_testing import system as systems
 
 MATH = 'xmlns="http://www.w3.org/1998/Math/MathML" xmlns:cellml="http://www.cellml.org/cellml/2.0#"'
 

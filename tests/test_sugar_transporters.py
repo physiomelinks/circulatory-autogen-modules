@@ -21,8 +21,8 @@ import os
 import numpy as np
 import pytest
 
-from cam_testing import checks, harness
-from cam_testing.library import load_version
+from physiome_modules_testing import checks, harness
+from physiome_modules_testing.library import load_version
 
 pytestmark = pytest.mark.module_vv
 

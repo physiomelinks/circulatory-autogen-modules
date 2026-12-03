@@ -28,8 +28,8 @@ import zipfile
 
 import pytest
 
-from cam_testing import phlynx
-from cam_testing.library import MODULES_DIR, load_version
+from physiome_modules_testing import phlynx
+from physiome_modules_testing.library import MODULES_DIR, load_version
 
 pytestmark = pytest.mark.phlynx_pipeline
 

@@ -6,7 +6,7 @@
 @prefix tpl: <https://bg-rdf.org/templates/> .
 @prefix bqbiol: <http://biomodels.net/biology-qualifiers/> .
 
-# Lumped cytosol (energy_metabolism adaptive): written by tools/celldl.py (circulatory-autogen-modules) from the module's bond graph
+# Lumped cytosol (energy_metabolism adaptive): written by tools/celldl.py (physiome-modules) from the module's bond graph
 
 <> a celldl:Document, bgf:BondgraphModel ;
   owl:versionInfo "1.0" ;

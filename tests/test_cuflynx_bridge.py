@@ -1,11 +1,11 @@
-# The CUFLynx bridge (cam_testing/bridges/cuflynx/simulate_omex.py), apart from a CUFLynx binary.
+# The CUFLynx bridge (physiome_modules_testing/bridges/cuflynx/simulate_omex.py), apart from a CUFLynx binary.
 import importlib.util
 import os
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location(
-    'simulate_omex', os.path.join(HERE, '..', 'cam_testing', 'bridges', 'cuflynx', 'simulate_omex.py'))
+    'simulate_omex', os.path.join(HERE, '..', 'physiome_modules_testing', 'bridges', 'cuflynx', 'simulate_omex.py'))
 bridge = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bridge)
 

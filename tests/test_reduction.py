@@ -1,5 +1,5 @@
 """
-Reduced versions (cam_testing/reduction.py): the annotation rules, and reduction_test on a tiny repo
+Reduced versions (physiome_modules_testing/reduction.py): the annotation rules, and reduction_test on a tiny repo
 (tests/external_repo.py) whose version has a copy declared as reduced from it. The copy has the parent's
 equations, so it matches until the parent is given other values.
 """
@@ -11,8 +11,8 @@ from types import SimpleNamespace
 import pytest
 
 import external_repo
-from cam_testing import checks, paths, reduction
-from cam_testing.library import load_version
+from physiome_modules_testing import checks, paths, reduction
+from physiome_modules_testing.library import load_version
 
 MT, PARENT, REDUCED = external_repo.MT, external_repo.VERSION, 'constant_reduced'
 
@@ -160,7 +160,7 @@ def repo(tmp_path):
 
 
 def _check(root, tmp_path, method='symbolic_steady_state', **entry):
-    from cam_testing import library
+    from physiome_modules_testing import library
     _copy_version(root, {'reduction_method': method,
                          'reduced_from': [dict({'module_type': MT, 'version': PARENT, 'outputs': ['va/u'],
                                                 'rtol': 1e-6}, **entry)]})
@@ -193,7 +193,7 @@ def test_a_sweep_starts_from_the_first_point(repo, tmp_path):
 
 @pytest.mark.integration
 def test_two_entries_of_one_parent_each_run_their_own_points(repo, tmp_path):
-    from cam_testing import library
+    from physiome_modules_testing import library
     entry = {'module_type': MT, 'version': PARENT, 'outputs': ['va/u'], 'rtol': 1e-6}
     _copy_version(repo, {'reduction_method': 'symbolic_steady_state',
                          'reduced_from': [dict(entry, description='low', points=[{'P': 500.0}]),

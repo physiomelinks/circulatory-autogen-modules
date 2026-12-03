@@ -34,7 +34,7 @@ import yaml
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES_DIR = os.path.join(REPO_ROOT, 'modules')
 sys.path.insert(0, REPO_ROOT)
-from cam_testing.library import entry_from_file, to_phlynx_entry, with_record_keys  # noqa: E402
+from physiome_modules_testing.library import entry_from_file, to_phlynx_entry, with_record_keys  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parameter_files import write_module_table  # noqa: E402
 
@@ -216,7 +216,7 @@ KNOWN_ISSUES = {
 }
 
 sys.path.insert(0, REPO_ROOT)
-from cam_testing.library import PARAMETER_COLUMNS, looks_sourced  # noqa: E402
+from physiome_modules_testing.library import PARAMETER_COLUMNS, looks_sourced  # noqa: E402
 
 
 def write_parameters(path, rows):

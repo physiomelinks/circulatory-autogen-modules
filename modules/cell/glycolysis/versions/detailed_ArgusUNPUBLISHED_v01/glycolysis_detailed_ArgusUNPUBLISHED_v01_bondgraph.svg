@@ -6,7 +6,7 @@
 @prefix tpl: <https://bg-rdf.org/templates/> .
 @prefix bqbiol: <http://biomodels.net/biology-qualifiers/> .
 
-# Detailed glycolysis: written by tools/celldl.py (circulatory-autogen-modules) from the module's bond graph
+# Detailed glycolysis: written by tools/celldl.py (physiome-modules) from the module's bond graph
 # PK: activation by F16BP folded into kappa (x77) at the export concentrations
 
 <> a celldl:Document, bgf:BondgraphModel ;

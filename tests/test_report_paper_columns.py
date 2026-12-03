@@ -10,9 +10,9 @@ import os
 
 import numpy as np
 
-from cam_testing import checks, library, plots, report
-from cam_testing.library import load_version
-from cam_testing.paths import PACKAGE_CHECKOUT
+from physiome_modules_testing import checks, library, plots, report
+from physiome_modules_testing.library import load_version
+from physiome_modules_testing.paths import PACKAGE_CHECKOUT
 
 
 # ---- one plot per item --------------------------------------------------------------------------

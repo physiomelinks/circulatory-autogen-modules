@@ -1,7 +1,7 @@
 name: Install libcuflynx and the test package
 description: >
   System libraries libcuflynx needs (ci/apt-packages.txt) and requirements.txt (libcuflynx +
-  cam_testing, every other package pinned by ci/constraints.txt) in a virtualenv, each in its own cache
+  physiome_modules_testing, every other package pinned by ci/constraints.txt) in a virtualenv, each in its own cache
   (keys of ci/setup_key.sh). With save=true (the setup-cache job, or a workflow with one job) a miss
   installs from the network and saves the cache; with save=false the cache is only restored. The
   setup-check job compares a fresh install with the cached one.

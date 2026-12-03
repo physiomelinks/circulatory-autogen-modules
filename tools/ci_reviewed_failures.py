@@ -14,8 +14,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cam_testing.library import load_version  # noqa: E402
-from cam_testing.system import load_system  # noqa: E402
+from physiome_modules_testing.library import load_version  # noqa: E402
+from physiome_modules_testing.system import load_system  # noqa: E402
 
 
 def is_reviewed(name, key):

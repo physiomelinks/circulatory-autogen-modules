@@ -554,7 +554,7 @@ def test_converter_round_trip(path):
 # ---- simulations of the version families --------------------------------------------------------------------
 
 def _version(version_id):
-    from cam_testing import library
+    from physiome_modules_testing import library
     for v in library.all_versions():
         if v.id == version_id:
             return v
@@ -569,7 +569,7 @@ def _quiet():
 
 def generate_forms(version_id, work_dir):
     """The version's test network generated as it is, and a copy with every clock in the other form."""
-    from cam_testing import harness
+    from physiome_modules_testing import harness
     pytest.importorskip('libcuflynx')
     v = _version(version_id)
     with _quiet():
@@ -725,7 +725,7 @@ def test_clock_rates_have_no_jump_at_the_onset(family, tmp_path, request):
     more than 1e3 x the change when one clock state (chi, chi_a, chi_v or s) changes by 1e-12.
     """
     v = _version(ONSET_VERSIONS[family])
-    from cam_testing import harness
+    from physiome_modules_testing import harness
     pytest.importorskip('libcuflynx')
     with _quiet():
         path = harness.generate(v, str(tmp_path))
@@ -786,7 +786,7 @@ def test_atrial_onset_ignores_round_off(family, tmp_path, request):
     may pass.
     """
     v = _version(ONSET_VERSIONS[family])
-    from cam_testing import harness
+    from physiome_modules_testing import harness
     pytest.importorskip('libcuflynx')
     with _quiet():
         path = harness.generate(v, str(tmp_path))

@@ -1,4 +1,4 @@
-"""The CellDL bridge (cam_testing/bridges/celldl/convert.mjs) with BGRDF_DIR: a BG-RDF checkout's ontology and
+"""The CellDL bridge (physiome_modules_testing/bridges/celldl/convert.mjs) with BGRDF_DIR: a BG-RDF checkout's ontology and
 templates replace the bundled ones of the same name, and bundled templates it doesn't have are kept. Converts the RC
 circuit in tests/fixtures/celldl; skipped without node or the bridge's packages (make celldl-setup)."""
 import json
@@ -8,7 +8,7 @@ import subprocess
 
 import pytest
 
-from cam_testing import bondgraph
+from physiome_modules_testing import bondgraph
 
 DOCUMENT = os.path.join(os.path.dirname(__file__), 'fixtures', 'celldl', 'rc_circuit_bondgraph.svg')
 BRIDGE_DIR = os.environ.get('CELLDL_BRIDGE_DIR') or os.path.dirname(bondgraph.CELLDL_BRIDGE)

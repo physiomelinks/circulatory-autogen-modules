@@ -6,7 +6,7 @@
 @prefix tpl: <https://bg-rdf.org/templates/> .
 @prefix bqbiol: <http://biomodels.net/biology-qualifiers/> .
 
-# Detailed gluconeogenic bypasses and glycerol entry: written by tools/celldl.py (circulatory-autogen-modules) from the module's bond graph
+# Detailed gluconeogenic bypasses and glycerol entry: written by tools/celldl.py (physiome-modules) from the module's bond graph
 
 <> a celldl:Document, bgf:BondgraphModel ;
   owl:versionInfo "1.0" ;

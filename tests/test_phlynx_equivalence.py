@@ -1,7 +1,7 @@
-# cam_testing.phlynx.equivalence_check, apart from PhLynx and CUFLynx.
+# physiome_modules_testing.phlynx.equivalence_check, apart from PhLynx and CUFLynx.
 from types import SimpleNamespace
 
-from cam_testing import checks, harness, phlynx
+from physiome_modules_testing import checks, harness, phlynx
 
 
 def test_a_reference_libcuflynx_cannot_generate_is_a_failed_result(monkeypatch, tmp_path):

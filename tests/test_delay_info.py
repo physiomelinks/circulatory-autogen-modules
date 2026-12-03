@@ -6,8 +6,8 @@ pipeline are not applicable.
 """
 import pytest
 
-from cam_testing import checks, phlynx, report
-from cam_testing.library import load_version
+from physiome_modules_testing import checks, phlynx, report
+from physiome_modules_testing.library import load_version
 
 VERSION = ('delay_test', 'ArgusUNPUBLISHED_v01')
 

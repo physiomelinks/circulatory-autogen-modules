@@ -32,8 +32,8 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
-from cam_testing import bib  # noqa: E402
-from cam_testing.library import with_record_keys  # noqa: E402
+from physiome_modules_testing import bib  # noqa: E402
+from physiome_modules_testing.library import with_record_keys  # noqa: E402
 import library_restructure_proposal as proposal  # noqa: E402
 
 MODULES = os.path.join(REPO, 'modules')

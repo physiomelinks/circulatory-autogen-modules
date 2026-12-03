@@ -22,10 +22,10 @@ import numpy as np
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cam_testing import module_array  # noqa: E402
+from physiome_modules_testing import module_array  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parameter_files import write_model_parameters  # noqa: E402
-from cam_testing.system import parameters_path  # noqa: E402
+from physiome_modules_testing.system import parameters_path  # noqa: E402
 MODULES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'modules')
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

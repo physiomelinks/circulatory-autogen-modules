@@ -5,7 +5,7 @@ A module PR's title starts with "Module:" and it changes only module content, so
 review of modules alone: the library's module versions under modules/ (not modules/README.md or
 modules/directory_schema.json), the system models in system_models/, the manifests generated from
 them in manifests/ and the review records in reviews/. Any other PR (no prefix) changes only the
-rest: cam_testing, tests, CI, tools, documentation, the schema, the setup. A migration PR's title
+rest: physiome_modules_testing, tests, CI, tools, documentation, the schema, the setup. A migration PR's title
 starts with "Migration:" and it may change both, for a format conversion that changes the module
 content together with the code that reads it.
 

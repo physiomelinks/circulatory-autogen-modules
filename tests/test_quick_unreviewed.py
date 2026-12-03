@@ -2,7 +2,7 @@
 equivalence test, so a system model converted to an unreviewed supermodule is still checked.'''
 import types
 
-from cam_testing import library, pytest_plugin
+from physiome_modules_testing import library, pytest_plugin
 
 KEY = ('heart', 'Argus2026_v01')
 

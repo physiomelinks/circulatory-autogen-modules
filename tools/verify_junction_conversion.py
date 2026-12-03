@@ -10,7 +10,7 @@ before the change and from one after it. Then:
   depend on how the two CellML files order their equations;
 * the trajectories (reported): both are simulated at the system's equivalence solver_info and every
   output of the original that the new model has is compared (normalised max difference, as
-  cam_testing.system.compare). The junctions' port flows are mapped to their new names
+  physiome_modules_testing.system.compare). The junctions' port flows are mapped to their new names
   (v_in_sum -> v_in, v_out_sum -> v_out); the numbered ones (v_out_1, ...) have no single
   counterpart on the vessel and are left out.
 
@@ -34,7 +34,7 @@ import tempfile
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cam_testing.system import compare, generate, parameters_path, simulate, system_models  # noqa: E402
+from physiome_modules_testing.system import compare, generate, parameters_path, simulate, system_models  # noqa: E402
 
 SOLVER_INFO = {'rtol': 1e-10, 'atol': 1e-12}
 RHS_TOL = 100.0     # a difference of up to this many times the rounding noise is rounding
@@ -73,7 +73,7 @@ UNKNOWN_GLOBAL = re.compile(r'no module in the model has a global constant "([^"
 def _generate(system, work):
     '''Generate the system; if its parameters file sets globals no module declares (stale rows the
     generator refuses), generate a copy without them instead. Returns (path, dropped names).'''
-    from cam_testing.harness import GenerationFailed
+    from physiome_modules_testing.harness import GenerationFailed
     dropped, current = [], system
     for attempt in range(6):
         try:

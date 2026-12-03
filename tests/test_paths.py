@@ -1,14 +1,14 @@
 """
-cam_testing.paths: where the repo under test and the extra module libraries come from, and the
-library functions across several libraries (cam_testing in another repository, README.md).
+physiome_modules_testing.paths: where the repo under test and the extra module libraries come from, and the
+library functions across several libraries (physiome_modules_testing in another repository, README.md).
 """
 import json
 import os
 
 import pytest
 
-from cam_testing import harness, library, paths
-from cam_testing.paths import ENV_LIBRARIES, ENV_ROOT, resolve
+from physiome_modules_testing import harness, library, paths
+from physiome_modules_testing.paths import ENV_LIBRARIES, ENV_ROOT, resolve
 
 
 def _module_type(modules, rel, versions):
@@ -63,8 +63,8 @@ def test_arguments_win_over_the_environment(tmp_path):
 
 def test_pyproject_table(tmp_path):
     (tmp_path / 'pyproject.toml').write_text(
-        '[tool.cam_testing]\nroot = "inner"\nmodule_library_dirs = ["../lib/modules"]\n'
-        '[tool.cam_testing.manifests]\n"index.json" = ["vessels"]\n')
+        '[tool.physiome_modules_testing]\nroot = "inner"\nmodule_library_dirs = ["../lib/modules"]\n'
+        '[tool.physiome_modules_testing.manifests]\n"index.json" = ["vessels"]\n')
     sub = tmp_path / 'inner' / 'tests'
     sub.mkdir(parents=True)
     r = resolve(cwd=str(sub), environ={})
@@ -96,7 +96,7 @@ def test_primary_library_is_not_an_extra_one(tmp_path):
 
 
 def test_this_repo_resolves_to_itself():
-    '''This repo's own runs (no CAM_* settings): the checkout, as before cam_testing.paths.'''
+    '''This repo's own runs (no CAM_* settings): the checkout, as before physiome_modules_testing.paths.'''
     r = resolve(cwd=paths.PACKAGE_CHECKOUT, environ={})
     assert r.repo_root == paths.PACKAGE_CHECKOUT
     assert r.extra_library_dirs == ()
@@ -106,7 +106,7 @@ def test_this_repo_resolves_to_itself():
 def test_packaged_directory_schema_is_this_repos():
     with open(paths.PACKAGED_DIRECTORY_SCHEMA) as a, \
             open(os.path.join(paths.PACKAGE_CHECKOUT, 'modules', 'directory_schema.json')) as b:
-        assert json.load(a) == json.load(b), 'cam_testing/data/directory_schema.json is a copy of modules/directory_schema.json'
+        assert json.load(a) == json.load(b), 'physiome_modules_testing/data/directory_schema.json is a copy of modules/directory_schema.json'
 
 
 def test_repo_without_a_schema_uses_the_packaged_one(tmp_path):
@@ -181,7 +181,7 @@ def test_libcuflynx_gets_every_library(two_libraries, monkeypatch, tmp_path):
     assert seen['module_library_dirs'] == [str(repo / 'modules'), str(lib / 'modules')]
     assert seen['use_builtin_modules'] is False
 
-    from cam_testing import system as systems
+    from physiome_modules_testing import system as systems
     s = systems.System('m', 'c', str(tmp_path / 'sys'), {})
     seen.clear()
     systems.generate(s, str(tmp_path / 'work_sys'))
@@ -201,14 +201,14 @@ def test_paths_command_prints_the_roots(two_libraries, capsys):
 
 def test_plugin_registered_once(request):
     '''The pytest11 entry point and pyproject's -p name the plugin the same way (registered once).'''
-    from cam_testing import pytest_plugin
+    from physiome_modules_testing import pytest_plugin
     pm = request.config.pluginmanager
-    assert pm.get_plugin('cam_testing.pytest_plugin') is pytest_plugin
+    assert pm.get_plugin('physiome_modules_testing.pytest_plugin') is pytest_plugin
     assert [p for p in pm.get_plugins() if p is pytest_plugin] == [pytest_plugin]
 
 
 def test_config_files_in_the_older_keys_are_refused(tmp_path):
-    '''A config file read by cam_testing uses the current keys; one in libcuflynx's older keys
+    '''A config file read by physiome_modules_testing uses the current keys; one in libcuflynx's older keys
     (vessel_type, BC_type, module_file) is refused with the converter's command.'''
     path = tmp_path / 'old_v1_modules_config.json'
     path.write_text(json.dumps([{'vessel_type': 'old', 'BC_type': 'v1', 'module_file': 'old_v1_modules.cellml',

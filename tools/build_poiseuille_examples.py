@@ -25,9 +25,9 @@ import yaml
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, 'tools'))
-from cam_testing import module_array  # noqa: E402
+from physiome_modules_testing import module_array  # noqa: E402
 from parameter_files import write_model_parameters  # noqa: E402
-from cam_testing.system import parameters_path  # noqa: E402
+from physiome_modules_testing.system import parameters_path  # noqa: E402
 OUT = os.path.join(REPO, 'modules', 'system', 'poiseuille')
 
 SIDE = 2.0e-5        # m, square cross-section side

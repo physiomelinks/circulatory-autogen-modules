@@ -1,5 +1,5 @@
 """
-Unit tests of the stability test's time limits (cam_testing.checks): runs stopped at their
+Unit tests of the stability test's time limits (physiome_modules_testing.checks): runs stopped at their
 wall-clock limit, and the step ladder ending within its budgets. The runs are faked.
 """
 import multiprocessing as mp
@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from cam_testing import checks
+from physiome_modules_testing import checks
 
 needs_fork = pytest.mark.skipif('fork' not in mp.get_all_start_methods(), reason='runs are stopped through fork')
 

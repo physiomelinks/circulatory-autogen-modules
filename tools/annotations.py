@@ -2,10 +2,10 @@
 The biological identity of the bond-graph modules' species and reactions, written onto their CellDL documents'
 elements by tools/celldl.py (BG-RDF annotations: bqbiol:is a ChEBI term and bqbiol:isPartOf a GO compartment on
 each species, bqbiol:isVersionOf a Rhea reaction, or bqbiol:hasPart one for each reaction a lumped one combines).
-cam_testing's bondgraph_reactions_test compares each annotated reaction with Rhea's.
+physiome_modules_testing's bondgraph_reactions_test compares each annotated reaction with Rhea's.
 
 ChEBI terms are the charge states Rhea uses (major microspecies at pH 7.3). Rhea terms are its undirected (master)
-reactions; `python -m cam_testing.rhea find CHEBI:... ` lists candidates for a reaction's participants.
+reactions; `python -m physiome_modules_testing.rhea find CHEBI:... ` lists candidates for a reaction's participants.
 """
 
 # a species' label in the diagram (tools/celldl.py species_label) -> its ChEBI term

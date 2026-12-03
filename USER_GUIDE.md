@@ -1,6 +1,6 @@
 # Using the module library
 
-circulatory-autogen-modules is a library of tested model components (**modules**) for building
+physiome-modules is a library of tested model components (**modules**) for building
 physiological models with [libcuflynx](https://github.com/physiomelinks/circulatory_autogen)
 (circulatory_autogen), [PhLynx](https://github.com/physiomelinks/PhLynx) and
 [CUFLynx](https://github.com/physiomelinks/CUFLynx): vessels, heart chambers and valves, ion
@@ -22,7 +22,7 @@ This guide is for people who want to **use** the library. To add or change a mod
 
 ## Browse the library
 
-The reports are published at **https://physiomelinks.github.io/circulatory-autogen-modules/**.
+The reports are published at **https://physiomelinks.github.io/physiome-modules/**.
 
 - The **index** groups module_types by category, with each one's versions, test status and
   PhLynx/CUFLynx compatibility.
@@ -75,7 +75,7 @@ export the model; the exported archive runs in CUFLynx.
 Point libcuflynx at the library in your `user_inputs.yaml`:
 
 ```yaml
-module_library_dirs: [/path/to/circulatory-autogen-modules/modules]
+module_library_dirs: [/path/to/physiome-modules/modules]
 use_builtin_modules: false
 ```
 
@@ -113,13 +113,13 @@ tested with.
 ## Licence
 
 Each module version states its licence in its config (`"licence"`); the library's modules are
-**CC0-1.0** (public domain dedication). The test and report code (`cam_testing/`, `tools/`) is
+**CC0-1.0** (public domain dedication). The test and report code (`physiome_modules_testing/`, `tools/`) is
 under the repository's Apache-2.0 licence (`LICENSE`).
 
 ## Test your own modules the same way
 
-`cam_testing` (this repository's test package) runs the same checks on any repository laid out
-like this one, or on your own module library next to this one. See README.md, "Using cam_testing
+`physiome_modules_testing` (this repository's test package) runs the same checks on any repository laid out
+like this one, or on your own module library next to this one. See README.md, "Using physiome_modules_testing
 from another repository".
 
 ## Contribute

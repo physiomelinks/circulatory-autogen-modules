@@ -3,7 +3,7 @@ The version page's "Open in" links (CellDL for a bond graph, PhLynx for the vers
 CUFLynx per parameterisation archive), the CellDL editor they open (CAM_CELLDL_EDITOR_URL), the
 files the site copies for them, the PhLynx export kept with the results, the calibration result in a
 parameterisation's CUFLynx archive, and the page's base64 encoder and by-URL fallback
-(cam_testing/templates/_open_in.js, run under node). No model is generated or simulated.
+(physiome_modules_testing/templates/_open_in.js, run under node). No model is generated or simulated.
 """
 import base64
 import io
@@ -18,8 +18,8 @@ from types import SimpleNamespace
 import pytest
 from markupsafe import escape
 
-from cam_testing import bondgraph, omex, phlynx, report
-from cam_testing.library import load_version
+from physiome_modules_testing import bondgraph, omex, phlynx, report
+from physiome_modules_testing.library import load_version
 
 OPEN_IN_JS = os.path.join(report.TEMPLATES, '_open_in.js')
 
@@ -220,7 +220,7 @@ def _omex_inputs(tmp_path, monkeypatch, calibrated=True):
         with open(model[:-len('.cellml')] + '_flat.cellml', 'w') as f:
             f.write('<model name="flat"/>')
         return model
-    from cam_testing import harness
+    from physiome_modules_testing import harness
     monkeypatch.setattr(harness, 'generate', generate)
     return version, inst
 
@@ -305,7 +305,7 @@ def test_cuflynx_bridge_leaves_the_link_handler_alone(monkeypatch, tmp_path):
     import importlib.util
     import subprocess
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        'cam_testing', 'bridges', 'cuflynx', 'simulate_omex.py')
+                        'physiome_modules_testing', 'bridges', 'cuflynx', 'simulate_omex.py')
     spec = importlib.util.spec_from_file_location('simulate_omex', path)
     bridge = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bridge)
