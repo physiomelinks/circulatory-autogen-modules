@@ -19,6 +19,6 @@ A PR is a **module PR**, a **migration PR** or another PR (README "Pull requests
 ## Releases
 
 Releases are calendar tags `vYYYY.MM.N` on `main`, made by Finbar only; the tag publishes the slim
-module asset libcuflynx fetches (README "Releases"). A PR that adds a rename regenerates
+module asset (README "Releases"). A PR that adds a rename regenerates
 `modules/renames.json` (`python -m physiome_modules_testing.release renames`); one that makes the library need a
 newer libcuflynx raises `[tool.physiome_modules_testing.release] libcuflynx` in `pyproject.toml`.

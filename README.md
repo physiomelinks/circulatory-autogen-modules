@@ -293,9 +293,8 @@ The `PR scope` workflow (`tools/pr_scope.py`) fails a module PR that changes any
 
 ## Releases
 
-libcuflynx gets its modules from a release of this library: each libcuflynx release pins one release
-tag and downloads that release's asset on first use (a user may point `module_library_dirs` at a
-checkout instead).
+A release is a tagged, reproducible archive of the modules libcuflynx needs to generate models. No
+libcuflynx release fetches one yet: users point `module_library_dirs` at a checkout of this library.
 
 - **Tags** are calendar tags `vYYYY.MM.N` on `main` (`v2026.11.0`, then `v2026.11.1`, ...; N restarts
   at 0 each month). Finbar tags: when libcuflynx needs the modules on `main`, or when a module PR lands
@@ -306,11 +305,11 @@ checkout instead).
   asset is `modules/` without the test specs (`*_tests.yaml`, `*_verification_config.json`), reports,
   figures, risk analyses, proposed citations and Markdown, plus `manifests/`, `LICENSE` and
   `physiome_modules_release.json` (tag, commit, the libcuflynx it needs and every file's sha256), under one
-  directory `physiome-modules-<tag>/`. The same commit always builds the same bytes, so the sha256 libcuflynx pins can
-  be checked by rebuilding. A manual run of the workflow (`workflow_dispatch`) builds the asset of a
+  directory `physiome-modules-<tag>/`. The same commit always builds the same bytes, so a published sha256 can be
+  checked by rebuilding. A manual run of the workflow (`workflow_dispatch`) builds the asset of a
   branch as a workflow artifact without publishing it.
 - **The libcuflynx it needs.** `[tool.physiome_modules_testing.release] libcuflynx` in `pyproject.toml` (e.g.
-  `">=1.0.0"`) goes into the release file, and libcuflynx refuses a release that needs a newer one.
+  `">=1.0.0"`) goes into the release file, for a reader to check against its libcuflynx.
   Raise it in the PR that makes the library depend on a newer libcuflynx (a new config key, a format
   change), to the first libcuflynx release that has it.
 - **Renames.** `modules/renames.json` lists every (module_type, module_subtype) the library no longer has

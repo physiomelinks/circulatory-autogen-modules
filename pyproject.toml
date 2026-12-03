@@ -35,8 +35,8 @@ physiome_modules_testing = ["templates/*.html", "templates/*.js", "data/*.json",
 
 [tool.physiome_modules_testing]
 # this repo is the root (the default); curated PhLynx manifests besides all.json (python -m physiome_modules_testing.manifests)
-# the libcuflynx a release's modules need: written into the release asset's cam_release.json, which
-# libcuflynx checks (README "Releases"). Raise it when the library starts using a newer libcuflynx.
+# the libcuflynx a release's modules need: written into the release asset's physiome_modules_release.json
+# (README "Releases"). Raise it when the library starts using a newer libcuflynx.
 [tool.physiome_modules_testing.release]
 libcuflynx = ">=1.0.0"
 

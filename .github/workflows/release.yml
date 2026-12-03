@@ -1,7 +1,7 @@
 name: Release
 
 # A calendar tag vYYYY.MM.N on main publishes the module library's release asset (README "Releases"):
-# physiome-modules-<tag>.tar.gz, the slim modules/ that libcuflynx fetches, and its .sha256. A manual run
+# physiome-modules-<tag>.tar.gz, the slim modules/ libcuflynx needs, and its .sha256. A manual run
 # builds the asset of a ref without publishing it (uploaded as a workflow artifact), to check it.
 on:
   push:

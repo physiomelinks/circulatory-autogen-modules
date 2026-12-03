@@ -1,5 +1,5 @@
 """
-Releases of the module library: the rename map libcuflynx reads, and the release asset it fetches.
+Releases of the module library: the rename map libcuflynx reads, and the release asset (the modules it needs, as a tagged archive).
 
     python -m physiome_modules_testing.release renames             # writes modules/renames.json
     python -m physiome_modules_testing.release asset v2026.11.0    # writes dist/physiome-modules-v2026.11.0.tar.gz and .sha256
