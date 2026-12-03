@@ -10,8 +10,9 @@ versions, but only the primary library is tested and reported.
 
 Each setting is taken from the first of these that gives it:
 
-  1. ``configure()`` (the pytest options ``--cam-root`` / ``--cam-library``);
-  2. the environment: ``CAM_REPO_ROOT``, and ``CAM_MODULE_LIBRARY_DIRS`` (os.pathsep-separated);
+  1. ``configure()`` (the pytest options ``--pm-root`` / ``--pm-library``);
+  2. the environment: ``PHYSIOME_MODULES_REPO_ROOT``, and ``PHYSIOME_MODULES_LIBRARY_DIRS``
+     (os.pathsep-separated);
   3. the ``[tool.physiome_modules_testing]`` table of the nearest pyproject.toml at or above the working
      directory: ``root`` and ``module_library_dirs`` (relative to that file; ``root`` defaults
      to its directory);
@@ -25,6 +26,7 @@ An extra library is a modules/ directory, or a repo holding one.
 """
 import functools
 import os
+import warnings
 from dataclasses import dataclass, field
 
 PACKAGE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -33,9 +35,40 @@ PACKAGE_CHECKOUT = os.path.dirname(PACKAGE_DIR)
 # the directory schema shipped with the package, for a repo without modules/directory_schema.json
 PACKAGED_DIRECTORY_SCHEMA = os.path.join(PACKAGE_DIR, 'data', 'directory_schema.json')
 
-ENV_ROOT = 'CAM_REPO_ROOT'
-ENV_LIBRARIES = 'CAM_MODULE_LIBRARY_DIRS'
+ENV_ROOT = 'PHYSIOME_MODULES_REPO_ROOT'
+ENV_LIBRARIES = 'PHYSIOME_MODULES_LIBRARY_DIRS'
 PYPROJECT_TABLE = 'physiome_modules_testing'
+# each environment variable's old name, still read (with a FutureWarning) until the next release drops it
+OLD_ENV = {
+    ENV_ROOT: 'CAM_REPO_ROOT',
+    ENV_LIBRARIES: 'CAM_MODULE_LIBRARY_DIRS',
+    'PHYSIOME_MODULES_LEDGER_DIR': 'CAM_LEDGER_DIR',
+    'PHYSIOME_MODULES_CELLDL_EDITOR_URL': 'CAM_CELLDL_EDITOR_URL',
+    'PHYSIOME_MODULES_CELLDL_NOTE': 'CAM_CELLDL_NOTE',
+    'PHYSIOME_MODULES_DEBUG': 'CAM_DEBUG',
+}
+
+
+def env_setting(name, environ=None):
+    '''``(value, variable)`` from ``$name``, else from its old name in OLD_ENV (warning that it is
+    deprecated); ``(None, None)`` when neither is set to a non-empty value.
+
+    The warning is a FutureWarning: Python hides DeprecationWarnings raised in library code, and the
+    point is that a user still setting the old name sees it.'''
+    environ = os.environ if environ is None else environ
+    if environ.get(name):
+        return environ[name], name
+    old = OLD_ENV.get(name)
+    if old and environ.get(old):
+        warnings.warn(f'${old} is deprecated and will stop being read in the next release: set ${name} instead',
+                      FutureWarning, stacklevel=3)
+        return environ[old], old
+    return None, None
+
+
+def getenv(name, environ=None):
+    '''``$name`` (or its deprecated old name, see env_setting), else None.'''
+    return env_setting(name, environ)[0]
 
 
 @dataclass(frozen=True)
@@ -139,11 +172,13 @@ def resolve(repo_root=None, library_dirs=None, cwd=None, environ=None):
     cwd = os.path.abspath(cwd or os.getcwd())
     table, table_dir = find_pyproject_settings(cwd)
     source = {}
+    env_root, env_root_name = (None, None) if repo_root else env_setting(ENV_ROOT, environ)
+    env_libs, env_libs_name = (None, None) if library_dirs is not None else env_setting(ENV_LIBRARIES, environ)
 
     if repo_root:
         root, source['repo_root'] = os.path.abspath(os.path.join(cwd, repo_root)), 'configure()'
-    elif environ.get(ENV_ROOT):
-        root, source['repo_root'] = os.path.abspath(os.path.join(cwd, environ[ENV_ROOT])), ENV_ROOT
+    elif env_root:
+        root, source['repo_root'] = os.path.abspath(os.path.join(cwd, env_root)), env_root_name
     elif table_dir is not None:
         root = os.path.abspath(os.path.join(table_dir, table.get('root', '.')))
         source['repo_root'] = os.path.join(table_dir, 'pyproject.toml')
@@ -156,9 +191,9 @@ def resolve(repo_root=None, library_dirs=None, cwd=None, environ=None):
 
     if library_dirs is not None:
         extra, source['extra_library_dirs'] = [_library_dir(p, cwd) for p in library_dirs], 'configure()'
-    elif environ.get(ENV_LIBRARIES):
-        extra = [_library_dir(p, cwd) for p in environ[ENV_LIBRARIES].split(os.pathsep) if p.strip()]
-        source['extra_library_dirs'] = ENV_LIBRARIES
+    elif env_libs:
+        extra = [_library_dir(p, cwd) for p in env_libs.split(os.pathsep) if p.strip()]
+        source['extra_library_dirs'] = env_libs_name
     elif table_dir is not None and table.get('module_library_dirs'):
         dirs = table['module_library_dirs']
         extra = [_library_dir(p, table_dir) for p in ([dirs] if isinstance(dirs, str) else dirs)]
@@ -186,7 +221,7 @@ def roots():
 def configure(repo_root=None, library_dirs=None, export=True):
     '''
     Use this repo root and these extra libraries (None: as resolved without them). ``export``: also
-    set CAM_REPO_ROOT / CAM_MODULE_LIBRARY_DIRS, so subprocesses (bridges, tools) use the same.
+    set PHYSIOME_MODULES_REPO_ROOT / PHYSIOME_MODULES_LIBRARY_DIRS, so subprocesses (bridges, tools) use the same.
     Returns the new Roots. Clears physiome_modules_testing.library's discovery caches.
     '''
     _override.clear()

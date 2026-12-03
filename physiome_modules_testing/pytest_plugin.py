@@ -8,8 +8,8 @@ against its own modules/:
     # or a one-line test file: from physiome_modules_testing.suite.test_modules import *
 
 It provides:
-  - the repo under test (physiome_modules_testing.paths): --cam-root, --cam-library (else CAM_REPO_ROOT,
-    CAM_MODULE_LIBRARY_DIRS, [tool.physiome_modules_testing] in pyproject.toml, or the working directory);
+  - the repo under test (physiome_modules_testing.paths): --pm-root, --pm-library (else PHYSIOME_MODULES_REPO_ROOT,
+    PHYSIOME_MODULES_LIBRARY_DIRS, [tool.physiome_modules_testing] in pyproject.toml, or the working directory);
   - the selection options --module, --component, --include-unreviewed, --quick-unreviewed;
   - the parametrisation over versions, parameterisations and supermodules (component_key,
     parameterisation_key, supermodule_key, equivalence_key) and the component_model / parameterisation_model fixtures;
@@ -35,15 +35,36 @@ QUICK_TESTS = ('review_test', 'run_test', 'verification_test_rhs', 'supermodule_
                'bondgraph_cellml_test', 'data_sources_test')
 
 
+# each option's old name -> its name now
+OLD_OPTIONS = {'--cam-root': '--pm-root', '--cam-library': '--pm-library'}
+
+
+def _option(config, name):
+    """The option's value, else its deprecated old name's (warning that it is deprecated)."""
+    value = config.getoption(name)
+    if value is not None:
+        return value
+    old = next(o for o, new in OLD_OPTIONS.items() if new == name)
+    value = config.getoption(old)
+    if value is not None:
+        config.issue_config_time_warning(
+            FutureWarning(f'{old} is deprecated and will be removed in the next release: use {name}'), stacklevel=2)
+    return value
+
+
 def pytest_addoption(parser):
     group = parser.getgroup('physiome_modules_testing', 'physiome_modules_testing module library tests')
-    group.addoption('--cam-root', default=None,
+    group.addoption('--pm-root', default=None,
                     help='the repo under test (holding modules/, system_models/, manifests/); default '
-                         '$CAM_REPO_ROOT, [tool.physiome_modules_testing] root in pyproject.toml, or the working directory')
-    group.addoption('--cam-library', action='append', default=None,
+                         '$PHYSIOME_MODULES_REPO_ROOT, [tool.physiome_modules_testing] root in pyproject.toml, or the working directory')
+    group.addoption('--pm-library', action='append', default=None,
                     help='an extra module library (a modules/ directory, or a repo holding one) its modules may '
                          'use, e.g. a physiome-modules checkout; repeatable. Default '
-                         '$CAM_MODULE_LIBRARY_DIRS or [tool.physiome_modules_testing] module_library_dirs')
+                         '$PHYSIOME_MODULES_LIBRARY_DIRS or [tool.physiome_modules_testing] module_library_dirs')
+    # the options' old names, read until the next release (with a warning)
+    for old in OLD_OPTIONS:
+        group.addoption(old, action='append' if old == '--cam-library' else 'store', default=None,
+                        help=f'deprecated: use {OLD_OPTIONS[old]}')
     group.addoption('--module', action='append', default=[],
                     help='only test this module_type (and the module_types nested in it), or every module_type '
                          'under a path in modules/ (e.g. Lotka_Volterra, neuron, cell, cell/neuron); repeatable')
@@ -61,13 +82,13 @@ def pytest_addoption(parser):
     group.addoption('--shard-stage', default='vv', choices=('vv', 'pipeline', 'omex'),
                     help='whose durations balance --shard (default vv)')
     group.addoption('--changed-only', action='store_true',
-                    help='skip versions unchanged since their last run in the ledger ($CAM_LEDGER_DIR; '
+                    help='skip versions unchanged since their last run in the ledger ($PHYSIOME_MODULES_LEDGER_DIR; '
                          'physiome_modules_testing/ledger.py), stage --shard-stage; reviewed versions that failed always run')
 
 
 def pytest_configure(config):
     from physiome_modules_testing import paths
-    root, libs = config.getoption('--cam-root'), config.getoption('--cam-library')
+    root, libs = (_option(config, name) for name in ('--pm-root', '--pm-library'))
     if root is not None or libs is not None:
         paths.configure(repo_root=root, library_dirs=libs)
     else:

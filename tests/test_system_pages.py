@@ -171,7 +171,7 @@ def test_site_and_zip_link_every_page(repo):
 
 
 def test_celldl_note_is_a_report_option(tmp_path, monkeypatch):
-    '''--celldl-note (CAM_CELLDL_NOTE) puts a note under every bond graph and beside its CellDL link.'''
+    '''--celldl-note (PHYSIOME_MODULES_CELLDL_NOTE) puts a note under every bond graph and beside its CellDL link.'''
     vdir = tmp_path / 'v'
     vdir.mkdir()
     v = SimpleNamespace(name='v', stem='mt_v', dir=str(vdir), is_supermodule=False, config={'module_format': 'cellml'},

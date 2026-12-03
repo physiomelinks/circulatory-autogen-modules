@@ -50,7 +50,7 @@ use_builtin_modules: false
 - a parameterisation table with each parameterisation's data, baseline and calibration results; each baseline and calibration test shows two columns, "From the paper" (the publication figures the data were read off, `source_figures/`) and "Model vs data" / "Calibration results" (one plot per data item), each figure beside the plots of the items its `source_figures.json` entry lists in `items` (modules/README.md, "Source figures");
 - results and plots from the last test run;
 - for a bond-graph version, its CellDL document drawn under the test overview (a section "Bond graph");
-- "Open in" links under the header. **CellDL**, for a bond-graph version, opens its `<module_type>_<v>_bondgraph.svg` (in the version's directory) in the CellDL editor (`<editor>?open=celldl&name=<file name>#<base64>`). The editor is `https://physiomelinks.github.io/CellDLEditorComponent/` (`report.CELLDL_EDITOR_URL`), or `$CAM_CELLDL_EDITOR_URL` when set when the report is built (e.g. a local build, `CAM_CELLDL_EDITOR_URL=http://127.0.0.1:8475/`). A document whose link would pass 2 MB opens instead as `<editor>?open=<its absolute URL>` from a page served over http(s), which needs the server to allow the editor's origin (CORS; GitHub Pages does). **PhLynx** opens the version's test network as PhLynx exported it (`results/<module_type>_<v>_phlynx.omex`, kept by the PhLynx pipeline) at `https://phlynx.com/?open=omex#<base64>`; a supermodule shows N/A, as PhLynx has no supermodule form. Both carry the file in the URL's hash, standard base64 of its bytes, built by the page when the link is clicked (`physiome_modules_testing/templates/_open_in.js`); a page opened from disk may be blocked from reading the file, and then offers it to download instead. **Open in CUFLynx**, in the parameterisation table, opens the parameterisation's archive in the CUFLynx app (see `modules/README.md`, "CUFLynx archives").
+- "Open in" links under the header. **CellDL**, for a bond-graph version, opens its `<module_type>_<v>_bondgraph.svg` (in the version's directory) in the CellDL editor (`<editor>?open=celldl&name=<file name>#<base64>`). The editor is `https://physiomelinks.github.io/CellDLEditorComponent/` (`report.CELLDL_EDITOR_URL`), or `$PHYSIOME_MODULES_CELLDL_EDITOR_URL` when set when the report is built (e.g. a local build, `PHYSIOME_MODULES_CELLDL_EDITOR_URL=http://127.0.0.1:8475/`). A document whose link would pass 2 MB opens instead as `<editor>?open=<its absolute URL>` from a page served over http(s), which needs the server to allow the editor's origin (CORS; GitHub Pages does). **PhLynx** opens the version's test network as PhLynx exported it (`results/<module_type>_<v>_phlynx.omex`, kept by the PhLynx pipeline) at `https://phlynx.com/?open=omex#<base64>`; a supermodule shows N/A, as PhLynx has no supermodule form. Both carry the file in the URL's hash, standard base64 of its bytes, built by the page when the link is clicked (`physiome_modules_testing/templates/_open_in.js`); a page opened from disk may be blocked from reading the file, and then offers it to download instead. **Open in CUFLynx**, in the parameterisation table, opens the parameterisation's archive in the CUFLynx app (see `modules/README.md`, "CUFLynx archives").
 
 The site index (`make site`) groups the module_types by category (heart, directly under `modules/`, is its own group), lists a nested module_type by its path (e.g. `neuron/soma/SN_membrane_soma` under `cell`) and links both levels.
 
@@ -194,7 +194,7 @@ module_library_dirs = ["../physiome-modules/modules"]   # a modules/ directory, 
 # "index.json" = ["vessels", "control"]
 ```
 
-or with environment variables, which win over `pyproject.toml`: `CAM_REPO_ROOT=/path/to/repo` and `CAM_MODULE_LIBRARY_DIRS=/path/to/physiome-modules/modules` (several separated by `:`), or the pytest options `--cam-root` and `--cam-library` (repeatable), which win over both. With none of them, the repo is the nearest directory at or above the working directory that has `modules/`. `python -m physiome_modules_testing.paths` prints what is in use and where it came from; pytest prints it in its header.
+or with environment variables, which win over `pyproject.toml`: `PHYSIOME_MODULES_REPO_ROOT=/path/to/repo` and `PHYSIOME_MODULES_LIBRARY_DIRS=/path/to/physiome-modules/modules` (several separated by `:`), or the pytest options `--pm-root` and `--pm-library` (repeatable), which win over both. With none of them, the repo is the nearest directory at or above the working directory that has `modules/`. `python -m physiome_modules_testing.paths` prints what is in use and where it came from; pytest prints it in its header.
 
 With extra libraries:
 - only the repo's own `modules/` is tested, reported and put in its manifests;
@@ -203,7 +203,7 @@ With extra libraries:
 
 The repo's own `modules/directory_schema.json` is used when it has one, else the copy in the package (`physiome_modules_testing/data/directory_schema.json`).
 
-**Tests.** The plugin `physiome_modules_testing.pytest_plugin` is registered on install, with the options `--module`, `--component`, `--include-unreviewed`, `--quick-unreviewed`, `--cam-root` and `--cam-library` and the test names (`run_test`, `verification_test_BC`, ...). Run the suite straight from the package:
+**Tests.** The plugin `physiome_modules_testing.pytest_plugin` is registered on install, with the options `--module`, `--component`, `--include-unreviewed`, `--quick-unreviewed`, `--pm-root` and `--pm-library` and the test names (`run_test`, `verification_test_BC`, ...). Run the suite straight from the package:
 
 ```bash
 pytest --pyargs physiome_modules_testing.suite.test_structure                      # static checks
@@ -228,8 +228,8 @@ A minimal Makefile and CI job:
 ```make
 PYTHON ?= venv/bin/python
 # a checkout of physiome-modules (or set module_library_dirs in pyproject.toml instead)
-CAM_LIB ?= ../physiome-modules
-export CAM_MODULE_LIBRARY_DIRS = $(CAM_LIB)/modules
+PHYSIOME_MODULES_LIB ?= ../physiome-modules
+export PHYSIOME_MODULES_LIBRARY_DIRS = $(PHYSIOME_MODULES_LIB)/modules
 MODULE_ARGS = $(if $(MODULE),--module $(MODULE),)
 structure: ; $(PYTHON) -m pytest --pyargs physiome_modules_testing.suite.test_structure
 test:      ; $(PYTHON) -m pytest --pyargs physiome_modules_testing.suite.test_modules -m "not slow" $(MODULE_ARGS)
@@ -247,7 +247,7 @@ manifests: ; $(PYTHON) -m physiome_modules_testing.manifests
         with: { python-version: '3.11' }
       - run: sudo apt-get install -y -qq libopenmpi-dev openmpi-bin libsundials-dev build-essential
       - run: pip install "./_cam[libcuflynx]"     # physiome_modules_testing and libcuflynx at that checkout's ref
-      - run: make structure test CAM_LIB=$PWD/_cam PYTHON=python
+      - run: make structure test PHYSIOME_MODULES_LIB=$PWD/_cam PYTHON=python
 ```
 
 ## Running locally
@@ -301,16 +301,18 @@ checkout instead).
   at 0 each month). Finbar tags: when libcuflynx needs the modules on `main`, or when a module PR lands
   that users should get. Tag a commit whose CI passed: `git tag v2026.11.0 <commit> && git push origin v2026.11.0`.
 - **The asset.** The tag starts `.github/workflows/release.yml`, which checks the tag is on `main`, runs
-  `tests/test_release.py` and `tests/test_structure.py`, builds `cam-modules-<tag>.tar.gz` and its
+  `tests/test_release.py` and `tests/test_structure.py`, builds `physiome-modules-<tag>.tar.gz` and its
   `.sha256` (`python -m physiome_modules_testing.release asset <tag>`), and publishes them as the GitHub release. The
   asset is `modules/` without the test specs (`*_tests.yaml`, `*_verification_config.json`), reports,
   figures, risk analyses, proposed citations and Markdown, plus `manifests/`, `LICENSE` and
-  `cam_release.json` (tag, commit, the libcuflynx it needs and every file's sha256), under one directory
-  `cam-modules-<tag>/`. The same commit always builds the same bytes, so the sha256 libcuflynx pins can
+  `physiome_modules_release.json` (tag, commit, the libcuflynx it needs and every file's sha256), under one
+  directory `physiome-modules-<tag>/`. Until a libcuflynx release fetches that name, each release also
+  publishes the same files as `cam-modules-<tag>.tar.gz` (under `cam-modules-<tag>/`, with
+  `cam_release.json`), the asset earlier libcuflynx releases fetch. The same commit always builds the same bytes, so the sha256 libcuflynx pins can
   be checked by rebuilding. A manual run of the workflow (`workflow_dispatch`) builds the asset of a
   branch as a workflow artifact without publishing it.
 - **The libcuflynx it needs.** `[tool.physiome_modules_testing.release] libcuflynx` in `pyproject.toml` (e.g.
-  `">=1.0.0"`) goes into `cam_release.json`, and libcuflynx refuses a release that needs a newer one.
+  `">=1.0.0"`) goes into the release file, and libcuflynx refuses a release that needs a newer one.
   Raise it in the PR that makes the library depend on a newer libcuflynx (a new config key, a format
   change), to the first libcuflynx release that has it.
 - **Renames.** `modules/renames.json` lists every (module_type, module_subtype) the library no longer has

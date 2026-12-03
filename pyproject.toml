@@ -46,8 +46,8 @@ libcuflynx = ">=1.0.0"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# The options (--module, --component, --include-unreviewed, --quick-unreviewed, --cam-root,
-# --cam-library), parametrisation, fixtures, the standard tests' names (run_test,
+# The options (--module, --component, --include-unreviewed, --quick-unreviewed, --pm-root,
+# --pm-library), parametrisation, fixtures, the standard tests' names (run_test,
 # verification_test_BC, ...) and markers come from the plugin physiome_modules_testing.pytest_plugin, which
 # installing physiome_modules_testing registers for any repo (pytest11 entry point). Named here too, for a run
 # without the install (PYTHONPATH=.); there is no conftest.py: an editable install's other repos

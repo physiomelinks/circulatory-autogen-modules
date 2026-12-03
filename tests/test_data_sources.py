@@ -367,7 +367,7 @@ def test_a_reviewed_version_with_unsourced_data_fails_ci(repo, tmp_path):
     junit = tmp_path / 'junit.xml'
     junit.write_text('<testsuites><testsuite><testcase name="data_sources_test[Lotka_Volterra/Lotka1925_v01]">'
                      '<failure message="x"/></testcase></testsuite></testsuites>')
-    env = dict(os.environ, CAM_REPO_ROOT=str(repo.root), CAM_MODULE_LIBRARY_DIRS='')
+    env = dict(os.environ, PHYSIOME_MODULES_REPO_ROOT=str(repo.root), PHYSIOME_MODULES_LIBRARY_DIRS='')
     tool = os.path.join(paths.PACKAGE_CHECKOUT, 'tools', 'ci_reviewed_failures.py')
     out = subprocess.run([sys.executable, tool, str(junit)], env=env, capture_output=True, text=True)
     assert out.returncode == 1 and '::error::data_sources_test[Lotka_Volterra/Lotka1925_v01] failed' in out.stdout
@@ -452,7 +452,7 @@ def test_a_reviewed_system_model_with_unsourced_data_fails_ci(tmp_path):
     junit = tmp_path / 'junit.xml'
     junit.write_text('<testsuites><testsuite><testcase name="system_data_sources_test[demo/chain]">'
                      '<failure message="x"/></testcase></testsuite></testsuites>')
-    env = dict(os.environ, CAM_REPO_ROOT=str(root), CAM_MODULE_LIBRARY_DIRS='')
+    env = dict(os.environ, PHYSIOME_MODULES_REPO_ROOT=str(root), PHYSIOME_MODULES_LIBRARY_DIRS='')
     tool = os.path.join(paths.PACKAGE_CHECKOUT, 'tools', 'ci_reviewed_failures.py')
     out = subprocess.run([sys.executable, tool, str(junit)], env=env, capture_output=True, text=True)
     assert out.returncode == 1 and '::error::system_data_sources_test[demo/chain] failed' in out.stdout
