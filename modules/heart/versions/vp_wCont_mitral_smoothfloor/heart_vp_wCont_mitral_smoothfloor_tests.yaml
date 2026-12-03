@@ -1,0 +1,6 @@
+module_type: heart
+version: vp_wCont_mitral_smoothfloor
+reviewed: false
+notes: 'heart vp_wCont (the controlled four-chamber heart, Liang 2009 elastance chambers with Mynard 2012 valves) with the
+  mitral regurgitant fraction M_rg_miv as an input, through mitral_regurgitation_port, so another module (a disease state, say) can set it. Same equations as vp_wCont_mitral except the heart period floor: T_wCont = (x + T_min + sqrt((x - T_min)^2 + eps_T_floor^2))/2, x = T + Delta_T, a smooth replacement of max(x, T_min). M_rg_miv moves from a global constant to a boundary condition.
+  Tested in vp_wCont''s harness network. Each chamber phase (chi_a, chi_v) is computed from the beat phase s: chi_floor = P(s), piecewise linear over contraction, relaxation and rest with durations scaled by the period, and chi = floor(s - t_start/T) + P(s), identical to the integrated, gated phase state it replaces from chi(0) = 0; derivation in docs/heart/cardiac_clock_phase.md (physiome-modules).'
