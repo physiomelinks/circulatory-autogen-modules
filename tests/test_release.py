@@ -112,23 +112,21 @@ def test_asset_content(path, ok):
 
 
 @pytest.mark.skipif(not committed('modules/renames.json'), reason='modules/renames.json is not committed yet')
-@pytest.mark.parametrize('layout', sorted(release.ASSET_LAYOUTS))
-def test_asset_is_reproducible_and_complete(tmp_path, layout):
-    '''The asset, and the legacy one earlier libcuflynx releases fetch, each in its own layout.'''
-    path, digest, rel = release.build_asset('v2026.11.0', str(tmp_path / 'a'), root=ROOT, layout=layout)
-    path2, digest2, _ = release.build_asset('v2026.11.0', str(tmp_path / 'b'), root=ROOT, layout=layout)
+def test_asset_is_reproducible_and_complete(tmp_path):
+    path, digest, rel = release.build_asset('v2026.11.0', str(tmp_path / 'a'), root=ROOT)
+    path2, digest2, _ = release.build_asset('v2026.11.0', str(tmp_path / 'b'), root=ROOT)
     assert digest == digest2, 'building the same commit twice gave different bytes'
     with open(path, 'rb') as f:
         assert hashlib.sha256(f.read()).hexdigest() == digest
     with open(path + '.sha256') as f:
-        assert f.read() == f'{digest}  {layout}-v2026.11.0.tar.gz\n'
-    top = f'{layout}-v2026.11.0/'
+        assert f.read() == f'{digest}  physiome-modules-v2026.11.0.tar.gz\n'
+    top = 'physiome-modules-v2026.11.0/'
     with tarfile.open(path) as tar:
         members = tar.getmembers()
         names = [m.name for m in members]
         assert all(n.startswith(top) and m.isfile() for n, m in zip(names, members))
         files = {n[len(top):]: tar.extractfile(m).read() for n, m in zip(names, members)}
-    meta = json.loads(files.pop(release.ASSET_LAYOUTS[layout]))
+    meta = json.loads(files.pop(release.RELEASE_FILE))
     assert meta['tag'] == 'v2026.11.0' and meta['libcuflynx'] == rel['libcuflynx']
     assert meta['files'] == len(files) == len(meta['sha256'])
     assert all(hashlib.sha256(files[p]).hexdigest() == h for p, h in meta['sha256'].items())
@@ -163,8 +161,3 @@ def test_libcuflynx_requirement_is_the_built_commits(tmp_path):
     _, _, rel = release.build_asset('v2026.11.0', str(tmp_path / 'out'), root=str(repo), commit=first)
     assert rel['libcuflynx'] == '>=1.0.0' and rel['commit'] == first
 
-
-def test_legacy_layout_is_what_earlier_libcuflynx_reads():
-    """Released libcuflynx fetches cam-modules-<tag>.tar.gz and reads cam_release.json in it."""
-    assert release.ASSET_LAYOUTS[release.LEGACY_LAYOUT] == 'cam_release.json'
-    assert release.RELEASE_FILE == 'physiome_modules_release.json'

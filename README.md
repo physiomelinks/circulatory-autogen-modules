@@ -306,9 +306,7 @@ checkout instead).
   asset is `modules/` without the test specs (`*_tests.yaml`, `*_verification_config.json`), reports,
   figures, risk analyses, proposed citations and Markdown, plus `manifests/`, `LICENSE` and
   `physiome_modules_release.json` (tag, commit, the libcuflynx it needs and every file's sha256), under one
-  directory `physiome-modules-<tag>/`. Until a libcuflynx release fetches that name, each release also
-  publishes the same files as `cam-modules-<tag>.tar.gz` (under `cam-modules-<tag>/`, with
-  `cam_release.json`), the asset earlier libcuflynx releases fetch. The same commit always builds the same bytes, so the sha256 libcuflynx pins can
+  directory `physiome-modules-<tag>/`. The same commit always builds the same bytes, so the sha256 libcuflynx pins can
   be checked by rebuilding. A manual run of the workflow (`workflow_dispatch`) builds the asset of a
   branch as a workflow artifact without publishing it.
 - **The libcuflynx it needs.** `[tool.physiome_modules_testing.release] libcuflynx` in `pyproject.toml` (e.g.

@@ -1,8 +1,7 @@
 name: Release
 
 # A calendar tag vYYYY.MM.N on main publishes the module library's release asset (README "Releases"):
-# physiome-modules-<tag>.tar.gz, the slim modules/ that libcuflynx fetches, and its .sha256 (and, for
-# libcuflynx releases before the rename, the same files as cam-modules-<tag>.tar.gz). A manual run
+# physiome-modules-<tag>.tar.gz, the slim modules/ that libcuflynx fetches, and its .sha256. A manual run
 # builds the asset of a ref without publishing it (uploaded as a workflow artifact), to check it.
 on:
   push:
@@ -58,12 +57,9 @@ jobs:
           with tarfile.open(f'dist/physiome-modules-{tag}.tar.gz') as t:
               meta = json.load(t.extractfile(f'physiome-modules-{tag}/physiome_modules_release.json'))
           print(f"Module library {tag} (commit {meta['commit']}): {meta['files']} files.\n")
+          sha = open(f'dist/physiome-modules-{tag}.tar.gz.sha256').read().split()[0]
           print(f"Needs libcuflynx {meta['libcuflynx']}.\n")
-          for name in ('physiome-modules', 'cam-modules'):
-              sha = open(f'dist/{name}-{tag}.tar.gz.sha256').read().split()[0]
-              print(f"sha256 of {name}-{tag}.tar.gz: `{sha}`\n")
-          print("cam-modules-<tag>.tar.gz holds the same files, for libcuflynx releases before the rename.")
+          print(f"sha256 of physiome-modules-{tag}.tar.gz: `{sha}`")
           EOF
           gh release create "$TAG" dist/physiome-modules-"$TAG".tar.gz dist/physiome-modules-"$TAG".tar.gz.sha256 \
-            dist/cam-modules-"$TAG".tar.gz dist/cam-modules-"$TAG".tar.gz.sha256 \
             --title "$TAG" --notes-file notes.md --verify-tag

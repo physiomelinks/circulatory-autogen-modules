@@ -2,8 +2,7 @@
 Releases of the module library: the rename map libcuflynx reads, and the release asset it fetches.
 
     python -m physiome_modules_testing.release renames             # writes modules/renames.json
-    python -m physiome_modules_testing.release asset v2026.11.0    # writes dist/physiome-modules-v2026.11.0.tar.gz,
-                                                                 # the legacy cam-modules-v2026.11.0.tar.gz, and their .sha256
+    python -m physiome_modules_testing.release asset v2026.11.0    # writes dist/physiome-modules-v2026.11.0.tar.gz and .sha256
 
 modules/renames.json maps every old (module_type, module_subtype) -- circulatory_autogen's built-in
 modules and this library's renamed versions -- to the version that replaces it
@@ -15,10 +14,6 @@ under one top directory physiome-modules-<tag>/, with physiome_modules_release.j
 libcuflynx it needs ([tool.physiome_modules_testing.release] libcuflynx in pyproject.toml), and every file's
 sha256. Members are sorted, with a fixed mtime, owner and mode, and gzip writes no name or time, so
 building the same commit again gives the same bytes and the same sha256.
-
-Until a libcuflynx release that fetches physiome-modules-<tag> is out, each release also publishes the
-same files in the layout earlier libcuflynx releases fetch (LEGACY_LAYOUT): cam-modules-<tag>.tar.gz,
-under cam-modules-<tag>/, with cam_release.json.
 """
 import argparse
 import gzip
@@ -34,10 +29,8 @@ import tarfile
 from physiome_modules_testing import paths
 
 RENAMES_FILE = 'renames.json'
-# asset name prefix -> the release file in it; the first is the asset, the rest are published beside it
-ASSET_LAYOUTS = {'physiome-modules': 'physiome_modules_release.json', 'cam-modules': 'cam_release.json'}
-LAYOUT, LEGACY_LAYOUT = 'physiome-modules', 'cam-modules'
-RELEASE_FILE = ASSET_LAYOUTS[LAYOUT]
+RELEASE_FILE = 'physiome_modules_release.json'
+ASSET_PREFIX = 'physiome-modules'   # the asset is <ASSET_PREFIX>-<tag>.tar.gz, its files under <ASSET_PREFIX>-<tag>/
 TAG_RE = re.compile(r'^v(\d{4})\.(\d{2})\.(\d+)$')
 ASSET_CONTENT = ('modules', 'manifests', 'LICENSE')
 # path parts and file name endings left out of the asset (reports, figures, analyses, test specs)
@@ -162,9 +155,9 @@ def _member(name, data, mode=0o644):
     return info
 
 
-def build_asset(tag, out_dir, root=None, commit='HEAD', layout=LAYOUT):
-    '''Writes <out_dir>/<layout>-<tag>.tar.gz and its .sha256 ("<hash>  <name>"); returns
-    (asset path, sha256, release file content). ``layout`` is a key of ASSET_LAYOUTS.'''
+def build_asset(tag, out_dir, root=None, commit='HEAD'):
+    '''Writes <out_dir>/physiome-modules-<tag>.tar.gz and its .sha256 ("<hash>  <name>"); returns
+    (asset path, sha256, physiome_modules_release.json content).'''
     root = root or repo_root()
     check_tag(tag)
     commit = _git(root, 'rev-parse', f'{commit}^{{commit}}', text=True).strip()
@@ -175,8 +168,8 @@ def build_asset(tag, out_dir, root=None, commit='HEAD', layout=LAYOUT):
                'repository': 'physiomelinks/physiome-modules',
                'libcuflynx': libcuflynx_requirement(root, commit), 'files': len(files),
                'sha256': {p: hashlib.sha256(files[p]).hexdigest() for p in sorted(files)}}
-    files[ASSET_LAYOUTS[layout]] = (json.dumps(release, indent=1) + '\n').encode()
-    top = f'{layout}-{tag}'
+    files[RELEASE_FILE] = (json.dumps(release, indent=1) + '\n').encode()
+    top = f'{ASSET_PREFIX}-{tag}'
     os.makedirs(out_dir, exist_ok=True)
     name = f'{top}.tar.gz'
     path = os.path.join(out_dir, name)
@@ -206,9 +199,8 @@ def main(argv=None):
     if args.cmd == 'renames':
         print(f'wrote {write_renames()}')
         return 0
-    for layout in ASSET_LAYOUTS:
-        path, digest, release = build_asset(args.tag, args.out_dir, commit=args.commit, layout=layout)
-        print(f'wrote {path} ({os.path.getsize(path) / 1e6:.2f} MB, {release["files"]} files)\nsha256 {digest}')
+    path, digest, release = build_asset(args.tag, args.out_dir, commit=args.commit)
+    print(f'wrote {path} ({os.path.getsize(path) / 1e6:.2f} MB, {release["files"]} files)\nsha256 {digest}')
     return 0
 
 
