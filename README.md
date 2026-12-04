@@ -87,7 +87,7 @@ A version reduced from other versions says so in its verification config (`reduc
 
 Rhea's reactions come from a cache in the package, `physiome_modules_testing/data/rhea/`, so the tests never go online. Add or refresh entries with `python -m physiome_modules_testing.rhea fetch --annotated` (every Rhea reaction the library annotates) or `fetch <id> ...`, and look up candidates with `python -m physiome_modules_testing.rhea find CHEBI:4167 CHEBI:30616` (the Rhea reactions with all these participants).
 
-`tests/test_structure.py` holds fast static checks: the directory schema, config ↔ CellML consistency, units, library-wide uniqueness and manifest paths. Known defects are listed under `known_issues` in a version's spec. They show as xfail until fixed.
+`tests/test_structure.py` holds fast static checks: the directory schema, config ↔ CellML consistency, units, library-wide uniqueness, manifest paths, and the JSON files against the pinned [physiome_schemas](https://github.com/physiomelinks/physiome_schemas) release. Known defects are listed under `known_issues` in a version's spec. They show as xfail until fixed.
 
 A version whose spec has `reviewed: false` still runs in CI, but its failures don't fail the build.
 

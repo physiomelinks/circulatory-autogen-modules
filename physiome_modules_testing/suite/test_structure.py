@@ -5,7 +5,7 @@ Fast static checks on the module library (no libcuflynx generation needed).
     and its rules (version == module_subtype, default_parameterisation, obs_data_name, unique names,
     nested module_types used only within their parent, system-model records resolve);
   - each version's CellML, config and units (test_version_structure);
-  - library-wide uniqueness, manifests, and the JSON files against libcuflynx's schemas.
+  - library-wide uniqueness, manifests, and the JSON files against the pinned physiome_schemas release.
 
 The repo checked is physiome_modules_testing.paths' (its modules/, system_models/ and manifests/); with extra
 module libraries, uniqueness is checked over every library (libcuflynx merges them) and system-model
@@ -28,7 +28,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from physiome_modules_testing import bib, library, module_array, paths, reduction
+from physiome_modules_testing import bib, library, module_array, paths, physiome_schemas, reduction
 from physiome_modules_testing.library import (FIGURES, IDENTITY_KEYS, LICENCES, TESTS_KEYS, VERIFICATION_KEYS, VERSIONS,
                                  all_versions, ancestors_of, load_version, misplaced_spec_keys, module_relpath,
                                  module_type_names, parent_of, protocol_problems, read_spec_files)
@@ -666,7 +666,8 @@ def test_manifest_paths_exist(manifest):
 
 
 # ----------------------------------------------------------------------------------------------
-# JSON files against libcuflynx's schemas (libcuflynx/schemas/*.schema.json)
+# JSON files against the pinned physiome_schemas release (physiome_modules_testing/data/physiome_schemas), and
+# obs_data files, which physiome_schemas does not cover yet, against libcuflynx's (libcuflynx/schemas)
 # ----------------------------------------------------------------------------------------------
 
 def _libcuflynx_schema(name):
@@ -705,9 +706,12 @@ def _parameters_file_problems(path):
 
 def _validate(path, schema_name):
     jsonschema = pytest.importorskip('jsonschema')
-    schema = _libcuflynx_schema(schema_name)
-    if schema is None:
-        pytest.skip(f'the installed libcuflynx has no schemas/{schema_name}')
+    if schema_name in physiome_schemas.schema_names():
+        schema = physiome_schemas.schema(schema_name)
+    else:
+        schema = _libcuflynx_schema(schema_name)
+        if schema is None:
+            pytest.skip(f'the installed libcuflynx has no schemas/{schema_name}')
     with open(path) as f:
         data = json.load(f)
     errors = sorted(jsonschema.Draft202012Validator(schema).iter_errors(data), key=lambda e: list(e.path))
@@ -715,12 +719,12 @@ def _validate(path, schema_name):
 
 
 @pytest.mark.parametrize('path', MODULE_ARRAYS, ids=lambda p: os.path.relpath(p, REPO_ROOT))
-def test_module_array_matches_libcuflynx_schema(path):
+def test_module_array_matches_physiome_schemas(path):
     _validate(path, 'module_array.schema.json')
 
 
 @pytest.mark.parametrize('path', MODULE_CONFIGS, ids=lambda p: os.path.relpath(p, MODULES_DIR))
-def test_module_config_matches_libcuflynx_schema(path):
+def test_module_config_matches_physiome_schemas(path):
     _validate(path, 'module_config.schema.json')
 
 
@@ -729,7 +733,7 @@ SUPERMODULE_ARRAYS = sorted(p for p in glob.glob(os.path.join(MODULES_DIR, '**',
 
 
 @pytest.mark.parametrize('path', SUPERMODULE_ARRAYS, ids=lambda p: os.path.relpath(p, MODULES_DIR))
-def test_supermodule_array_matches_libcuflynx_schema(path):
+def test_supermodule_array_matches_physiome_schemas(path):
     _validate(path, 'module_array.schema.json')
 
 
@@ -739,7 +743,7 @@ PARAMETERS_FILES = sorted(p for p in glob.glob(os.path.join(MODULES_DIR, '**', '
 
 
 @pytest.mark.parametrize('path', PARAMETERS_FILES, ids=lambda p: os.path.relpath(p, REPO_ROOT))
-def test_parameters_files_match_libcuflynx_schema(path):
+def test_parameters_files_match_physiome_schemas(path):
     _validate(path, 'parameters.schema.json')
 
 
