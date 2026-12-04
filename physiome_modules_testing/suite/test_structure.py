@@ -1083,3 +1083,23 @@ def test_system_model_has_a_reference_or_says_it_has_none(system):
                     f'the model generated from it: python -m physiome_modules_testing.system write-reference {system.id} (or, when '
                     f'circulatory_autogen cannot generate it, expected_failures.system_equivalence_test saying '
                     f'"{systems.CANNOT_GENERATE} (<its error>)")')
+
+
+def test_parameterisation_globals_are_the_versions_global_constants():
+    '''A component version's parameterisation sets its global constants under "global" and every other
+    variable (a boundary condition, a constant) at the top of the file, as libcuflynx requires when it
+    generates a model using the version (utilities/parameterisations.py).'''
+    problems = []
+    for version in _versions():
+        if version.is_supermodule:
+            continue
+        globals_ = {v for v, kind in version.kinds.items() if kind == 'global_constant'}
+        for inst in version.parameterisations():
+            with open(inst.parameters_path) as f:
+                doc = json.load(f)
+            rel = os.path.relpath(inst.parameters_path, REPO_ROOT)
+            problems += [f'{rel}: "{v}" is under "global" but is not a global constant of {version.key}'
+                         for v in (doc.get('global') or {}) if v not in globals_]
+            problems += [f'{rel}: "{v}" is a global constant of {version.key}; put it under "global"'
+                         for v in doc if v in globals_]
+    assert not problems, '\n'.join(problems)
