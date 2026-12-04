@@ -1070,7 +1070,10 @@ A parameterisation with no obs_data or params_for_id still loads and simulates, 
 - every system-model record (instance) names an existing version and parameterisation.
 
 `tests/test_structure.py` walks `modules/` and `system_models/` and checks all of this. It also checks
-each version's CellML, config and units, and validates the JSON files against libcuflynx's schemas.
+each version's CellML, config and units, and validates the module configs, module arrays and parameters files
+against the [physiome_schemas](https://github.com/physiomelinks/physiome_schemas) release pinned in
+`physiome_modules_testing/data/physiome_schemas/pin.json` (obs_data files against libcuflynx's schema). To pin a
+newer release: `python -m physiome_modules_testing.physiome_schemas update <tag>`.
 
 `physiome_modules_testing/data/directory_schema.json` is a copy of this file, shipped with the package for repos
 that use `physiome_modules_testing` without a schema of their own (`tests/test_paths.py` checks the two are
