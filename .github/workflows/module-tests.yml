@@ -40,7 +40,7 @@ jobs:
         # the test jobs: per top-level directory of modules/ that holds module_types (a category such
         # as cell or vessels, or a module_type directly under modules/ with the module_types nested in
         # it: MODULE=heart selects heart, cardiac_clock, chamber and valve), per stage and shard
-        run: echo "matrix=$(python3 -m cam_testing.shards matrix)" >> "$GITHUB_OUTPUT"
+        run: echo "matrix=$(python3 -m physiome_modules_testing.shards matrix)" >> "$GITHUB_OUTPUT"
 
   # Runs the setup action once, before every job that uses it: on a cache miss only this job runs apt
   # and pip and saves the caches (at its end). It computes both keys once, so every job of the run uses
@@ -161,11 +161,11 @@ jobs:
           path: _artifact/
           if-no-files-found: ignore
 
-  # One job per category, stage and shard (ci/shards.json, cam_testing/shards.py), each about ten
+  # One job per category, stage and shard (ci/shards.json, physiome_modules_testing/shards.py), each about ten
   # minutes: vv = tests/test_modules.py, pipeline = PhLynx -> CUFLynx, omex = the CUFLynx archive
   # per parameterisation. A shard holds whole module_types. Each job uploads its results for the site job,
   # which builds every report, and its JUnit report (refresh ci/test_durations.json from them with
-  # python -m cam_testing.shards durations <stage> junit-*.xml).
+  # python -m physiome_modules_testing.shards durations <stage> junit-*.xml).
   test:
     name: ${{ matrix.label }}
     needs: [discover, setup-cache]
@@ -176,14 +176,14 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.matrix) }}
     env:
-      # --changed-only skips versions unchanged since their last run (cam_testing/ledger.py); the
+      # --changed-only skips versions unchanged since their last run (physiome_modules_testing/ledger.py); the
       # weekly run and a dispatch with full=true test everything
       CHANGED_ONLY: ${{ !(github.event_name == 'schedule' || inputs.full) && '--changed-only' || '' }}
       SHARD_ARGS: >-
         --quick-unreviewed --shard ${{ matrix.shard }} --shard-stage ${{ matrix.stage }}
         ${{ !(github.event_name == 'schedule' || inputs.full) && '--changed-only' || '' }}
         --junitxml=junit.xml --durations=15
-      CAM_LEDGER_DIR: /home/runner/.cam-ledger
+      PHYSIOME_MODULES_LEDGER_DIR: /home/runner/.cam-ledger
       # where the pipeline and omex stages find PhLynx and CUFLynx (part of their fingerprints)
       PHLYNX_DIR: ${{ github.workspace }}/_phlynx
       CUFLYNX_BIN: ${{ github.workspace }}/_cuflynx/CUFLynx-linux-x86_64
@@ -263,7 +263,7 @@ jobs:
             | xargs -r -I{} cp -r --parents {} _artifact/
           [ -f junit.xml ] && cp junit.xml "junit-${{ matrix.id }}.xml" || true
           # the ledger entries of the versions this job ran (fingerprint + outcome)
-          [ -f junit.xml ] && python -m cam_testing.ledger fragment ${{ matrix.stage }} junit.xml "ledger-${{ matrix.id }}.json" || true
+          [ -f junit.xml ] && python -m physiome_modules_testing.ledger fragment ${{ matrix.stage }} junit.xml "ledger-${{ matrix.id }}.json" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -295,7 +295,7 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     env:
-      CAM_LEDGER_DIR: /home/runner/.cam-ledger
+      PHYSIOME_MODULES_LEDGER_DIR: /home/runner/.cam-ledger
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -324,7 +324,7 @@ jobs:
             ledger-files-main-
       - name: The last results of every version
         run: |
-          if [ -d "$CAM_LEDGER_DIR/files" ]; then cp -r "$CAM_LEDGER_DIR/files/." .; fi
+          if [ -d "$PHYSIOME_MODULES_LEDGER_DIR/files" ]; then cp -r "$PHYSIOME_MODULES_LEDGER_DIR/files/." .; fi
       - uses: actions/download-artifact@v4
         with:
           pattern: category-*
@@ -339,11 +339,11 @@ jobs:
       - name: Update the ledger
         run: |
           shopt -s nullglob
-          python -m cam_testing.ledger merge "$CAM_LEDGER_DIR" _ledger_fragments/*.json
-          rm -rf "$CAM_LEDGER_DIR/files" && mkdir -p "$CAM_LEDGER_DIR/files"
+          python -m physiome_modules_testing.ledger merge "$PHYSIOME_MODULES_LEDGER_DIR" _ledger_fragments/*.json
+          rm -rf "$PHYSIOME_MODULES_LEDGER_DIR/files" && mkdir -p "$PHYSIOME_MODULES_LEDGER_DIR/files"
           find modules \( -type d \( -name plots -o -name results \) -o -type f -name '*.omex' \) -prune -print \
-            | xargs -r -I{} cp -r --parents {} "$CAM_LEDGER_DIR/files/"
-          du -sh "$CAM_LEDGER_DIR"
+            | xargs -r -I{} cp -r --parents {} "$PHYSIOME_MODULES_LEDGER_DIR/files/"
+          du -sh "$PHYSIOME_MODULES_LEDGER_DIR"
       - uses: actions/cache/save@v4
         with:
           path: /home/runner/.cam-ledger/ledger.json

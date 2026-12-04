@@ -1139,7 +1139,7 @@ def build(lib):
     # ------------------------------------------------------------------------- 3 downstream
     A('<h2 id="impact">3. Downstream impact</h2>')
     names = sorted({os.path.basename(r['old_t']) for r in rows if r['old_t'] != r['new_t']} | {r['old_v'] for r in rows if r['kind'] == 'version'})
-    code_counts, code_files = grep_counts(names, ['cam_testing', 'tests', 'tools', 'conftest.py', 'Makefile', '.github'], ('.py', '.yml', '.yaml', 'Makefile'))
+    code_counts, code_files = grep_counts(names, ['physiome_modules_testing', 'tests', 'tools', 'conftest.py', 'Makefile', '.github'], ('.py', '.yml', '.yaml', 'Makefile'))
     self_counts, _ = grep_counts(names, ['tools/library_restructure_proposal.py'], ('.py',))
     code_counts.subtract(self_counts)
     code_files = {k: {f for f in v if not f.endswith('library_restructure_proposal.py')} for k, v in code_files.items()}
@@ -1160,9 +1160,9 @@ def build(lib):
          '<br>'.join(f'<code>{esc(f)}</code>' for f in sm_files) + '<br>Each submodule\'s <code>module_type</code>/<code>module_subtype</code> '
          'changes; submodule <em>names</em> (membrane, Ca, Na_K, NE) and so the generated variable prefixes stay the same, so '
          'instance parameter files, obs_data and calibration rows are unaffected. Descriptions that name the old types are updated.'),
-        ('Old-name lookup', '<code>cam_testing/library.py legacy_renames()</code>',
+        ('Old-name lookup', '<code>physiome_modules_testing/library.py legacy_renames()</code>',
          'Extend it with this table (old pair → new pair) so circulatory_autogen\'s own models and <code>tools/import_systems.py</code> / '
-         '<code>cam_testing/vessel_array.py</code> keep resolving the old names; it reads <code>tools/restructure_map.yaml</code> + '
+         '<code>physiome_modules_testing/vessel_array.py</code> keep resolving the old names; it reads <code>tools/restructure_map.yaml</code> + '
          '<code>HEART_VERSION_RENAMES</code> today.'),
         ('Tests and code', f'{sum(code_counts.values())} mentions in {len(set().union(*code_files.values())) if code_files else 0} files',
          '<br>'.join(f'<code>{esc(f)}</code>' for f in sorted(set().union(*code_files.values()))) if code_files else ''),
@@ -1174,11 +1174,11 @@ def build(lib):
          'through jsDelivr, so it changes only when this reaches main.'),
         ('Report site', f'{sum(site_counts.values())} mentions in {len(set().union(*site_files.values())) if site_files else 0} pages',
          'Regenerate <code>site/</code> (module pages move with their types; old pages are deleted, not redirected).'),
-        ('module_library_dirs users', 'cam_testing (system.py, checks.py, harness.py), README, the calibration handover, CUFLynx '
+        ('module_library_dirs users', 'physiome_modules_testing (system.py, checks.py, harness.py), README, the calibration handover, CUFLynx '
          'workflow_manager/settings (calibration-workflow worktree), PhLynx export bridge',
          'They pass the <code>modules/</code> root; libcuflynx collects every config below it and matches by (module_type, module_subtype), '
          'not by path. Directory moves need no change; renamed pairs do (in the workflows/system models that name them).'),
-        ('CUFLynx per-instance OMEX', '<code>tools/build_instance_omex.py</code>, <code>cam_testing/omex.py</code>',
+        ('CUFLynx per-instance OMEX', '<code>tools/build_instance_omex.py</code>, <code>physiome_modules_testing/omex.py</code>',
          'Archive names derive from the version key, so every moved version gets new OMEX names; rebuild all and drop the old ones. '
          'Known-failure lists keyed by version key (test_instance_omex) need the new keys. required_citations should be written into '
          'the OMEX metadata (the rule says exports carry them).'),
@@ -1245,7 +1245,7 @@ def build(lib):
         nk = make_key(e.get('author', ''), e.get('year', ''), e.get('title', ''))
         newkeys[nk] += 1
         rk.append((k, nk, e))
-    counts, files = grep_counts([k for k, _, _ in rk], ['modules', 'system_models', 'tests', 'cam_testing', 'reviews'],
+    counts, files = grep_counts([k for k, _, _ in rk], ['modules', 'system_models', 'tests', 'physiome_modules_testing', 'reviews'],
                                 ('.csv', '.yaml', '.json', '.bib', '.py'))
     total_refs = 0
     for k, _, _ in rk:
@@ -1259,7 +1259,7 @@ def build(lib):
       'reference_key, reviews/*.yaml, and code). What has to change:</p><ul>'
       '<li>every <code>*_references.bib</code> / <code>*_references_proposed.bib</code> entry key;</li>'
       '<li>CSV <code>data_reference</code> strings that start with <code>&lt;key&gt;;</code> (the report and the structure test parse the '
-      'key from there: <code>cam_testing/bib.py reference_key</code>);</li>'
+      'key from there: <code>physiome_modules_testing/bib.py reference_key</code>);</li>'
       '<li><code>reference_proposals</code> and <code>also_cites</code> in tests.yaml, obs_data <code>reference_key</code>, '
       '<code>source_figures.json</code> <code>source</code>, review yaml files;</li>'
       '<li>tests that assert on keys: none hard-code a key; <code>test_structure</code> checks that cited keys exist, so it guards '

@@ -32,9 +32,9 @@ import time
 import numpy as np
 import pytest
 
-from cam_testing import checks, plots
-from cam_testing.library import MODULES_DIR, load_version
-from cam_testing.system import generate, load_system, simulate
+from physiome_modules_testing import checks, plots
+from physiome_modules_testing.library import MODULES_DIR, load_version
+from physiome_modules_testing.system import generate, load_system, simulate
 
 pytestmark = pytest.mark.system_model
 

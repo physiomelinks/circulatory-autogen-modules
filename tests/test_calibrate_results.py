@@ -10,8 +10,8 @@ from types import SimpleNamespace
 import pytest
 from libcuflynx.utilities import parameters_file as pf
 
-from cam_testing import calibrate
-from cam_testing.library import Parameterisation, read_parameters
+from physiome_modules_testing import calibrate
+from physiome_modules_testing.library import Parameterisation, read_parameters
 
 
 def _parameterisation(tmp):

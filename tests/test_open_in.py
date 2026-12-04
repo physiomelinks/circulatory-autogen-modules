@@ -1,9 +1,9 @@
 """
 The version page's "Open in" links (CellDL for a bond graph, PhLynx for the version's PhLynx export,
-CUFLynx per parameterisation archive), the CellDL editor they open (CAM_CELLDL_EDITOR_URL), the
+CUFLynx per parameterisation archive), the CellDL editor they open (PHYSIOME_MODULES_CELLDL_EDITOR_URL), the
 files the site copies for them, the PhLynx export kept with the results, the calibration result in a
 parameterisation's CUFLynx archive, and the page's base64 encoder and by-URL fallback
-(cam_testing/templates/_open_in.js, run under node). No model is generated or simulated.
+(physiome_modules_testing/templates/_open_in.js, run under node). No model is generated or simulated.
 """
 import base64
 import io
@@ -18,8 +18,8 @@ from types import SimpleNamespace
 import pytest
 from markupsafe import escape
 
-from cam_testing import bondgraph, omex, phlynx, report
-from cam_testing.library import load_version
+from physiome_modules_testing import bondgraph, omex, phlynx, report
+from physiome_modules_testing.library import load_version
 
 OPEN_IN_JS = os.path.join(report.TEMPLATES, '_open_in.js')
 
@@ -58,11 +58,11 @@ def test_celldl_editor_url_from_the_environment(tmp_path, monkeypatch):
     v = _fake_version(tmp_path)
     with open(bondgraph.document_path(v), 'w') as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg"/>')
-    monkeypatch.setenv('CAM_CELLDL_EDITOR_URL', 'http://127.0.0.1:8475/')
+    monkeypatch.setenv('PHYSIOME_MODULES_CELLDL_EDITOR_URL', 'http://127.0.0.1:8475/')
     celldl = report.open_in_context(v)['celldl']
     assert celldl['open'] == 'http://127.0.0.1:8475/?open=celldl&name=mt_v_bondgraph.svg#'
     assert celldl['open_by_url'] == 'http://127.0.0.1:8475/?open='
-    monkeypatch.setenv('CAM_CELLDL_EDITOR_URL', '')
+    monkeypatch.setenv('PHYSIOME_MODULES_CELLDL_EDITOR_URL', '')
     assert report.celldl_editor_url() == report.CELLDL_EDITOR_URL
 
 
@@ -220,7 +220,7 @@ def _omex_inputs(tmp_path, monkeypatch, calibrated=True):
         with open(model[:-len('.cellml')] + '_flat.cellml', 'w') as f:
             f.write('<model name="flat"/>')
         return model
-    from cam_testing import harness
+    from physiome_modules_testing import harness
     monkeypatch.setattr(harness, 'generate', generate)
     return version, inst
 
@@ -305,7 +305,7 @@ def test_cuflynx_bridge_leaves_the_link_handler_alone(monkeypatch, tmp_path):
     import importlib.util
     import subprocess
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        'cam_testing', 'bridges', 'cuflynx', 'simulate_omex.py')
+                        'physiome_modules_testing', 'bridges', 'cuflynx', 'simulate_omex.py')
     spec = importlib.util.spec_from_file_location('simulate_omex', path)
     bridge = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bridge)

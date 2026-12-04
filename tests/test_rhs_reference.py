@@ -7,8 +7,8 @@ import copy
 
 import pytest
 
-from cam_testing import checks, report
-from cam_testing.library import load_version
+from physiome_modules_testing import checks, report
+from physiome_modules_testing.library import load_version
 
 POINTS = [(0.0, 2.0, 0.0, 100.0), (1.3, -0.7, 1.5, 0.5), (4.0, 0.2, -3.0, 7.0)]
 

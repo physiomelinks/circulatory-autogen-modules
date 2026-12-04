@@ -8,7 +8,7 @@ equivalence: {status: not_applicable, reason: 'no reference: circulatory_autogen
     uses a heart supermodule; closed_loop_cvs/obsolete_3compartment is the library''s flat-heart check'}
 invariants: []
 notes: ['no original value for [''q_init_ra'', ''q_init_la'', ''q_init_rv'', ''q_init_lv'']', 'Converted to a heart supermodule
-    in physiomelinks/circulatory-autogen-modules#35. Neither its circulatory_autogen original nor the model generates (circulatory_autogen''s
+    in physiomelinks/physiome-modules#35. Neither its circulatory_autogen original nor the model generates (circulatory_autogen''s
     parameters file is unfinished (EMPTY_MUST_BE_FILLED values → nan initial values); the original doesn''t generate either),
     so neither its equivalence with the original nor the conversion could be checked by simulation. The flat-heart reference
     was then removed. closed_loop_cvs/obsolete_3compartment, the one flat-heart system model, is the flat-heart check: heart

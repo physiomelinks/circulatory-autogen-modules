@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from cam_testing import harness, library
+from physiome_modules_testing import harness, library
 
 pytest.importorskip('libcuflynx')
 

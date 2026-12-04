@@ -37,7 +37,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 from scipy.integrate import solve_ivp  # noqa: E402
 
-from cam_testing import library, harness  # noqa: E402
+from physiome_modules_testing import library, harness  # noqa: E402
 
 OUT = os.path.join(REPO, 'reviews', 'neuron_sympathetic_ap_transmission.html')
 CURRENTS = [0.02, 0.05, 0.1, 0.2]          # nA

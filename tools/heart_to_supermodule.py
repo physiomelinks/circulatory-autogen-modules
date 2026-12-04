@@ -30,7 +30,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cam_testing.system import parameters_path  # noqa: E402
+from physiome_modules_testing.system import parameters_path  # noqa: E402
 
 HEART_TYPES = ('cardiac_clock', 'chamber', 'valve')
 # a written-out submodule version -> the supermodule's version of the same maths

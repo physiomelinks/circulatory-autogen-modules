@@ -1,5 +1,5 @@
 """
-A system model's parameter sets (cam_testing.system): it is generated from its default set, or the set its spec
+A system model's parameter sets (physiome_modules_testing.system): it is generated from its default set, or the set its spec
 names; a model with a calibration workflow (in parameterisations/default/) has its default set written from the
 workflow's run (write_default), and is stale (workflow_stale, system_workflow_current_test) once an input changes:
 a file beside it in default/ or uncalibrated/uncalibrated_parameters.json, e.g. when a module recalibration writes
@@ -10,7 +10,7 @@ import os
 
 import pytest
 
-from cam_testing import system as systems
+from physiome_modules_testing import system as systems
 
 
 def _system(tmp_path, workflow=True, spec=None):

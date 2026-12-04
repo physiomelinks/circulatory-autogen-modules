@@ -53,11 +53,11 @@ coupled:
 
 # PhLynx build & export -> CUFLynx import & simulate -> compare with libcuflynx, per version
 pipeline-setup:
-	cd cam_testing/bridges/phlynx && npm ci --no-audit --no-fund
+	cd physiome_modules_testing/bridges/phlynx && npm ci --no-audit --no-fund
 
 # PhLynx's CellDL-to-CellML converter, for the bond-graph tests (bondgraph_celldl_test, bondgraph_cellml_test)
 celldl-setup:
-	cd cam_testing/bridges/celldl && npm ci --no-audit --no-fund
+	cd physiome_modules_testing/bridges/celldl && npm ci --no-audit --no-fund
 
 pipeline:
 	PHLYNX_DIR=$(PHLYNX_DIR) CUFLYNX_BIN=$(CUFLYNX_BIN) $(PYTHON) -m pytest tests/test_phlynx.py $(MODULE_ARGS) $(PYTEST_ARGS)
@@ -71,17 +71,17 @@ omex-test:
 	CUFLYNX_BIN=$(CUFLYNX_BIN) $(PYTHON) -m pytest tests/test_parameterisation_omex.py $(MODULE_ARGS) $(PYTEST_ARGS)
 
 report:
-	$(PYTHON) -m cam_testing.report $(MODULE_ARGS)
+	$(PYTHON) -m physiome_modules_testing.report $(MODULE_ARGS)
 
 # site/ exactly as GitHub Pages serves it
 site:
-	$(PYTHON) -m cam_testing.report --site $(MODULE_ARGS)
+	$(PYTHON) -m physiome_modules_testing.report --site $(MODULE_ARGS)
 
 serve: site
 	$(PYTHON) -m http.server -d site 8000
 
 manifests:
-	$(PYTHON) -m cam_testing.manifests
+	$(PYTHON) -m physiome_modules_testing.manifests
 
 clean:
 	rm -rf site
@@ -91,4 +91,4 @@ clean:
 # joint failure-risk analysis (on request): MODULE=<module_type or category>; RISK_ARGS=--reviewed-only in CI
 RISK_ARGS ?=
 risk:
-	$(PYTHON) -m cam_testing.risk $(MODULE_ARGS) $(RISK_ARGS)
+	$(PYTHON) -m physiome_modules_testing.risk $(MODULE_ARGS) $(RISK_ARGS)

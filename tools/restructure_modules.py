@@ -32,7 +32,7 @@ Then, across the library:
     config descriptions, verification configs, SOURCES.md, source_figures.json, reviews/*.yaml and
     system_models/*/*/*_system.yaml;
   - tools/restructure_modules_renames.json: old pair -> new pair, read by
-    cam_testing.library.legacy_renames() so older module arrays keep resolving.
+    physiome_modules_testing.library.legacy_renames() so older module arrays keep resolving.
 
 Idempotent: a rename whose source is gone and whose target exists is skipped. Another session's
 uncommitted work (modules/system, modules/poiseuille_transport) is never touched.
@@ -49,7 +49,7 @@ import yaml
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-from cam_testing.library import dumps_json  # noqa: E402
+from physiome_modules_testing.library import dumps_json  # noqa: E402
 
 MODULES = os.path.join(REPO, 'modules')
 SYSTEM_MODELS = os.path.join(REPO, 'system_models')
@@ -571,7 +571,7 @@ def rewrite_text(rows, dry, changed):
 # ================================================================================== port notes
 def port_notes(dry, changed):
     '''Each version of a merged type gets the type's port table in its notes (decision 2).'''
-    from cam_testing import library
+    from physiome_modules_testing import library
     library._discover.cache_clear()
     for name in MERGED_TYPES:
         mt = library.load_module_type(name)

@@ -12,7 +12,7 @@ import sys
 import numpy as np
 import pytest
 
-from cam_testing import system as systems
+from physiome_modules_testing import system as systems
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
 import build_poiseuille_examples as examples  # noqa: E402

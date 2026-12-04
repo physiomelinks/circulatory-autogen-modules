@@ -10,8 +10,8 @@ import os
 
 import pytest
 
-from cam_testing import library, supermodule
-from cam_testing.suite import test_structure as structure
+from physiome_modules_testing import library, supermodule
+from physiome_modules_testing.suite import test_structure as structure
 
 pytest.importorskip('libcuflynx')
 

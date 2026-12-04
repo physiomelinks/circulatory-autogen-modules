@@ -1,5 +1,5 @@
 """
-The data sources of calibration and validation data (cam_testing.sources): the SOURCES.md parser, each
+The data sources of calibration and validation data (physiome_modules_testing.sources): the SOURCES.md parser, each
 kind and role of the "Data sources" table, the data_sources_test, and the table on a version page and a
 system-model page. A synthetic parameterisation (tests/fixtures/sources/: the enterocyte whole-cell data's
 SOURCES.md) is added to a copy of Lotka_Volterra/Lotka1925_v01 in a repo of its own. Nothing is simulated.
@@ -11,8 +11,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from cam_testing import checks, paths, report, sources, system as systems
-from cam_testing.library import load_version
+from physiome_modules_testing import checks, paths, report, sources, system as systems
+from physiome_modules_testing.library import load_version
 
 FIXTURE = os.path.join(os.path.dirname(__file__), 'fixtures', 'sources', 'SOURCES.md')
 LIBRARY = os.path.join(paths.PACKAGE_CHECKOUT, 'modules')
@@ -360,14 +360,14 @@ def test_a_reviewed_version_with_unsourced_data_fails_ci(repo, tmp_path):
     (Lotka1925_v01 is reviewed) and a warning for one not reviewed yet.'''
     import subprocess
     import sys
-    from cam_testing.suite.test_modules import data_sources_test
+    from physiome_modules_testing.suite.test_modules import data_sources_test
     assert repo.version.reviewed
     with pytest.raises(pytest.fail.Exception, match='1 no source'):
         data_sources_test(('Lotka_Volterra', 'Lotka1925_v01'))
     junit = tmp_path / 'junit.xml'
     junit.write_text('<testsuites><testsuite><testcase name="data_sources_test[Lotka_Volterra/Lotka1925_v01]">'
                      '<failure message="x"/></testcase></testsuite></testsuites>')
-    env = dict(os.environ, CAM_REPO_ROOT=str(repo.root), CAM_MODULE_LIBRARY_DIRS='')
+    env = dict(os.environ, PHYSIOME_MODULES_REPO_ROOT=str(repo.root), PHYSIOME_MODULES_LIBRARY_DIRS='')
     tool = os.path.join(paths.PACKAGE_CHECKOUT, 'tools', 'ci_reviewed_failures.py')
     out = subprocess.run([sys.executable, tool, str(junit)], env=env, capture_output=True, text=True)
     assert out.returncode == 1 and '::error::data_sources_test[Lotka_Volterra/Lotka1925_v01] failed' in out.stdout
@@ -433,7 +433,7 @@ def test_a_reviewed_system_model_with_unsourced_data_fails_ci(tmp_path):
     tools/ci_reviewed_failures.py makes that blocking when its spec has reviewed: true, a warning otherwise.'''
     import subprocess
     import sys
-    from cam_testing.suite.test_systems import system_data_sources_test
+    from physiome_modules_testing.suite.test_systems import system_data_sources_test
     root = tmp_path / 'repo'
     (root / 'modules').mkdir(parents=True)
     sdir = root / 'system_models' / 'demo' / 'chain'
@@ -452,7 +452,7 @@ def test_a_reviewed_system_model_with_unsourced_data_fails_ci(tmp_path):
     junit = tmp_path / 'junit.xml'
     junit.write_text('<testsuites><testsuite><testcase name="system_data_sources_test[demo/chain]">'
                      '<failure message="x"/></testcase></testsuite></testsuites>')
-    env = dict(os.environ, CAM_REPO_ROOT=str(root), CAM_MODULE_LIBRARY_DIRS='')
+    env = dict(os.environ, PHYSIOME_MODULES_REPO_ROOT=str(root), PHYSIOME_MODULES_LIBRARY_DIRS='')
     tool = os.path.join(paths.PACKAGE_CHECKOUT, 'tools', 'ci_reviewed_failures.py')
     out = subprocess.run([sys.executable, tool, str(junit)], env=env, capture_output=True, text=True)
     assert out.returncode == 1 and '::error::system_data_sources_test[demo/chain] failed' in out.stdout

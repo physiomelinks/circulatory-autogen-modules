@@ -1,10 +1,10 @@
 """
 Output names written with a nested vessel's path (SN/soma/membrane/V) become the model's flat
-names (SN__soma__membrane/V) wherever cam_testing reads them; the flat form is unchanged.
+names (SN__soma__membrane/V) wherever physiome_modules_testing reads them; the flat form is unchanged.
 """
 import numpy as np
 
-from cam_testing import harness, system
+from physiome_modules_testing import harness, system
 
 
 def test_a_path_output_becomes_the_model_name():

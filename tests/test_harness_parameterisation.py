@@ -3,7 +3,7 @@ need not be called "default" (e.g. valve/pp's aov).'''
 import json
 from types import SimpleNamespace
 
-from cam_testing import harness
+from physiome_modules_testing import harness
 
 
 def _version(default):

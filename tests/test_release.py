@@ -1,5 +1,5 @@
 '''The release: modules/renames.json in step with legacy_renames(), the module pairs libcuflynx writes
-itself, and a reproducible slim release asset (cam_testing.release).'''
+itself, and a reproducible slim release asset (physiome_modules_testing.release).'''
 import hashlib
 import json
 import os
@@ -8,7 +8,7 @@ import tarfile
 
 import pytest
 
-from cam_testing import library, release
+from physiome_modules_testing import library, release
 
 ROOT = release.repo_root()
 
@@ -29,7 +29,7 @@ def test_renames_json_is_in_step():
     with open(path) as f:
         text = f.read()
     assert text == release.renames_text(), \
-        'modules/renames.json is out of step with legacy_renames(): run python -m cam_testing.release renames'
+        'modules/renames.json is out of step with legacy_renames(): run python -m physiome_modules_testing.release renames'
 
 
 def test_renames_name_versions_the_library_has():
@@ -104,7 +104,7 @@ def test_tags_are_calendar_tags(tag, ok):
     ('modules/heart/versions/vp/risk/heart_vp_risk.json', False),
     ('modules/heart/versions/vp/figures/f.png', False),
     ('modules/README.md', False),
-    ('cam_testing/release.py', False),
+    ('physiome_modules_testing/release.py', False),
     ('system_models/cellular/SN_simple/SN_simple_module_array.json', False),
 ])
 def test_asset_content(path, ok):
@@ -119,8 +119,8 @@ def test_asset_is_reproducible_and_complete(tmp_path):
     with open(path, 'rb') as f:
         assert hashlib.sha256(f.read()).hexdigest() == digest
     with open(path + '.sha256') as f:
-        assert f.read() == f'{digest}  cam-modules-v2026.11.0.tar.gz\n'
-    top = 'cam-modules-v2026.11.0/'
+        assert f.read() == f'{digest}  physiome-modules-v2026.11.0.tar.gz\n'
+    top = 'physiome-modules-v2026.11.0/'
     with tarfile.open(path) as tar:
         members = tar.getmembers()
         names = [m.name for m in members]
@@ -150,13 +150,14 @@ def test_libcuflynx_requirement_is_the_built_commits(tmp_path):
     git('config', 'user.email', 't@t'); git('config', 'user.name', 't')
     (repo / 'modules' / release.RENAMES_FILE).write_text('{}\n')
     (repo / 'LICENSE').write_text('x\n')
-    (repo / 'pyproject.toml').write_text('[tool.cam_testing.release]\nlibcuflynx = ">=1.0.0"\n')
+    (repo / 'pyproject.toml').write_text('[tool.physiome_modules_testing.release]\nlibcuflynx = ">=1.0.0"\n')
     git('add', '-A'); git('commit', '-qm', 'one')
     first = git('rev-parse', 'HEAD')
-    (repo / 'pyproject.toml').write_text('[tool.cam_testing.release]\nlibcuflynx = ">=2.0.0"\n')
+    (repo / 'pyproject.toml').write_text('[tool.physiome_modules_testing.release]\nlibcuflynx = ">=2.0.0"\n')
     git('commit', '-qam', 'two')
-    (repo / 'pyproject.toml').write_text('[tool.cam_testing.release]\nlibcuflynx = ">=9.0.0"\n')   # uncommitted
+    (repo / 'pyproject.toml').write_text('[tool.physiome_modules_testing.release]\nlibcuflynx = ">=9.0.0"\n')   # uncommitted
     assert release.libcuflynx_requirement(str(repo), first) == '>=1.0.0'
     assert release.libcuflynx_requirement(str(repo)) == '>=2.0.0'
     _, _, rel = release.build_asset('v2026.11.0', str(tmp_path / 'out'), root=str(repo), commit=first)
     assert rel['libcuflynx'] == '>=1.0.0' and rel['commit'] == first
+

@@ -189,7 +189,7 @@ libcuflynx writes itself in 1D-coupled models. `tests/test_structure.py` checks 
 
 **Superseded.** The earlier "most specific place covering its uses" rule (which nested the SN parts
 in soma and varicosity) and the `cell/cardiomyocytes` category. `tools/restructure_modules_renames.json`
-lists every old (module_type, version) and its new pair; `cam_testing.library.legacy_renames()` reads
+lists every old (module_type, version) and its new pair; `physiome_modules_testing.library.legacy_renames()` reads
 it, so circulatory_autogen's own models and older module arrays still resolve.
 
 **Renaming a version later** (e.g. in a review, to follow the naming rule) is module content: the
@@ -199,7 +199,7 @@ version], "reason": "..."}]`, in order). `legacy_renames()` applies these last, 
 (circulatory_autogen's included) to the newest, and `tests/test_structure.py` checks that every target
 exists, that no renamed-from version is left, and that each entry gives its reason.
 `modules/renames.json`, which libcuflynx reads, is written from `legacy_renames()`
-(`python -m cam_testing.release renames`; README "Releases"): rewrite it in the same module PR.
+(`python -m physiome_modules_testing.release renames`; README "Releases"): rewrite it in the same module PR.
 
 ## Versions
 
@@ -244,7 +244,7 @@ edit.
   | `heart_simple_OLD`, `vp` | `vp_simple_OLD` |
 
   Their CellML components keep their names (`heart_new_valve`, `heart_nonstiff`, ...), so generated
-  models are unchanged. `cam_testing.library.legacy_renames()` maps circulatory_autogen's old pairs
+  models are unchanged. `physiome_modules_testing.library.legacy_renames()` maps circulatory_autogen's old pairs
   to these (`HEART_VERSION_RENAMES`).
 - **Shared components.** libcuflynx finds CellML components by name across the whole library, so two
   versions can't define components with the same name. A component that several old entries shared
@@ -255,7 +255,7 @@ edit.
 **Licence and creator.** Every config entry has two record-keeping keys, after `default_parameterisation`:
 - `"licence"`: the SPDX id of the licence the version is published under. It is one of `CC0-1.0`
   (the default, chosen as the most open), `CC-BY-4.0`, `MIT`, `Apache-2.0` and `0BSD`
-  (`cam_testing.library.LICENCES`). The version page links it to its SPDX page.
+  (`physiome_modules_testing.library.LICENCES`). The version page links it to its SPDX page.
 - `"creator"`: a list of the names of the people who created the version, e.g. `["A. Author"]`. It is `[]`
   until the creators are given in review, and the version page shows "creator: not set (to be given in
   review)" until then.
@@ -294,7 +294,7 @@ entries leave `required_citations` out, and the structure test fails until it is
 **BibTeX keys.** Every key is `<first author's surname><year><first significant title word>`, all
 lowercase ASCII: `belluzzi1986quantitative`, `vanderpol1926relaxation` (particles join the surname),
 `hernandezcruz1997ca` (accents and hyphens dropped); stopwords (a, an, the, on, of, in, for, to, and,
-at, by, with, from, is, are) are skipped (`cam_testing.bib.convention_key`). One key per paper,
+at, by, with, from, is, are) are skipped (`physiome_modules_testing.bib.convention_key`). One key per paper,
 library-wide: the same paper has the same key in every version's .bib. Two different papers with the
 same key take further title words (`<surname><year><first word><second word>`). Undated web pages have no year in
 their key and are listed in `UNDATED_BIB_KEYS` in `tests/test_structure.py`. The library was rekeyed
@@ -306,7 +306,7 @@ convention, one key per DOI, and every version's required citations.
 
 A version made by reducing another version (fewer states, fewer terms, a fitted surrogate) says what it was reduced
 from and how, in its verification config, and `reduction_test` compares it with every version it names
-(`cam_testing/reduction.py`):
+(`physiome_modules_testing/reduction.py`):
 
 ```json
 "reduction_method": "symbolic_steady_state",
@@ -386,7 +386,7 @@ A parameterisation is **a parameter set of a version: only the parameters change
   (`include_prediction_items` in `sa_options` / `emulator_settings`; only items with an operation,
   i.e. a scalar, are used). libcuflynx validates the calibrated model against these items
   (`validation_results.json`), and CUFLynx shows the result.
-  `python -m cam_testing.calibrate from-csv ... --window 0 15 --validation-window 0 20` makes one
+  `python -m physiome_modules_testing.calibrate from-csv ... --window 0 15 --validation-window 0 20` makes one
   (with the max / min / mean features; `--validation-features` chooses them).
 - **The default parameterisation.** Every version has `default` (named in the config's
   `"default_parameterisation"`): the values an instance has unless its record names another
@@ -401,10 +401,10 @@ A parameterisation is **a parameter set of a version: only the parameters change
      `pytest tests/test_modules.py --component <module_type>/<version> -k 'calibrate and <p>' --include-unreviewed`
      (it writes `<p>_calibrated_parameters.json` and `<p>_calibration.json` to the version's
      `results/parameterisations/<p>/`, never into the library, so test runs leave it unchanged);
-  3. to keep that calibration, run `python -m cam_testing.calibrate keep <module_type>/<version> <p>`: it copies
+  3. to keep that calibration, run `python -m physiome_modules_testing.calibrate keep <module_type>/<version> <p>`: it copies
      both files into the parameterisation, to commit;
   4. to make the calibrated values the defaults, run
-     `python -m cam_testing.calibrate apply <module_type>/<version> <p>` (`--dry-run` lists the changes first).
+     `python -m physiome_modules_testing.calibrate apply <module_type>/<version> <p>` (`--dry-run` lists the changes first).
 
   `apply` copies the parameters of `<p>_params_for_id.json`, at their calibrated values, into every
   place that uses the version, whatever value it had there (no value-equality checks):
@@ -614,7 +614,7 @@ system_models/<category>/<model>/
 its functions file, obs_data, params_for_id, protocols/ and SOURCES.md, in `default/`, beside its
 result; only the values it starts from are in `uncalibrated/uncalibrated_parameters.json` (the
 workflow's `target.parameters`: `../uncalibrated/uncalibrated_parameters.json`). Its result is the
-default set, written with `python -m cam_testing.system write-default <category>/<model> <run dir>`
+default set, written with `python -m physiome_modules_testing.system write-default <category>/<model> <run dir>`
 (from a complete, current run; it also writes `default_calibration.json`, the sha256 of each input: the
 files in `default/` but the result and notes, and `../uncalibrated/uncalibrated_parameters.json`).
 Nothing else writes that default set. A module recalibration (`calibrate apply`) writes into
@@ -624,7 +624,7 @@ the values fitted together, so it stays self-consistent. A model without a workf
 and `calibrate apply` writes into it.
 
 **Every system model has a page**, as every version has its version page: `<model>.html`, generated by
-`python -m cam_testing.report` beside the model (gitignored) and, with `--site`, at
+`python -m physiome_modules_testing.report` beside the model (gitignored) and, with `--site`, at
 `site/system_models/<category>/<model>/<model>.html`, listed under "System models" in `site/index.html`. It
 is built from the module array, the parameter set it is generated with, the spec and the system tests' results, and holds:
 
@@ -641,7 +641,7 @@ is built from the module array, the parameter set it is generated with, the spec
 Links are relative, so the page works opened from disk and in the site. In the site, the pages of
 another library's versions that a system model uses (e.g. this library's heart in another repo's model)
 are built too, at their own library's paths. `system_page_test` (`tests/test_systems.py`, from
-`cam_testing.suite.test_systems`, so a repo using cam_testing runs it too) builds every system model's
+`physiome_modules_testing.suite.test_systems`, so a repo using physiome_modules_testing runs it too) builds every system model's
 page and fails when one does not build, an instance is missing from it, a screenshot node names no
 instance or lies outside the image, or the site index does not list it. `--zip PATH` zips the site
 with a README.txt, to send.
@@ -901,7 +901,7 @@ pytest tests/test_modules.py --module neuron                  # neuron and the m
 pytest tests/test_modules.py --module cell                    # every module_type in a category
 pytest tests/test_modules.py --component Lotka_Volterra/Lotka1925_v01    # one version (and its parameterisations)
 pytest tests/test_modules.py --module Lotka_Volterra -m slow  # calibration
-python -m cam_testing.report --module Lotka_Volterra          # Lotka_Volterra.html + the version pages
+python -m physiome_modules_testing.report --module Lotka_Volterra          # Lotka_Volterra.html + the version pages
 ```
 
 ### Protocol-driven tests
@@ -1019,7 +1019,7 @@ exactly one file. A key in the wrong file, or a key in neither list, fails
 
 Every parameterisation can be opened in CUFLynx as one file: `parameterisations/<p>/<module_type>_<version>_<p>.omex`, a COMBINE archive.
 
-The archive is **generated** from the files above by `make omex` (`tools/build_parameterisation_omex.py`; `cam_testing/omex.py`). It is never edited, and it isn't committed (it's gitignored). So there is only ever one place to change anything: the version's source (its CellML or its CellDL document: "Versions", "Sources"), config, units or verification config, or the parameterisation's parameters and data. Rebuild with `make omex MODULE=<module_type or category>`. CI builds the archives, and the version report links each parameterisation's archive for download.
+The archive is **generated** from the files above by `make omex` (`tools/build_parameterisation_omex.py`; `physiome_modules_testing/omex.py`). It is never edited, and it isn't committed (it's gitignored). So there is only ever one place to change anything: the version's source (its CellML or its CellDL document: "Versions", "Sources"), config, units or verification config, or the parameterisation's parameters and data. Rebuild with `make omex MODULE=<module_type or category>`. CI builds the archives, and the version report links each parameterisation's archive for download.
 
 What an archive holds, in this order:
 
@@ -1071,10 +1071,10 @@ A parameterisation with no obs_data or params_for_id still loads and simulates, 
 `tests/test_structure.py` walks `modules/` and `system_models/` and checks all of this. It also checks
 each version's CellML, config and units, and validates the JSON files against libcuflynx's schemas.
 
-`cam_testing/data/directory_schema.json` is a copy of this file, shipped with the package for repos
-that use `cam_testing` without a schema of their own (`tests/test_paths.py` checks the two are
+`physiome_modules_testing/data/directory_schema.json` is a copy of this file, shipped with the package for repos
+that use `physiome_modules_testing` without a schema of their own (`tests/test_paths.py` checks the two are
 equal): change both together. Another repo's `modules/` is checked against its own
-`directory_schema.json` when it has one (README.md, "Using cam_testing in another repository").
+`directory_schema.json` when it has one (README.md, "Using physiome_modules_testing in another repository").
 
 ## Adding things
 
@@ -1179,7 +1179,7 @@ whether that source was checked:
 `definitional; ...` (follows from other values), or `unreferenced_placeholder; ...` (no source yet:
 `sourced` no). Prefer primary sources to model papers that copied a value; write a large departure
 from the literature in **bold** (`**...**`). A value fitted to data never comes from a hand
-calculation: it comes from a calibration (step 6) and `python -m cam_testing.calibrate apply`.
+calculation: it comes from a calibration (step 6) and `python -m physiome_modules_testing.calibrate apply`.
 A variable summed over a multi_port `"sum"` port is a boundary condition too, and its value here is
 the one it has with nothing connected, usually 0 (`definitional; 0 when nothing is connected to
 this sum: ...`); a model that connects the port sums its neighbours instead
@@ -1187,7 +1187,7 @@ this sum: ...`); a model that connects the port sums its neighbours instead
 
 **6. A parameterisation from data** (optional): `parameterisations/<name>/` with
 `<name>_parameters.json` (only the parameters that differ), the data (`<name>_obs_data.json`, its
-`"obs_data_name": "<name>"`; build it from a CSV with `python -m cam_testing.calibrate from-csv`),
+`"obs_data_name": "<name>"`; build it from a CSV with `python -m physiome_modules_testing.calibrate from-csv`),
 `<name>_params_for_id.json` when it is calibrated, and, for data read off a publication's figure,
 `source_figures/` with the cropped screenshot and `source_figures.json` (shown beside the
 validation plots; its `items` pairs each figure with the plots of the data items it holds, one overlaid plot when it holds several). Then a `validation.<name>` block in the verification config (`baseline` and/or
@@ -1205,7 +1205,7 @@ table above lists every key. `_tests.yaml` starts as `module_type`, `version`, `
 ```bash
 make structure                                                     # layout, config <-> CellML, units, names
 pytest tests/test_modules.py --component i_b_Na/Smith2020_v01      # V&V of the version and its parameterisations
-python -m cam_testing.report --module i_b_Na                       # then open .../i_b_Na/versions/Smith2020_v01/*.html
+python -m physiome_modules_testing.report --module i_b_Na                       # then open .../i_b_Na/versions/Smith2020_v01/*.html
 make manifests                                                     # so PhLynx lists it
 ```
 

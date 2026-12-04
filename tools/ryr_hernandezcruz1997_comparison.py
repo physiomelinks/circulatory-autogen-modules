@@ -93,7 +93,7 @@ def copy_library(tmp):
 
 
 def use_library(path):
-    from cam_testing import harness, library
+    from physiome_modules_testing import harness, library
     library.MODULES_DIR = path
     harness.MODULES_DIR = path
     for name in dir(library):
@@ -104,8 +104,8 @@ def use_library(path):
 
 class Soma:
     def __init__(self, label, work_dir):
-        from cam_testing import checks, harness
-        from cam_testing.library import load_version
+        from physiome_modules_testing import checks, harness
+        from physiome_modules_testing.library import load_version
         sv = load_version('soma', 'sympathetic')
         self.cm = checks.ComponentModel(sv, work_dir=work_dir)
         by = {p.variable_name: p for p in self.cm.parameters()}
@@ -117,7 +117,7 @@ class Soma:
         self.outputs = [V, CAI, CAB, CAER, JRYR, JCAL] + [g for g in HC_GATES if g.split('/')[1] in self.ryr]
 
     def segment(self, params, seconds):
-        from cam_testing import harness
+        from physiome_modules_testing import harness
         self.h.set_param_vals([self.pn(k) for k in params], list(params.values()), change_states=False)
         ts, outs = [], {o: [] for o in self.outputs}
         for _ in range(seconds):

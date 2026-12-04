@@ -1,13 +1,13 @@
-"""The bond-graph checks (cam_testing/bondgraph.py): a version's CellDL document opens in the editor, its
+"""The bond-graph checks (physiome_modules_testing/bondgraph.py): a version's CellDL document opens in the editor, its
 annotated reactions have Rhea's participants and stoichiometry, and it is the same model as the version's CellML.
-Documents are built here; Rhea's reactions come from the package's cache (cam_testing/data/rhea). The CellDL-vs-CellML
+Documents are built here; Rhea's reactions come from the package's cache (physiome_modules_testing/data/rhea). The CellDL-vs-CellML
 comparison is tested on small myokit models standing for the two CellML files; making CellML from a document needs
 the CellDL bridge (make celldl-setup)."""
 import os
 
 import pytest
 
-from cam_testing import bondgraph, checks, rhea
+from physiome_modules_testing import bondgraph, checks, rhea
 
 pytest.importorskip('rdflib')
 
@@ -100,7 +100,7 @@ def test_a_version_without_a_bond_graph_is_not_applicable(tmp_path):
 
 
 def test_the_report_shows_both_columns_as_not_applicable_without_a_bond_graph(tmp_path):
-    from cam_testing import report
+    from physiome_modules_testing import report
     assert set(bondgraph.BONDGRAPH_TESTS) <= set(report.REPORT_TESTS)
     for test in bondgraph.BONDGRAPH_TESTS:
         assert report.not_applicable_reason(Version(tmp_path), test) == bondgraph.NOT_A_BONDGRAPH
@@ -173,7 +173,7 @@ def test_unannotated_reactions_leave_it_pending_and_unannotated_species_fail(tmp
 
 def test_a_reaction_not_in_the_cache_fails_with_the_command_that_fetches_it(tmp_path):
     result = bondgraph.reactions_check(hexokinase(tmp_path), load=lambda rid: None)
-    assert result.status == checks.FAILED and 'python -m cam_testing.rhea fetch 17825' in only(result)
+    assert result.status == checks.FAILED and 'python -m physiome_modules_testing.rhea fetch 17825' in only(result)
 
 
 def test_a_transport_reaction_maps_rheas_in_and_out_to_its_compartments(tmp_path):
@@ -307,7 +307,7 @@ def _model(text):
 
 
 def _module(k_ab=2.0, k_ba=1.0, a0=3.0, b0=1.0, psi=-0.15):
-    '''A version's model, as cam_testing generates it: concentrations C_A, C_B [mM] and a membrane potential.'''
+    '''A version's model, as physiome_modules_testing generates it: concentrations C_A, C_B [mM] and a membrane potential.'''
     return _model(f"""[[model]]
 mod_module.C_A = {a0}
 mod_module.C_B = {b0}
