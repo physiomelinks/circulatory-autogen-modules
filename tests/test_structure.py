@@ -65,3 +65,14 @@ def test_a_calibration_workflow_and_an_uncalibrated_set_come_together(tmp_path):
     without = _model(tmp_path / 'b', ['parameterisations/default/default_parameters.json',
                                       'parameterisations/uncalibrated/uncalibrated_parameters.json'])
     assert _problems(without) == ['uncalibrated/ without default/cell_calibration_workflow.json']
+
+
+def test_version_may_hold_a_phlynx_annotations_sidecar(tmp_path):
+    """A version may hold PhLynx's annotation sidecar, {module_type}_{version}_annotations.ttl; another .ttl is
+    refused."""
+    for f in ('chamber_v1_annotations.ttl', 'chamber_v1_bondgraph.ttl', 'chamber_v1_notes.ttl'):
+        (tmp_path / f).write_text('')
+    problems = []
+    structure._check_files('version', str(tmp_path), {'module_type': 'chamber', 'version': 'v1'}, problems)
+    assert [p.split(': ', 1)[1].split(' (')[0] for p in problems if 'unexpected' in p] == [
+        'unexpected file chamber_v1_notes.ttl']

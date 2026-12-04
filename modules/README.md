@@ -28,6 +28,7 @@ modules/
           <module_type>_<version>_references_proposed.bib   citations proposed for review (optional)
           <module_type>_<version>_bondgraph.svg          its bond graph as a CellDL document (optional; see "Versions", "Sources")
           <module_type>_<version>_bondgraph.ttl          that document's BG-RDF, the same graph (optional)
+          <module_type>_<version>_annotations.ttl        PhLynx's annotation sidecar for the component, OMEX-Metadata Turtle (optional)
           <module_type>_<version>.html                   version report (generated)
           risk/                                          joint failure-risk analysis (make risk; committed)
           figures/                                       figures shown in the version report (tests.yaml "figures"; optional)
